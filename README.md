@@ -1,6 +1,6 @@
 # Daybreak Star Map
 
-Version 1.4.0.
+Version 1.4.1.
 
 A GPU-accelerated 3D star map of the Project Daybreak universe, laid over the real Milky Way: the Human Sphere and the Covenant Sphere, their slipspace routes and a route calculator with the revised CODEN drive figures, the Halo Array and the Ark, and a field of 5,589,167 catalogue stars, each with a spectral and evolution class, with the nebulae, clusters and Local Group galaxies around them. Built by Faber and Tacitus.
 
@@ -8,7 +8,7 @@ Scenarios. The map can hold a scenario: a separate file of factions, designated 
 
 System designer. Any star can be given a system of its own: stars, planets, moons, belts, comets, Oort clouds, stations and megastructures, placed by realistic orbits or anywhere you like. Designs save in the scenario file, and the built-in systems can be copied and reverted.
 
-Version 1.4.0 adds a system generator, binary and multiple stars, Lagrange points, black holes and other exotic objects, Dyson structures, Forerunner presets from the Daybreak wiki, Houdini export of a system and single-system files.
+Version 1.4.1 fixes the system designer: stars that share a centre now nest (a third star goes round the pair, not the main star alone) with checks to match, Lagrange points work for stars and as trojan swarms, the camera keeps following a body after an edit, clicks stay inside the system being edited, night lights work on every rocky world, the space elevator is drawn properly, and orbits can be frozen from Settings, and the generator now fills every star and pair and places more giant planets. Version 1.4.0 added a system generator, binary and multiple stars, Lagrange points, black holes and other exotic objects, Dyson structures, Forerunner presets from the Daybreak wiki, Houdini export of a system and single-system files.
 
 Halo is a trademark of Microsoft Corporation. This is a fan-made, non-commercial work created under Microsoft's [Game Content Usage Rules](https://www.xbox.com/en-US/developers/rules); it is not endorsed by or affiliated with Microsoft.
 
