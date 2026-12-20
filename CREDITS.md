@@ -1,6 +1,6 @@
 # Credits and sources
 
-Daybreak Star Map, version 1.4.1.
+Daybreak Star Map, version 1.4.2.
 
 This file mirrors the app's About sheet (the ⓘ button). If the two differ, the About sheet in the shipped page is the one to fix.
 
@@ -45,6 +45,8 @@ Halo © Microsoft Corporation. The Daybreak Star Map was created under Microsoft
 - **Main-sequence and brown dwarf stars**: Pecaut, M. J. & Mamajek, E. E. 2013, ApJS, 208, 9, and E. Mamajek, "A Modern Mean Dwarf Stellar Color and Effective Temperature Sequence", version 2022.04.16 (https://www.pas.rochester.edu/~emamajek/EEM_dwarf_UBVIJHK_colors_Teff.txt): temperature, luminosity, radius and mass by spectral type.
 - **Habitable zone**: Kopparapu, R. K., et al. 2014, ApJL, 787, L29, with the coefficients from the authors' own calculator.
 - **Planet mass from radius**: Chen, J. & Kipping, D. 2017, ApJ, 834, 17 (the central relation only).
+- **Gas giant mass from radius**: Fortney, J. J., Marley, M. S. & Barnes, J. W. 2007, ApJ, 659, 1661, table 4 (4.5 Gyr, 9.5 AU, 25 Earth-mass core).
+- **Solar System masses**: JPL Solar System Dynamics, planetary and satellite physical parameters (ssd.jpl.nasa.gov); Ceres from Park, R. S., et al. 2016, Nature, 537, 515; Eris from Brown, M. E. & Schaller, E. L. 2007, Science, 316, 1585; Haumea from Ragozzine, D. & Brown, M. E. 2009, AJ, 137, 4766.
 - **Orbit spacing**: Chambers, J. E., Wetherill, G. W. & Boss, A. P. 1996, Icarus, 119, 261.
 - **Stable moon orbits**: Domingos, R. C., Winter, O. C. & Yokoyama, T. 2006, MNRAS, 373, 1227.
 - **Frost line**: Hayashi, C. 1981, Progress of Theoretical Physics Supplement, 70, 35.

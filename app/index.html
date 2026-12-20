@@ -493,6 +493,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-ui);font
     <label><input type="checkbox" data-layer="level" checked> Level system plane</label>
     <label><input type="checkbox" data-layer="idle"> Idle orbit when locked on</label>
     <label title="Holds every planet, moon and star where it is. Not kept after closing."><input type="checkbox" data-layer="freeze"> Freeze orbits</label>
+    <label title="The hot, habitable and cold zones round the stars of designed systems. The same switch as Overlays in the designer."><input type="checkbox" data-layer="hzone" checked> Habitable zones</label>
     <label><input type="checkbox" data-layer="grid"> Reference rings</label>
     <label><input type="checkbox" data-layer="plane"> Sector plane</label>
     <div class="sl sub"><label>Plane</label><select id="planeSel"><option value="gal">Galactic (Daybreak sectors)</option><option value="ecl">Ecliptic (Solar System)</option></select></div>
@@ -764,7 +765,7 @@ p.snote{margin:10px 0 0;font-size:11px;line-height:1.5;color:var(--mute);border-
 <!-- d20: the About sheet -->
 <div class="ov" id="ovAbout" hidden>
  <div class="sheet narrow" role="dialog" aria-modal="true" aria-labelledby="aboutH">
-  <div class="sh"><div><h2 id="aboutH">About this map</h2><p>Version 1.4.1. What it is, and where everything came from</p></div>
+  <div class="sh"><div><h2 id="aboutH">About this map</h2><p>Version 1.4.2. What it is, and where everything came from</p></div>
    <button class="x" id="aboutX" aria-label="Close">&times;</button></div>
   <div class="sb">
 
@@ -798,6 +799,8 @@ p.snote{margin:10px 0 0;font-size:11px;line-height:1.5;color:var(--mute);border-
    <p class="src"><b>Main-sequence and brown dwarf stars</b>Pecaut, M. J. &amp; Mamajek, E. E. 2013, ApJS, 208, 9, and E. Mamajek, <a href="https://www.pas.rochester.edu/~emamajek/EEM_dwarf_UBVIJHK_colors_Teff.txt" target="_blank" rel="noopener noreferrer">"A Modern Mean Dwarf Stellar Color and Effective Temperature Sequence"</a>, version 2022.04.16: temperature, luminosity, radius and mass by spectral type.</p>
    <p class="src"><b>Habitable zone</b>Kopparapu, R. K., et al. 2014, ApJL, 787, L29, with the coefficients from the authors' own calculator.</p>
    <p class="src"><b>Planet mass from radius</b>Chen, J. &amp; Kipping, D. 2017, ApJ, 834, 17 (the central relation only).</p>
+   <p class="src"><b>Gas giant mass from radius</b>Fortney, J. J., Marley, M. S. &amp; Barnes, J. W. 2007, ApJ, 659, 1661, table 4 (4.5 Gyr, 9.5 AU, 25 Earth-mass core).</p>
+   <p class="src"><b>Solar System masses</b>JPL Solar System Dynamics, planetary and satellite physical parameters; Ceres from Park, R. S., et al. 2016, Nature, 537, 515; Eris from Brown, M. E. &amp; Schaller, E. L. 2007, Science, 316, 1585; Haumea from Ragozzine, D. &amp; Brown, M. E. 2009, AJ, 137, 4766.</p>
    <p class="src"><b>Orbit spacing</b>Chambers, J. E., Wetherill, G. W. &amp; Boss, A. P. 1996, Icarus, 119, 261.</p>
    <p class="src"><b>Stable moon orbits</b>Domingos, R. C., Winter, O. C. &amp; Yokoyama, T. 2006, MNRAS, 373, 1227.</p>
    <p class="src"><b>Frost line</b>Hayashi, C. 1981, Progress of Theoretical Physics Supplement, 70, 35.</p>
@@ -881,14 +884,14 @@ p.snote{margin:10px 0 0;font-size:11px;line-height:1.5;color:var(--mute);border-
 
    <h3>Designing systems</h3>
    <p>Any star can have a system of your own: a catalogue star, a Daybreak system, a new star, or an empty point in space for something with no star at all.</p>
-   <p>Select it and press <span class="kbd">Design system</span>. On a system the map already models, such as Sol, Epsilon Eridani or Soell, you start from a copy, and the original stays as it is. <span class="kbd">Revert to built-in</span> brings it back.</p>
+   <p>Select it and press <span class="kbd">Design system</span>. On a system the map already models, such as Sol, Epsilon Eridani or Soell, you start from a copy, and the original stays as it is. A copy of Sol carries the real masses of the planets and the larger moons. <span class="kbd">Revert to built-in</span> brings it back.</p>
    <p>The designer opens inside the system view. Bodies are on the left, the selected body's details are on the right, and Add has everything from stars and gas giants to comets, Oort clouds and orbital rings. A body either orbits something, sits at a fixed position, or rides along on another body. Drag a body along its orbit to move it, or drag the orbit to resize it.</p>
-   <p>Realistic fills in what real astronomy would give you: a star's mass, size and brightness from its spectral type, a planet's mass from its size, a period from the orbit. It also warns you when a moon is too close to survive or two planets are packed too tightly. Every value can be overridden. Free turns all of that off, so you can put a ring world round a black hole if you want to.</p>
+   <p>Realistic fills in what real astronomy would give you: a star's mass, size and brightness from its spectral type, a planet's mass from its size (a gas giant's only up to about Jupiter's size, since bigger ones are all much the same size whatever their mass), a period from the orbit. It also warns you when a moon is too close to survive or two planets are packed too tightly. Every value can be overridden, and a mass you type stays when you change the size; <span class="kbd">Use the computed value</span> goes back. Free turns all of that off, so you can put a ring world round a black hole if you want to.</p>
    <p>The clock lets you pause, speed up or step through time. It goes back to today's date when you leave.</p>
    <p>Designs save with the scenario, undo and redo cover them, and Export writes a system's bodies to a CSV. If you want a system in Daybreak, send me the scenario file.</p>
 
    <p><span class="kbd">Generate</span> fills a system for you. It places planets outwards from each star, and round pairs of stars that share a centre where there is room, rocky ones inside the frost line and giants beyond it, spaced so they would last, then adds moons, belts and an Oort cloud by chance. Giant planets sets how many giants it aims for. It's plausible, not a survey. The same seed gives the same system, and it adds to what you've built unless you tell it to replace it.</p>
-   <p>A system can have up to four stars. A companion can orbit the main star, or the two can share a centre, and the designer tells you where planets can orbit one star or both without being thrown out. Every star lights the planets.</p>
+   <p>A system can have up to four stars. A companion can orbit the main star, or the two can share a centre, and the designer tells you where planets can orbit one star or both without being thrown out. Every star lights the planets. If your stars orbit one another the older way, <span class="kbd">Make every star share a centre</span> on any companion switches them all in one step.</p>
    <p>Any body can sit at one of the five Lagrange points of a pair, which is where the Halos sit, between a gas giant and one of its moons.</p>
    <p>Stars that share a centre. Set a companion to share a centre with the main star and the two swing round a point between them. A third star can share a centre with that pair, as Joori does with Urs and Fied. Planets can orbit either star, the pair or the whole system, and the checks follow the same nesting: stable zones round each star and pair (Holman and Wiegert 1999) and whether the three stay together (Mardling and Aarseth 2001).</p>
    <p>Accepting a warning. Some systems break the rules on purpose. Accept greys a warning out and saves that with the system; Restore brings it back.</p>
@@ -9417,6 +9420,7 @@ document.querySelectorAll('#layers input[type=checkbox]').forEach(cb => cb.addEv
   if (L==='gplspokes'){ GPL.spokes = cb.checked; return; }
   if (L==='gplinner'){ GPL.inner = cb.checked; return; }
   if (L==='idle'){ IDLE.on = cb.checked; lastInput = performance.now(); return; }
+  if (L==='hzone'){ SYD.ovl.hz = cb.checked; for (const s of SYD.list) s.json = ''; sydRebuild(); sydAfter(); return; }   // v1.4.2
   if (L==='freeze'){ if (cb.checked){ SYD_FREEZE.jd = sysJD(); SYD_FREEZE.on = true; } else { SYD_FREEZE.on = false; const C = SYD.clock; C.base = SYD_FREEZE.jd; C.t0 = performance.now(); } sydClockUI(); return; }   // v1.4.1: carries on from the frozen moment
   if (L==='con'){ layers.conOn = cb.checked; return; }
   if (L==='orbits'){ for (const o of bodies){ if (o.line) o.line.visible = cb.checked; } layers.orbitsOn = cb.checked; return; }
@@ -10788,7 +10792,7 @@ if (sol) slipSet('From', sol);
 // remembered in localStorage 'daybreak.savedir'; a recovery copy in the app's local data folder); in a plain browser
 // files download and upload instead, and the recovery copy and the last scenario live in localStorage.
 var SCEN = null;
-const SCEN_SCHEMA = 3, SCEN_APP = '1.4.1', SCEN_FORMAT = 'daybreak-scenario';
+const SCEN_SCHEMA = 3, SCEN_APP = '1.4.2', SCEN_FORMAT = 'daybreak-scenario';
 const SCEN_STATUS = [
   ['surveyed', 'Surveyed', 'Visited and charted. Nobody holds it.'],
   ['claimed', 'Claimed', 'Claimed by the faction, with no one living there.'],
@@ -11833,6 +11837,36 @@ function sydMassFromR(Rkm){
   if (R <= R2) return 2.04*Math.pow(R/R1, 1/0.589);
   return null;
 }
+// v1.4.2: gas giant mass from radius. Fortney, Marley & Barnes 2007, ApJ 659, 1661, table 4: radii at 4.5 Gyr and 9.5 AU with a
+// 25 Earth-mass core, the row closest to Jupiter and Saturn, in Jupiter radii (71,492 km) against Earth masses. Used up to 464
+// Earth masses (1.037 Jupiter radii): beyond that the table stays between 1.03 and 1.05 Jupiter radii all the way to 11 Jupiter
+// masses, so a size can't give a mass and the mass is left as it is. Below 28 Earth masses, the Chen & Kipping slope.
+const SYD_FMB = [[28, 0.378], [46, 0.611], [77, 0.750], [129, 0.849], [215, 0.926], [318, 0.972], [464, 1.037]], SYD_RJ = 71492;
+const SYD_GASK = new Set(['gasgiant', 'hotjupiter']);
+function sydGiantMassFromR(Rkm){ const r = Rkm/SYD_RJ, T = SYD_FMB; if (!(r > 0)) return null;
+  if (r <= T[0][1]) return T[0][0]*Math.pow(r/T[0][1], 1/0.589);
+  for (let i = 1; i < T.length; i++) if (r <= T[i][1]){ const [m0, r0] = T[i - 1], [m1, r1] = T[i]; return m0*Math.pow(m1/m0, (r - r0)/(r1 - r0)); }
+  return null; }
+// the same table read the other way (mass -> radius in km), for the generator
+function sydGiantRFromM(M){ const T = SYD_FMB; if (!(M > 0)) return null; if (M <= T[0][0]) return T[0][1]*Math.pow(M/T[0][0], 0.589)*SYD_RJ;
+  for (let i = 1; i < T.length; i++) if (M <= T[i][0]){ const [m0, r0] = T[i - 1], [m1, r1] = T[i]; return (r0 + (r1 - r0)*Math.log(M/m0)/Math.log(m1/m0))*SYD_RJ; }
+  return 1.045*SYD_RJ; }
+// Chen & Kipping 2017 the forward way: mass (Earth masses) -> radius (km), to 132 Earth masses
+function sydRFromMass(M){ if (!(M > 0)) return null; const R1 = 1.008*Math.pow(2.04, 0.279); return (M <= 2.04 ? 1.008*Math.pow(M, 0.279) : R1*Math.pow(Math.min(M, 132)/2.04, 0.589))*SYD_REAR; }
+// a planet's mass from its radius: gas giants by the table above, everything else (ice giants included) by Chen & Kipping
+const sydPlanetMassR = (kind, Rkm) => SYD_GASK.has(kind) ? sydGiantMassFromR(Rkm) : sydMassFromR(Rkm);
+// v1.4.2: real masses for a copy of Sol, in Earth masses. Planets and Pluto: JPL Solar System Dynamics, planetary physical
+// parameters; moons and Ceres: JPL GM values (satellite physical parameters; Ceres, Park et al. 2016, Nature 537, 515) over
+// Earth's GM; Eris: Brown & Schaller 2007, Science 316, 1585; Haumea: Ragozzine & Brown 2009, AJ 137, 4766. Makemake has no
+// measured mass, so it is worked out from its radius.
+const SYD_SOLM = { 'Mercury':0.055274, 'Venus':0.815, 'Earth':1, 'Mars':0.10745, 'Jupiter':317.83, 'Saturn':95.161, 'Uranus':14.536, 'Neptune':17.148,
+  'Pluto':0.0021809, 'Eris':0.0027796, 'Haumea':0.00067078, 'Ceres':0.00015712, 'The Moon':0.0123, 'Io':0.014952, 'Europa':0.0080349, 'Ganymede':0.024806,
+  'Callisto':0.018011, 'Mimas':6.2807e-6, 'Enceladus':1.8089e-5, 'Tethys':0.0001034, 'Dione':0.00018343, 'Rhea':0.00038621, 'Titan':0.022524, 'Iapetus':0.00030235 };
+// v1.4.2: a mass marked as set by hand but left blank (copies of built-in systems made before 1.4.2, which carried no masses)
+// counts as not set and is worked out again; a copy of Sol takes the real mass
+function sydMassFix(D){ for (const b of D.bodies){ const o = b.over; if (!o || !o.M || +(b.phys && b.phys.M) > 0 || sydCat(b) === 'star') continue;
+    const m = D.builtin === 'sol' ? SYD_SOLM[b.name] : null; if (m){ b.phys.M = m; continue; } delete o.M;
+    if (D.mode !== 'free' && ['planet', 'moon', 'comet'].includes(sydCat(b))){ const v = sydPlanetMassR(b.kind, +b.phys.R) ?? (SYD_GASK.has(b.kind) ? sydK(b).M : null); if (v != null) b.phys.M = +v.toPrecision(4); } } }
 // Kopparapu et al. 2014: [recent Venus, runaway greenhouse, maximum greenhouse, early Mars] in AU
 function sydHZ(teff, lum){
   if (!(teff > 0) || !(lum > 0)) return null;
@@ -11951,7 +11985,7 @@ const sydIsCentre = b => !b.parent && b.place.mode === 'centre';
 // joined it. Masses fall back to the typical value for the star's type, or the planet's size, when none is set.
 const SYD_GC = new WeakMap();
 const sydMassOf = b => { const M = +(b.phys && b.phys.M); if (M > 0) return M; if (sydCat(b) === 'star') return +((sydStarProps(b.kind, b.phys.spec) || {}).M || 0) || SYD_MSUN;
-  return sydMassFromR(+(b.phys && b.phys.R)) || +(sydK(b).M || 0) || 0; };
+  return sydPlanetMassR(b.kind, +(b.phys && b.phys.R)) || +(sydK(b).M || 0) || 0; };
 const sydNames = L => { const n = L.map(b => b.name || sydK(b).n); return n.length < 3 ? n.join(' and ') : n.slice(0, -1).join(', ') + ' and ' + n[n.length - 1]; };
 function sydGroups(D){
   const key = D.bodies.map(b => [b.uuid, b.kind, b.name, b.place && b.place.mode, b.place && b.place.partner, b.place && b.place.a, b.place && b.place.e, b.phys && b.phys.M, b.phys && b.phys.spec].join(',')).join('|');
@@ -11973,8 +12007,20 @@ const sydHostG = (D, b) => { if (!b || b.parent || sydCat(b) === 'star') return 
   return (b.place && b.place.around && g.byId.get(b.place.around)) || g.def; };
 const sydBright = G => G.stars.slice().sort((x, y) => (+y.phys.lum || 0) - (+x.phys.lum || 0))[0];
 // the pair whose combined light reaches a body: the one its top orbit goes round, when two or more of its stars shine
-function sydLitG(D, b){ let t = b; for (let i = 0; i < 20 && t && t.parent; i++){ const q = sydParentOf(D, t); if (!q) break; if (sydCat(q) === 'star') return null; t = q; }
-  const G = sydHostG(D, t); return G && G.stars.filter(s => +s.phys.lum > 0).length > 1 ? G : null; }
+function sydLitG(D, b){ let t = b; for (let i = 0; i < 20 && t && t.parent; i++){ const q = sydParentOf(D, t); if (!q) break; if (sydCat(q) === 'star') return sydLitO(D, q, t); t = q; }
+  const G = sydHostG(D, t); if (G && G.stars.filter(s => +s.phys.lum > 0).length > 1) return G;
+  if (!t.parent && sydCat(t) !== 'star'){ const p = D.bodies.find(x => sydIsCentre(x) && sydCat(x) === 'star'); if (p) return sydLitO(D, p, t); } return null; }
+// v1.4.2: stars on "Orbits" round another star that sit close: a star's companions, nearest first, count as one light while each
+// sits inside the hot zone of the light they make together, as a close pair sharing a centre does (Algol Aa1, Aa2 and Ab)
+function sydOClusters(D){ const pr = sydPairs(D).filter(p => !p.bary), out = [], done = new Set(), As = [...new Set(pr.map(p => p.A))];
+  for (const A of As.filter(A => !pr.some(p => p.B === A)).concat(As.filter(A => pr.some(p => p.B === A)))){ if (done.has(A.uuid) || sydK(A).bh) continue;
+    const stars = [A]; let L = +A.phys.lum || 0, T = (+A.phys.teff || 0)*L, span = 0;
+    for (const p of pr.filter(p => p.A === A && !done.has(p.B.uuid)).sort((x, y) => x.a - y.a)){ const B = p.B; if (sydK(B).bh) continue; const l = +B.phys.lum || 0, t = +B.phys.teff || 0;
+      const z = L + l > 0 ? sydHZ((T + t*l)/(L + l), L + l) : null; if (!z || p.a*(1 + p.e) >= z[0]) break; stars.push(B); L += l; T += t*l; span = Math.max(span, p.a*(1 + p.e)); }
+    if (stars.length < 2 || !(L > 0)) continue; for (const x of stars) done.add(x.uuid); out.push({ root:A, stars, name:sydNames(stars), span, up:null }); }
+  return out; }
+// the cluster a body round star st sees as one light: only from outside the cluster's own orbits
+const sydLitO = (D, st, t) => { const C = sydOClusters(D).find(c => c.root === st); return C && t.place && t.place.mode === 'orbit' && +t.place.a > C.span ? C : null; };
 const sydGLab = G => G.name + (!G.up && G.stars.length > 2 ? ' (the whole system)' : ' (their shared centre)');
 // the name a star sharing a centre goes round: the side it joined, or the side it would join at its separation
 function sydBaryLab(D, b, prim){ const g = sydGroups(D), G = g.byId.get(b.uuid); if (G) return G.X.name;
@@ -11988,7 +12034,7 @@ function sydWarnList(D, b, W){ W = W || sydChecks(D); const acc = new Set(b.ack 
 
 // realistic mode fills in what is not overridden; period is always worked out unless fixed by hand
 function sydDerive(D){
-  const real = D.mode !== 'free';
+  const real = D.mode !== 'free'; sydMassFix(D);   // v1.4.2
   for (const b of D.bodies){
     b.over = b.over || {}; b.phys = b.phys || {}; b.place = b.place || { mode:'orbit' };
     const c = sydCat(b), K = sydK(b), o = b.over;
@@ -11996,7 +12042,8 @@ function sydDerive(D){
       if (sp){ if (!o.teff && sp.teff) b.phys.teff = Math.round(sp.teff); if (!o.lum && sp.lum != null) b.phys.lum = +sp.lum.toPrecision(4);
         if (!o.R && sp.R) b.phys.R = +sp.R.toPrecision(5); if (!o.M && sp.M) b.phys.M = +sp.M.toPrecision(5); } }
     if (K.bh) sydBhDerive(b, real);
-    if (real && (c === 'planet' || c === 'moon' || c === 'comet') && !K.giant && !o.M){ const m = sydMassFromR(+b.phys.R); if (m != null) b.phys.M = +m.toPrecision(4); }
+    // v1.4.2: giants follow their radius too; a gas giant too big for its size to give a mass takes the typical one
+    if (real && (c === 'planet' || c === 'moon' || c === 'comet') && !o.M){ const m = sydPlanetMassR(b.kind, +b.phys.R) ?? (SYD_GASK.has(b.kind) ? K.M : null); if (m != null) b.phys.M = +m.toPrecision(4); }
   }
   for (const b of D.bodies){ if ((b.place.mode !== 'orbit' && b.place.mode !== 'bary') || b.over.P) continue;
     const P = b.place.mode === 'bary' ? sydBaryP(D, b) : sydPeriod(+b.place.a, sydCentralMass(D, b), +b.phys.M || 0); b.place.P = P ? +P.toPrecision(8) : null; }
@@ -12083,9 +12130,9 @@ function sydFromBuiltin(bs){
     const place = { mode:'orbit', retro:false };
     if (D0.kepler && p.el){ place.ephem = { el:p.el.slice(), rt:p.rt.slice() }; Object.assign(place, sydElOfEphem(p.el)); }
     else Object.assign(place, { a:p.a, e:p.e || 0, i:p.i || 0, node:p.node || 0, argp:p.argp || 0, phase:p.M0 || 0 });
-    const phys = { R:p.R, rot:p.rot || 24, tilt:0, A:0.3, atm:'none', cloud:0, ocean:0 };
+    const phys = { R:p.R, rot:p.rot || 24, tilt:0, A:0.3, atm:'none', cloud:0, ocean:0 }, mS = bs.id === 'sol' ? SYD_SOLM[p.name] : null; if (mS) phys.M = mS;   // v1.4.2
     if (p.pole) phys.pole = p.pole.slice(); if (p.moons && p.moons[0] && p.moons[0].ecl) phys.moonFrame = 'ecl';
-    const body = { uuid:scenUUID(), name:p.name, kind, parent:star.uuid, hidden:false, notes:p.text || '', place, phys, look, over:{ M:true }, units:{} };
+    const body = { uuid:scenUUID(), name:p.name, kind, parent:star.uuid, hidden:false, notes:p.text || '', place, phys, look, over:mS ? { M:true } : {}, units:{} };
     D.bodies.push(body); idOf[p.id] = body.uuid;
     if (p.rings) D.bodies.push({ uuid:scenUUID(), name:p.name + ' rings', kind:'ring', parent:body.uuid, hidden:false, notes:'', place:{ mode:'ring' },
       phys:{ rin:p.rings[0], rout:p.rings[1], op:0.85 }, look:{ c1:p.col || '#d8c9ad', tex:p.ringTex || null, holo }, over:{}, units:{ } });
@@ -12093,8 +12140,8 @@ function sydFromBuiltin(bs){
       phys:{ r0:B.r0/AU_KM, r1:B.r1/AU_KM, h:(B.h || 0)/AU_KM, es:0, is:0.5, pts:B.n || 1400 }, look:{ c1:B.col || '#9fd8ea', seed:1001 }, over:{}, units:{} }); }
     for (const m of (p.moons || [])){
       const mb = { uuid:scenUUID(), name:m.name, kind:m.minor ? 'moonlet' : 'moon', parent:body.uuid, hidden:false, notes:m.text || '',
-        place:Object.assign({ mode:'orbit', a:m.a/AU_KM, e:0, argp:0, retro:false, P:m.P }, sydMoonMatch(bs, p, m, body)), phys:{ R:m.R, rot:null, tilt:0, A:0.12, atm:'none' },
-        look:{ c1:m.col || '#cfd6df', c2:m.col || '#cfd6df', seed:1000 + m.id.length*31, preset:holo ? 'holo' : m.tex ? 'tex' : 'barren', tex:m.tex || null }, over:{ P:true, M:true }, units:{ a:'km' } };
+        place:Object.assign({ mode:'orbit', a:m.a/AU_KM, e:0, argp:0, retro:false, P:m.P }, sydMoonMatch(bs, p, m, body)), phys:Object.assign({ R:m.R, rot:null, tilt:0, A:0.12, atm:'none' }, bs.id === 'sol' && SYD_SOLM[m.name] ? { M:SYD_SOLM[m.name] } : {}),
+        look:{ c1:m.col || '#cfd6df', c2:m.col || '#cfd6df', seed:1000 + m.id.length*31, preset:holo ? 'holo' : m.tex ? 'tex' : 'barren', tex:m.tex || null }, over:Object.assign({ P:true }, bs.id === 'sol' && SYD_SOLM[m.name] ? { M:true } : {}), units:{ a:'km' } };
       D.bodies.push(mb); idOf[m.id] = mb.uuid;
       if (m.rings) D.bodies.push({ uuid:scenUUID(), name:m.name + ' rings', kind:'ring', parent:mb.uuid, hidden:false, notes:'', place:{ mode:'ring' }, phys:{ rin:m.rings[0], rout:m.rings[1], op:0.8 }, look:{ c1:m.col || '#d8c9ad', holo }, over:{}, units:{} });
     }
@@ -12103,6 +12150,9 @@ function sydFromBuiltin(bs){
   if (I && idOf[I.host]) D.bodies.push({ uuid:scenUUID(), name:'Installation ' + I.num, kind:'halo', parent:idOf[I.host], hidden:false, notes:'', place:{ mode:'halo' },
     phys:{ num:I.num, destroyed:!!I.destroyed, tiltDeg:I.tiltDeg == null ? 18 : I.tiltDeg, a:I.a, P:I.P || 1, alignTo:I.alignTo ? idOf[I.alignTo] || null : null }, look:{}, over:{}, units:{} });
   sydDerive(D);
+  // v1.4.2: now that copies carry masses the checks can judge the built-in layout itself (Jupiter and Saturn sit closer than the rule
+  // of thumb, some canon moons wider than their planet's stable zone); a copy starts with those warnings accepted, greyed but shown
+  for (const [u, ws] of sydChecks(D)){ const b = D.bodies.find(x => x.uuid === u); if (b) b.ack = ws.map(sydWKey); }
   return D;
 }
 // a, e, i, node, argp and phase now, from Sol's element set [a, e, I, L, varpi, Omega] (+ rates per century)
@@ -12212,6 +12262,7 @@ function sydDispose(s){
 }
 const SYD_UNIT = new THREE.SphereGeometry(1, 64, 40); SYD_UNIT.userData.shared = true;
 function sydBuild(D){
+  sydMassFix(D);   // v1.4.2: designs saved before 1.4.2
   const hostObj = sydHostObj(D.host), bs = D.builtin ? SYSTEMS.find(x => x.id === D.builtin) : null;
   let anchor = bs ? bs.anchor.clone() : hostObj ? (hostObj.viewPos || hostObj.pos).clone() : Array.isArray(D.host && D.host.pos) ? scenWorldOf(D.host.pos[0], D.host.pos[1], D.host.pos[2]) : null;
   if (!anchor) return null;
@@ -12547,6 +12598,9 @@ function sydOverlays(s){
     let L = 0, T = 0; for (const x of G.stars){ if (x.hidden || sydK(x).bh) continue; const l = +x.phys.lum || 0; L += l; T += (+x.phys.teff || 0)*l; } if (!(L > 0)) continue;
     const z = sydHZ(T/L, L); if (!z || G.a*(1 + G.e) >= z[0]) continue;
     const gr = new THREE.Group(); hzRing(z, gr); s.group.add(gr); s._hzG.push({ gr, id:G.id }); for (const x of G.stars) hzDone.add(x.uuid); }
+  if (O.hz && !sch) for (const C of sydOClusters(D)){ if (C.stars.some(x => hzDone.has(x.uuid))) continue; const o = s.bodies.find(q => q.def.uuid === C.root.uuid); if (!o) continue;   // v1.4.2
+    let L = 0, T = 0; for (const x of C.stars){ if (x.hidden) continue; const l = +x.phys.lum || 0; L += l; T += (+x.phys.teff || 0)*l; } const z = L > 0 ? sydHZ(T/L, L) : null; if (!z) continue;
+    const gr = new THREE.Group(); hzRing(z, gr); s.group.add(gr); o.hzR = gr; for (const x of C.stars) hzDone.add(x.uuid); }
   if (O.hz && !sch) for (const o of s.bodies){ if (o.cat !== 'star' || o.hidden || hzDone.has(o.def.uuid) || sydK(o.def).bh || !(+o.def.phys.lum > 0)) continue; const z = sydHZ(+o.def.phys.teff, +o.def.phys.lum); if (!z) continue;
     const gr = new THREE.Group(); hzRing(z, gr); s.group.add(gr); o.hzR = gr; }
   if (O.frost && st && lum > 0) s.group.add(sydCircle(map(sydFrost(lum)), 0x8fd0ff, 0.6, true));
@@ -12784,7 +12838,7 @@ function sydRenderInsp(){
       + sydNum(b, 'phys.M', 'Mass', null, { comp:b._noMass ? null : sc }) + sydNum(b, 'phys.R', 'Radius', null, { comp:sc }) + sydNum(b, 'phys.rot', 'Rotation period');
     if (real && b._src === 'typical') h += `<p class="shint">Typical values for this class. Approximate.</p>`; }
   if (c === 'planet' || c === 'moon' || c === 'comet'){
-    h += sydNum(b, 'phys.R', 'Radius') + sydNum(b, 'phys.M', 'Mass', null, { comp:K.giant ? null : 'From the radius' }) + sydNum(b, 'phys.rot', 'Rotation period')
+    h += sydNum(b, 'phys.R', 'Radius') + sydNum(b, 'phys.M', 'Mass', null, { comp:sydPlanetMassR(b.kind, +P.R) != null ? 'From the radius' : SYD_GASK.has(b.kind) ? 'Typical value' : null }) + (real && SYD_GASK.has(b.kind) && !(b.over || {}).M && sydPlanetMassR(b.kind, +P.R) == null ? `<p class="shint">Above about 1.04 Jupiter radii a gas giant's size hardly changes with its mass, so the size can't give a mass and a typical one is used. Type one if it isn't right.</p>` : '') + sydNum(b, 'phys.rot', 'Rotation period')
       + sydNum(b, 'phys.tilt', 'Axial tilt', null, { dim:null, suffix:'°' }) + sydNum(b, 'phys.A', 'Albedo', null, { dim:null })
       + sydSel('phys.atm', 'Atmosphere', SYD_ATM, P.atm || 'none')
       + sydNum(b, 'phys.cloud', 'Cloud cover', null, { dim:null, suffix:'0 to 1' }) + sydNum(b, 'phys.ocean', 'Ocean cover', null, { dim:null, suffix:'0 to 1' })
@@ -12850,11 +12904,12 @@ function sydChecks(D){
   // v1.4.1: only for bodies going round a star or a pair. The 10 mutual Hill radii rule comes from planets round a star; moons
   // (a planet-type moon such as Suban included) are judged against their planet's stable zone instead.
   const groups = new Map(); for (const b of D.bodies){ if (b.place.mode !== 'orbit' || !['planet', 'star'].includes(sydCat(b))) continue; const pb = sydParentOf(D, b); if (pb && sydCat(pb) !== 'star') continue;
-    const hg = !b.parent ? sydHostG(D, b) : null, k = b.parent || (hg ? 'g:' + hg.id : ''); if (!groups.has(k)) groups.set(k, []); groups.get(k).push(b); }
+    const hg = !b.parent ? sydHostG(D, b) : null, pr0 = sydPrim(D), k = b.parent || (hg ? 'g:' + hg.id : pr0 ? pr0.uuid : '') /* v1.4.2: no parent means the main star */; if (!groups.has(k)) groups.set(k, []); groups.get(k).push(b); }
   for (const [k, L] of groups){ L.sort((x, y) => +x.place.a - +y.place.a); const p = k && !k.startsWith('g:') ? sydBodyOf(D, k) : null, M = p ? +p.phys.M : sydCentralMass(D, L[0]);
     for (let i = 1; i < L.length; i++){ const x = L[i - 1], y = L[i], ax = +x.place.a, ay = +y.place.a, ex = +x.place.e || 0, ey = +y.place.e || 0;
       if (ay*(1 - ey) < ax*(1 + ex)) add(y, `${nm(y)} crosses the orbit of ${nm(x)}.`);
-      else if (M > 0 && +x.phys.M > 0 && +y.phys.M > 0){ const RH = Math.cbrt((+x.phys.M + +y.phys.M)/(3*M))*(ax + ay)/2, dl = (ay - ax)/RH;
+      else if (sydCat(x) === 'star' || sydCat(y) === 'star') sydChecksO(add, nm, L, i, M);   // v1.4.2
+      else if (M > 0 && +x.phys.M > 0 && +y.phys.M > 0 && x.kind !== 'dwarf' && y.kind !== 'dwarf' /* v1.4.2: dwarf planets haven't cleared their orbits */){ const RH = Math.cbrt((+x.phys.M + +y.phys.M)/(3*M))*(ax + ay)/2, dl = (ay - ax)/RH;
         if (dl < 10) add(y, `${nm(x)} and ${nm(y)} are ${dl.toFixed(1)} mutual Hill radii apart. Orbits closer than about 10 tend not to last.`); } } }
   sydChecksB(D, add, nm);
   return out;
@@ -12908,6 +12963,7 @@ document.addEventListener('click', async e => {
     if (ds.length){ const r = await scenModal({ title:'Delete', html:`<p>Delete ${esc(b.name || sydK(b).n)} and the ${ds.length} bodies that orbit it? You can undo this.</p>`, buttons:[['go', 'Delete', true], ['cancel', 'Cancel']] }); if (r !== 'go') return; }
     if (SYD.sel === u || ds.includes(SYD.sel)) SYD.sel = null; sydEdit(X => { const gone = new Set([u, ...ds]); X.bodies = X.bodies.filter(x => !gone.has(x.uuid)); }); return; }
   if (a === 'reset'){ const f = t.dataset.f, b = sydSelBody(); if (!b) return; sydEdit(X => { const x = sydBodyOf(X, b.uuid); if (x && x.over) delete x.over[f]; }); return; }
+  if (a === 'allbary'){ sydEdit(X => { for (const p of sydPairs(X).filter(p => !p.bary).sort((x, y) => x.a - y.a)){ const x = p.B; x.place.mode = 'bary'; x.place.partner = p.A.uuid; x.parent = null; } }); return; }   // v1.4.2
   if (a === 'reroll'){ const b = sydSelBody(); if (!b) return; sydEdit(X => { const x = sydBodyOf(X, b.uuid); x.look.seed = Math.floor(Math.random()*9000) + 1000; }); return; }
 });
 function sydParentFor(D, kind){
@@ -12938,7 +12994,7 @@ document.addEventListener('change', e => {
       x.over = x.over || {}; if (['teff', 'lum', 'R', 'M', 'P'].includes(f)){ if (v == null) delete x.over[f]; else x.over[f] = true; }
       if (path === 'phys.spec'){ delete x.over.teff; delete x.over.lum; if (!X.builtin){ delete x.over.R; delete x.over.M; } }
       if (path.startsWith('place.') && x.place.ephem && ['a', 'e', 'i', 'node', 'argp', 'phase'].includes(f)) delete x.place.ephem;
-      if (f === 'R' && sydCat(x) !== 'star') delete x.over.M; });
+      /* v1.4.2: a mass typed by hand stays when the size changes; Use the computed value goes back */ });
     return; }
   if (t.dataset.ys){ const path = t.dataset.ys, v = t.value;
     if (path === 'parent'){ const nv = v || null; if (nv && (nv === b.uuid || sydDesc(D, b.uuid).includes(nv))){ SYD.err = 'A body can\'t orbit itself or one of its own moons.'; sydRenderInsp(); return; } }
@@ -12960,7 +13016,7 @@ document.addEventListener('change', e => {
   if (t.dataset.yk){ const path = t.dataset.yk, v = t.value; sydEdit(X => { const x = sydBodyOf(X, b.uuid), ks = path.split('.'); x[ks[0]][ks[1]] = v; x.over = x.over || {}; x.over[ks[1]] = true; }); return; }
   if (t.dataset.yn){ sydNotesCommit(t); return; }
 });
-document.addEventListener('change', e => { const t = e.target; if (t.dataset && t.dataset.y === 'ovl'){ SYD.ovl[t.dataset.v] = t.checked; for (const s of SYD.list) s.json = ''; sydRebuild(); sydAfter(); } });
+document.addEventListener('change', e => { const t = e.target; if (t.dataset && t.dataset.y === 'ovl'){ SYD.ovl[t.dataset.v] = t.checked; if (t.dataset.v === 'hz'){ const c = document.querySelector('input[data-layer=hzone]'); if (c) c.checked = t.checked; } for (const s of SYD.list) s.json = ''; sydRebuild(); sydAfter(); } });
 
 // ---------- dragging in the view: along the orbit, the orbit's size, or a free position ----------
 function sydRayPlane(e, P0, n){ const r = canvas.getBoundingClientRect(), v = new THREE.Vector2((e.clientX - r.left)/r.width*2 - 1, -(e.clientY - r.top)/r.height*2 + 1), rc = new THREE.Raycaster();
@@ -13112,6 +13168,8 @@ function sydPairs(D){ const out = [], prim = D.bodies.find(x => sydIsCentre(x) &
   for (const c of D.bodies){ if (sydCat(c) !== 'star') continue; const pl = c.place;
     if (pl.mode === 'bary'){ const A = sydBodyOf(D, pl.partner); if (A) out.push({ A, B:c, a:+pl.a, e:+pl.e || 0, bary:true }); }
     else if (pl.mode === 'orbit'){ const A = c.parent ? sydBodyOf(D, c.parent) : prim; if (A && A !== c && sydCat(A) === 'star') out.push({ A, B:c, a:+pl.a, e:+pl.e || 0, bary:false }); } }
+  // v1.4.2: the mass inside a companion on "Orbits": the star it circles plus that star's closer companions
+  for (const p of out) if (!p.bary){ p.mIn = sydMassOf(p.A); for (const q of out) if (!q.bary && q.A === p.A && q.a < p.a) p.mIn += sydMassOf(q.B); }
   return out; }
 // the light a body sees for its temperature and habitable zone: its own star, or both stars of the pair it orbits round
 function sydLightFor(D, b, st){
@@ -13138,7 +13196,7 @@ function sydReadoutsB(D, b){
     if (G && G.a > 0 && G.m > 0){ r.sep = G.a; r.mu = G.B.m/G.m; if (!G.X.leaf) r.inG = G.X.name;   // v1.4.1: the stable zones of each side and of the pair
       const z = []; for (const N of [G.X, G.B]){ const lim = sydHwS((N === G.X ? G.B : G.X).m/G.m, G.e)*G.a; z.push([N.name, N.leaf ? null : sydHwP(N.B.m/N.m, N.e)*N.a, lim]); }
       const P = G.up; z.push([G.name, sydHwP(G.B.m/G.m, G.e)*G.a, P ? sydHwS((G === P.X ? P.B : P.X).m/P.m, P.e)*P.a : null]); r.zones = z; }
-    if (pr && pr.a > 0){ const mA = +pr.A.phys.M || 0, mB = +P.M || 0; r.sep = pr.a; if (mA + mB > 0){ r.mu = mB/(mA + mB);
+    if (pr && pr.a > 0){ const mA = pr.mIn || +pr.A.phys.M || 0, mB = +P.M || 0; r.sep = pr.a; if (mA + mB > 0){ r.mu = mB/(mA + mB);
       r.stA = [pr.A, sydHwS(mB/(mA + mB), pr.e)*pr.a]; r.stB = [b, sydHwS(mA/(mA + mB), pr.e)*pr.a]; if (pr.bary) r.stP = sydHwP(mB/(mA + mB), pr.e)*pr.a; } }
     if (K.bh){ const m = (+P.M || 0)/SYD_MSUN, a = +P.spin || 0; if (m > 0){ r.bhH = sydBhR(m, a); r.bhP = sydBhPh(m, a); r.bhI = sydBhIsco(m, a); } } }
   if (c === 'dyson'){ r.caught = sydCaught(b); const st = sydParentOf(D, b) || sydStarOf(D, b); if (st && +st.phys.teff > 0 && +P.r > 0) r.teqD = sydTeq(+st.phys.teff, +st.phys.R, +P.r, 0); }
@@ -13156,7 +13214,7 @@ function sydReadLinesB(D, r){ const L = [], au = v => v < 0.01 ? sydFmt(v*AU_KM)
   if (r.stP) L.push('Stable orbits round both: beyond ' + au(r.stP));
   if (r.inG) L.push('Orbits the shared centre of ' + r.inG);
   if (r.zones){ const s2 = v => sydFmt(+v.toPrecision(2)), z2 = v => v < 0.01 ? sydFmt(Math.round(v*AU_KM)) + ' km' : s2(v) + ' AU';
-    for (const [n, lo, hi] of r.zones) L.push(`Stable orbits round ${n}: ` + (lo != null && hi != null ? (lo >= 0.01 ? `between ${s2(lo)} and ${z2(hi)}` : `between ${z2(lo)} and ${z2(hi)}`) : lo != null ? 'beyond ' + z2(lo) : 'inside ' + z2(hi))); }
+    for (const [n, lo, hi] of r.zones) L.push(`Stable orbits round ${n}: ` + (lo != null && hi != null ? (hi <= lo ? `none, the inner limit (${z2(lo)}) is beyond the outer one (${z2(hi)})` : lo >= 0.01 ? `between ${s2(lo)} and ${z2(hi)}` : `between ${z2(lo)} and ${z2(hi)}`) : lo != null ? 'beyond ' + z2(lo) : 'inside ' + z2(hi))); }
   if (r.sync) L.push('Synchronous orbit ' + sydFmt(Math.round(r.sync)) + ' km up');
   if (r.bhH) L.push('Event horizon ' + sydFmt(r.bhH) + ' km'); if (r.bhP) L.push('Photon ring ' + sydFmt(r.bhP) + ' km'); if (r.bhI) L.push('Innermost stable orbit ' + sydFmt(r.bhI) + ' km');
   if (r.caught != null) L.push('Starlight caught ' + Math.round(r.caught*100) + '%'); if (r.teqD) L.push('Equilibrium temperature ' + Math.round(r.teqD) + ' K');
@@ -13181,15 +13239,29 @@ function sydChecksG(D, add, nm){
     let N = H, ext = 0;
     while (N && N.up){ const P = N.up, lim = sydHwS((N === P.X ? P.B : P.X).m/P.m, P.e)*P.a; if (a + ext > lim){ add(b, `${nm(b)} is outside the stable zone round ${N.name} and would be thrown out.`); break; } ext += amp(N); N = P; } }
 }
+// v1.4.2: neighbours round the same body where one is a star on "Orbits" round another star (the 1.4.0 way). The planets' 10 mutual
+// Hill radii rule doesn't fit stars (with star masses the spacing levels off near 3 however far apart they are), so a star is
+// judged with the stars inside it as a triple (Mardling & Aarseth 2001), and a planet beyond a star as going round a pair
+// (Holman & Wiegert 1999). A planet inside a star's orbit is checked against that star's reach in sydChecksB.
+function sydChecksO(add, nm, L, i, M){ const y = L[i], ay = +y.place.a, ey = +y.place.e || 0;
+  const au = v => v < 0.01 ? sydFmt(Math.round(v*AU_KM)) + ' km' : sydFmt(+v.toPrecision(2)) + ' AU';
+  let k = i - 1; while (k >= 0 && sydCat(L[k]) !== 'star') k--; if (k < 0) return; const x = L[k], ax = +x.place.a;
+  let mIn = M, n = 2; for (let j = 0; j < k; j++) if (sydCat(L[j]) === 'star'){ mIn += sydMassOf(L[j]); n++; } const mx = sydMassOf(x);
+  if (sydCat(y) === 'star'){ const my = sydMassOf(y); mIn += mx; n++; if (!(mIn > 0) || !(my > 0)) return;
+    const q = my/mIn, ci = sydOrbNormal(FLAT_BASIS, y.place).dot(sydOrbNormal(FLAT_BASIS, x.place)), im = Math.acos(Math.max(-1, Math.min(1, ci)))/D2R;
+    const need = 2.8*Math.pow(1 + q, 0.4)*Math.pow(1 + ey, 0.4)/Math.pow(1 - ey, 1.2)*(1 - 0.3*im/180)*ax;
+    if (ay < need) add(y, `${nm(y)} is too close to ${nm(x)} for the ${n === 3 ? 'three' : n === 4 ? 'four' : n} stars to stay stable. It needs to be at least ${au(need)} out.`); return; }
+  if (!(mIn + mx > 0)) return; const lim = sydHwP(mx/(mIn + mx), +x.place.e || 0)*ax;
+  if (ay < lim) add(y, `${nm(y)} orbits outside ${nm(x)} but inside ${au(lim)}, where orbits round a pair don't last.`); }
 function sydChecksB(D, add, nm){
   const pairs = sydPairs(D).filter(p => !p.bary), prim = D.bodies.find(x => sydIsCentre(x) && sydCat(x) === 'star');
-  for (const pr of pairs){ const mA = +pr.A.phys.M || 0, mB = +pr.B.phys.M || 0; if (!(pr.a > 0)) continue;
+  for (const pr of pairs){ const mA = pr.mIn || +pr.A.phys.M || 0, mB = +pr.B.phys.M || 0; if (!(pr.a > 0)) continue;
     if (pr.a*(1 - pr.e)*AU_KM < (+pr.A.phys.R || 0) + (+pr.B.phys.R || 0)) add(pr.B, `${nm(pr.A)} and ${nm(pr.B)} would collide at closest approach.`);
     if (!(mA + mB > 0)) continue;
-    for (const [X, Y] of [[pr.A, pr.B], [pr.B, pr.A]]){ const lim = sydHwS((+Y.phys.M || 0)/(mA + mB), pr.e)*pr.a;
+    for (const [X, Y] of [[pr.A, pr.B], [pr.B, pr.A]]){ const lim = sydHwS((Y === pr.A ? mA : mB)/(mA + mB), pr.e)*pr.a;
       for (const b of D.bodies){ if (b === Y || b.place.mode !== 'orbit' || !['planet', 'moon', 'comet', 'art'].includes(sydCat(b))) continue;
-        const round = b.parent === X.uuid || (!b.parent && !pr.bary && X === prim);
-        if (round && +b.place.a > lim) add(b, `${nm(b)} is outside the stable zone round ${nm(X)} and would be thrown out.`); } }
+        const round = b.parent === X.uuid || (!b.parent && !pr.bary && X === prim);   // v1.4.2: beyond the companion is round the pair (sydChecksO)
+        if (round && +b.place.a > lim && !(X === pr.A && +b.place.a > pr.a)) add(b, `${nm(b)} is outside the stable zone round ${nm(X)} and would be thrown out.`); } }
   }
   sydChecksG(D, add, nm);
   // v1.4.1: space elevators: on the equator, and with the counterweight beyond synchronous orbit
@@ -13232,6 +13304,8 @@ function sydModesFor(D, b, c){
 function sydLagCands(D, b){ const bad = new Set([b.uuid, ...sydDesc(D, b.uuid)]);
   return sydOrder(D).filter(x => !bad.has(x.uuid) && (x.place.mode === 'orbit' || x.place.mode === 'bary') && ['planet', 'moon', 'star', 'comet', 'art'].includes(sydCat(x))); }   // v1.4.1: and stars sharing a centre
 function sydPlaceB(D, b){ const pl = b.place; let h = '';
+  if (sydCat(b) === 'star' && pl.mode === 'orbit' && D.mode !== 'free' && sydPairs(D).some(p => p.B === b && !p.bary))   // v1.4.2
+    h += `<p class="shint">Two stars both go round the point between them. Sharing a centre draws that, and gives truer periods, checks and habitable zones. Planets and moons keep the stars they orbit.</p><button class="ibtn" data-y="allbary">Make every star share a centre</button>`;
   if (pl.mode === 'lagrange'){ const C = sydLagCands(D, b);
     if (sydCat(b) === 'belt'){ h += sydSel('place.of', 'Of', C.map(x => [x.uuid, x.name || sydK(x).n]), pl.of || '') + sydSel('place.pt', 'Points', [[4, 'L4'], [5, 'L5'], [45, 'L4 and L5']], +pl.pt || 45)
         + sydNum(b, 'phys.spread', 'Spread (degrees)', 'How far the swarm reaches round each point.', { dim:null }) + `<p class="shint">A trojan swarm sharing the body's orbit, spread round each point.</p>`; return h; }
@@ -13585,7 +13659,7 @@ function sydGenHosts(X, o, only){
   const stars = X.bodies.filter(x => sydCat(x) === 'star' && !sydK(x).bh);
   const leafHost = st => { const sp = sydStarProps(st.kind, st.phys.spec) || {}, Ms = sydMassOf(st)/SYD_MSUN, [L, T] = light([st]);
     let aOut = 45*Math.cbrt(Ms); const N = g.leaf.get(st.uuid); if (N) aOut = Math.min(aOut, 0.9*outer(N));
-    for (const pr of sydPairs(X).filter(p => !p.bary && (p.A === st || p.B === st))){ const oth = pr.A === st ? pr.B : pr.A; aOut = Math.min(aOut, 0.9*sydHwS(sydMassOf(oth)/(sydMassOf(pr.A) + sydMassOf(pr.B)), pr.e)*pr.a); }
+    for (const pr of sydPairs(X).filter(p => !p.bary && (p.A === st || p.B === st))){ const oth = pr.A === st ? pr.B : pr.A; const mA = pr.mIn || sydMassOf(pr.A); aOut = Math.min(aOut, 0.9*sydHwS((oth === pr.A ? mA : sydMassOf(pr.B))/(mA + sydMassOf(pr.B)), pr.e)*pr.a); }
     return { id:st.uuid, star:st, parent:st.uuid, around:null, name:st.name || sydK(st).n, Ms, L, T, aIn:Math.max(0.02, 0.06*Math.sqrt(L), (+st.phys.R || +sp.R || SYD_RSUN)/AU_KM*4), aOut }; };
   const groupHost = G => { const Ms = G.m/SYD_MSUN, [L, T] = light(G.stars.filter(s => !sydK(s).bh));
     return { id:G.id, group:G, parent:null, around:G === g.def ? null : G.id, name:G.name, Ms, L, T, aIn:Math.max(0.02, 0.06*Math.sqrt(L), 1.15*sydHwP(G.B.m/G.m, G.e)*G.a), aOut:Math.min(45*Math.cbrt(Ms), 0.9*outer(G)) }; };
@@ -13615,7 +13689,13 @@ function sydGenPlan(X, H, o){
   const hillGap = (m1, m2, a1, k) => { const cH = Math.cbrt((m1 + m2)/(3*Ms*SYD_MSUN)), den = 1 - k*cH/2; return den > 0.15 ? a1*(1 + k*cH/2)/den : Infinity; };
   const wide = a => a*Math.pow(2 + rnd()*0.6, 2/3);   // a period ratio of 2 to 2.6
   let prev = null;
-  const place = (a, kind) => { const K = SYD_KINDS[kind], gi = !!K.giant, R = (K.R || 6371)*(gi ? 0.85 + rnd()*0.3 : 0.75 + rnd()*0.5), M = massOf(kind, R), kH = gi ? 10 + rnd()*2 : 15 + rnd()*30;
+  // v1.4.2: a giant's mass comes first and its size from it (gas giants: Fortney et al. 2007; ice giants: Chen & Kipping 2017),
+  // so the mass the designer works out from the size matches; hot Jupiters are puffed up 10 to 40% by their star's heat
+  const place = (a, kind) => { const K = SYD_KINDS[kind], gi = !!K.giant; let R, M;
+    if (SYD_GASK.has(kind)){ M = massOf(kind, 0); R = sydGiantRFromM(M)*(kind === 'hotjupiter' ? 1.1 + rnd()*0.3 : 1); }
+    else if (kind === 'icegiant'){ M = massOf(kind, 0); R = sydRFromMass(M); }
+    else { R = (K.R || 6371)*(0.75 + rnd()*0.5); M = massOf(kind, R); }
+    const kH = gi ? 10 + rnd()*2 : 15 + rnd()*30;
     if (prev){ let need = hillGap(prev.M, M, prev.a, gi || prev.gi ? Math.min(kH, prev.k) : prev.k); if (!isFinite(need)) need = wide(prev.a); if (a < need) a = need; }
     if (a > aOut) return null;
     const e = Math.min(0.2, 0.03*Math.sqrt(-2*Math.log(Math.max(1e-9, rnd())))), t = teqAt(a);
@@ -13670,7 +13750,7 @@ function sydGenHost(X, H, o){
   const planets = [];
   for (const c of G.plan){ if (clash(c)) continue;
     const b = put(c.kind, par, b => { Object.assign(b.place, { mode:'orbit', a:+c.a.toPrecision(5), e:+c.e.toFixed(4), i:+(rnd()*2.5).toFixed(2), node:deg(), argp:deg(), phase:deg(), retro:false });
-      b.phys.R = Math.round(c.R); if (SYD_KINDS[c.kind].giant){ b.phys.M = +c.M.toPrecision(4); b.over.M = true; } if (c.sud) b.phys.sud = c.sud; b.look.seed = Math.floor(rnd()*9000) + 1000; });
+      b.phys.R = Math.round(c.R); if (SYD_KINDS[c.kind].giant){ b.phys.M = +c.M.toPrecision(4); const back = sydPlanetMassR(c.kind, b.phys.R); if (back == null || Math.abs(back/c.M - 1) > 0.02) b.over.M = true; } if (c.sud) b.phys.sud = c.sud; b.look.seed = Math.floor(rnd()*9000) + 1000; });
     planets.push([b, c]); }
   // moons and rings
   for (const [p, c] of planets){ const giant = !!SYD_KINDS[c.kind].giant, nm = o.moons === 0 ? 0 : giant ? (o.moons === 1 ? Math.floor(rnd()*4) : 2 + Math.floor(rnd()*7)) : (rnd() < (o.moons === 1 ? 0.3 : 0.6) ? 1 + (o.moons === 2 && rnd() < 0.4 ? 1 : 0) : 0);
@@ -13766,7 +13846,7 @@ window.DAYBREAK_MAP = { GAIA_SHELL, setGaiaShell, CLS, CLSF, applyClassFilter, c
   scenExportText, scenExportRows, scenRowValues, scenNearestMap, scenImportText, scenCsvParse, scenNearest, setScen, scenFacVis, scenWriteRecovery, scenReadRecovery, scenClearRecovery, scenStartup, slipPickables, scenNfPos, scenNfSync, scenParseRA, scenParseDec, scenModal, fieldObjOrNamed };
 Object.assign(window.DAYBREAK_MAP, { SYD, sydRebuild, sydFromBuiltin, sydDerive, sydStarProps, sydMassFromR, sydHZ, sydFrost, sydChecks, sydReadouts, sydOpen, sydClose, sydStart,
   sydExportRows, SYD_COLS, SYD_KINDS, stepDesign, sysJD, sydClockSet, sydClockReset, sydCands, sydNewBody, sydDesignOf, sydHostObj, sydEdit, sydSelect, sydSpec, sydPeriod, sydHill, sydTeq });   // v1.3.0
-Object.assign(window.DAYBREAK_MAP, { sydBhR, sydBhPh, sydBhIsco, sydHwS, sydHwP, sydPairs, sydLagMu, sydGenInto, sydGenPlan, sydGenHosts, sydHouData, sydCloneDesign, sydSchemaOf, SYD_LENS, sydLensStep, get sysCam(){ return sysCam; }, sydStepOrder, sydLightFor, stepSystem, sydMoonMatch, sydBuild, get J2000(){ return J2000; }, get EZ(){ return EZ; }, THREE, sydGroups, sydWarnList, sydSyncAlt });   // v1.4.0, v1.4.1
+Object.assign(window.DAYBREAK_MAP, { sydBhR, sydBhPh, sydBhIsco, sydHwS, sydHwP, sydPairs, sydLagMu, sydGenInto, sydGenPlan, sydGenHosts, sydGiantMassFromR, sydGiantRFromM, sydRFromMass, sydPlanetMassR, sydOClusters, SYD_SOLM, sydHouData, sydCloneDesign, sydSchemaOf, SYD_LENS, sydLensStep, get sysCam(){ return sysCam; }, sydStepOrder, sydLightFor, stepSystem, sydMoonMatch, sydBuild, get J2000(){ return J2000; }, get EZ(){ return EZ; }, THREE, sydGroups, sydWarnList, sydSyncAlt });   // v1.4.0, v1.4.1
 Object.defineProperty(window.DAYBREAK_MAP, 'follow', { get:() => follow });   // v1.4.1: for the tests (Object.assign would copy the value once)
 function route(){ const m = location.hash.match(/#\/obj\/([a-z0-9-]+)/); if (m){ const o=objById(m[1]); if (o){ showObject(o); return true; } } return false; }
 showCatalogue();
