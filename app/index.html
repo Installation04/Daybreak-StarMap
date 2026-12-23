@@ -794,7 +794,7 @@ body.setdock #sydi,body.setdock #info{visibility:hidden}
 <!-- d20: the About sheet -->
 <div class="ov" id="ovAbout" hidden>
  <div class="sheet narrow" role="dialog" aria-modal="true" aria-labelledby="aboutH">
-  <div class="sh"><div><h2 id="aboutH">About this map</h2><p>Version 1.4.3. What it is, and where everything came from</p></div>
+  <div class="sh"><div><h2 id="aboutH">About this map</h2><p>Version 1.4.4. What it is, and where everything came from</p></div>
    <button class="x" id="aboutX" aria-label="Close">&times;</button></div>
   <div class="sb">
 
@@ -10839,7 +10839,7 @@ if (sol) slipSet('From', sol);
 // remembered in localStorage 'daybreak.savedir'; a recovery copy in the app's local data folder); in a plain browser
 // files download and upload instead, and the recovery copy and the last scenario live in localStorage.
 var SCEN = null;
-const SCEN_SCHEMA = 4, SCEN_APP = '1.4.3', SCEN_FORMAT = 'daybreak-scenario';
+const SCEN_SCHEMA = 4, SCEN_APP = '1.4.4', SCEN_FORMAT = 'daybreak-scenario';
 const SCEN_STATUS = [
   ['surveyed', 'Surveyed', 'Visited and charted. Nobody holds it.'],
   ['claimed', 'Claimed', 'Claimed by the faction, with no one living there.'],
@@ -13785,7 +13785,7 @@ function sydGenPlan(X, H, o){
     return sydPick(rnd, [['ice', 3], ['barren', 3], ['minineptune', 1.5]]); };
   const giantAt = a => a < fl*4 ? sydPick(rnd, [['gasgiant', 6], ['icegiant', 2.5]]) : sydPick(rnd, [['icegiant', 5], ['gasgiant', 2.5]]);
   const outerAt = () => sydPick(rnd, o.giants === 'rare' ? [['ice', 3], ['dwarf', 2], ['minineptune', 1.5], ['icegiant', 0.3]] : [['ice', 3], ['dwarf', 2], ['icegiant', 1.5], ['minineptune', 1]]);
-  const massOf = (k, R) => { if (k === 'gasgiant' || k === 'hotjupiter'){ const z = (rnd() + rnd() + rnd() + rnd() - 2)/0.5774; return Math.min(1500, Math.max(30, 150*Math.pow(10, 0.3*z))); }
+  const massOf = (k, R) => { if (k === 'gasgiant' || k === 'hotjupiter'){ const z = (rnd() + rnd() + rnd() + rnd() - 2)/0.5774; return Math.min(1500, Math.max(30, 0.004*Ms*SYD_MSUN), Math.max(30, 150*Math.pow(10, 0.3*z))); }   // v1.4.4: no heavier than 0.4% of what they go round, or faint red dwarfs get giants too heavy to space out
     if (k === 'icegiant') return 10 + rnd()*15; return sydMassFromR(R) || SYD_KINDS[k].M || 1; };
   const hillGap = (m1, m2, a1, k) => { const cH = Math.cbrt((m1 + m2)/(3*Ms*SYD_MSUN)), den = 1 - k*cH/2; return den > 0.15 ? a1*(1 + k*cH/2)/den : Infinity; };
   const wide = a => a*Math.pow(2 + rnd()*0.6, 2/3);   // a period ratio of 2 to 2.6
@@ -13813,6 +13813,21 @@ function sydGenPlan(X, H, o){
     for (let k = 0; k < want; k++){ const at = z0*Math.exp(Math.max(L0, step*(k + 0.2 + 0.5*rnd()))), kd = want > 3 ? 'terran' : sydPick(rnd, [['terran', 4], ['ocean', 2.5], ['superearth', 1], ['eyeball', T < 4000 ? 2 : 0]]), was = prev;
       got = place(want > 3 && k ? Math.min(at, prev.a*1.05) : at, want > 3 && k % 3 === 2 ? 'ocean' : kd, 11); if (got == null) break; if (got > z1){ plan.pop(); prev = was; break; } i++; }
     nP = Math.max(nP, i + nG); a = Math.max(z1*1.06, prev ? next(prev.a) : 0); }
+  // v1.4.4: the rocky worlds are spread from near the star to a point 0.2 to 0.7 of the way to the frost line (Mars is at 0.56), evenly in
+  // ratio with some scatter. Before, they started close in and stepped out by little more than the least spacing that lasts, so a few worlds
+  // all sat by the star with nothing between them and the giants. No step is planned wider than 2.2, so two or three worlds start further out.
+  // Round a pair whose inner limit is already past that point, the old way out from the limit still holds
+  // hot Jupiters used to turn up in about 4 systems in 1,000, always as the first world; few now start that close, so one is placed on purpose at that rate
+  const aHot = Math.sqrt(L)*Math.pow(278.6/1100, 2);
+  if (!want && o.giants !== 'rare' && nP > nG && aHot > aIn && aHot < aOut && rnd() < 0.003 && place(aIn + rnd()*(aHot - aIn), 'hotjupiter') != null) i++;
+  const nR = nP - nG, zR = want ? 0 : Math.min(fl*(0.2 + 0.5*rnd()), aOut*0.9);
+  if (nR > 0 && zR > aIn){ const zA = nR > 1 ? Math.min(zR, Math.max(a, zR/Math.pow(2.2, nR - 1))) : zR, st = nR > 1 ? Math.log(zR/zA)/(nR - 1) : 0;
+    while (i < nR){ let at = zA*Math.exp(st*(i + (i && i < nR - 1 ? (rnd() - 0.5)*0.4 : 0))); const was = prev;
+      if (prev){ const g0 = hillGap(prev.M, prev.M, prev.a, prev.k); at = Math.max(at, prev.a*1.25, isFinite(g0) ? g0 : 0); }
+      if (at >= fl*0.85) break; const kd = rockyAt(at, i); if ((got = place(at, kd)) == null) break;
+      if (hz && SYD_HZW.has(kd) && got > hz[3]){ plan.pop(); prev = was; if ((got = place(got, rockyAt(got, i))) == null) break; }   // spacing moved it out of the zone: pick again for where it landed
+      i++; }
+    if (prev) a = next(prev.a); }
   while (i < nP - nG && a < fl*0.85){ if ((got = place(a, rockyAt(a, i))) == null) break; i++; a = next(got); }   // rocky worlds, out to the frost line
   if (nG > 0 && i < nP){ a = Math.max(a, fl*(1 + rnd()*0.4)); for (let k = 0; k < nG && i < nP; k++){ if ((got = place(a, giantAt(a))) == null) break; i++; a = next(got); } }   // the giants
   while (i < nP){ if (a < fl) a = fl*(1 + rnd()*0.4); if ((got = place(a, outerAt())) == null) break; i++; a = next(got); }   // anything left, beyond them
@@ -13879,7 +13894,11 @@ function sydGenHost(X, H, o){
     if (giant && o.moons > 0 && rnd() < (o.moons === 1 ? 0.25 : 0.45)) put('ring', p.uuid, b => { b.phys.rin = Math.round(c.R*1.3); b.phys.rout = Math.round(c.R*(2 + rnd()*0.4)); }); }
   // belts and discs, inside this place's room
   if (o.belts && planets.length){ const pa = planets.map(([b]) => +b.place.a).sort((x, y) => x - y), rock = planets.filter(([, c]) => c.a < G.fl).map(([b]) => +b.place.a), gi = planets.filter(([, c]) => c.a >= G.fl).map(([b]) => +b.place.a);
-    if (rock.length && gi.length){ const r0 = Math.max(...rock)*1.25, r1 = Math.min(...gi)*0.75; if (r1 > r0*1.2) put('belt', par, b => { b.phys.r0 = +r0.toPrecision(3); b.phys.r1 = +r1.toPrecision(3); }); }
+    if (rock.length && gi.length){ // v1.4.4: just inside the first world past the frost line, with the Solar System's proportions: the main belt runs between Jupiter's 4:1 and
+      // 2:1 resonances, 0.40 to 0.63 of its distance (Kepler's third law). It used to fill the whole gap, however wide. Left out where it doesn't fit
+      const g1 = Math.min(...gi), r1 = g1*(0.60 + 0.06*rnd()), r0 = Math.max(r1/(1.3 + 0.35*rnd()), Math.max(...rock)*1.25);
+      const inWay = ex.some(x => +x.place.a*(1 + (+x.place.e || 0)) > r0*0.9 && +x.place.a*(1 - (+x.place.e || 0)) < r1*1.1) || belts.some(x => +x.phys.r1 > r0 && +x.phys.r0 < r1);
+      if (r1 > r0*1.15 && !inWay) put('belt', par, b => { b.phys.r0 = +r0.toPrecision(3); b.phys.r1 = +r1.toPrecision(3); b.phys.h = +((r0 + r1)*0.045).toPrecision(3); }); }
     const top = pa[pa.length - 1]; if (top){ const k0 = Math.max(top*1.4, 30*Math.sqrt(Lst)); if (k0*1.65 <= H.aOut/0.9) put('kuiper', par, b => { b.phys.r0 = +k0.toPrecision(3); b.phys.r1 = +(k0*1.65).toPrecision(3); b.phys.h = +(k0*0.15).toPrecision(3); }); } }
   if (o.oort){ const k = Math.sqrt(Ms); put('oortin', par, b => { b.phys.r0 = Math.round(2000*k); b.phys.r1 = Math.round(20000*k); }); put('oortout', par, b => { b.phys.r0 = Math.round(20000*k); b.phys.r1 = Math.round(100000*k); }); }
   return added.length; }
