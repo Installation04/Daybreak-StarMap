@@ -442,6 +442,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-ui);font
 </aside>
 <aside id="sydi" class="ui">
   <div class="hd"><div class="tx"><h2 id="sydiTitle"></h2><p id="sydiSub"></p></div></div>
+  <div class="stabs rtabs"><button class="on" data-rt="body">Body</button><button data-rt="set">Settings</button></div>
   <div class="sbody" id="sydiBody"></div>
 </aside>
 
@@ -460,7 +461,14 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-ui);font
   <div><span class="k">Volume</span><span class="v" id="rVol">—</span></div>
 </div>
 
+<!-- v1.4.3: the contents of the system you are in -->
+<aside id="sysc" class="ui">
+  <div class="hd"><div class="tx"><h2 id="syscTitle">Contents</h2><p id="syscSub"></p></div><button class="x" id="syscClose" aria-label="Close the contents list">&times;</button></div>
+  <div class="sbody" id="syscBody"></div>
+</aside>
+
 <div id="console" class="ui">
+  <div id="sbar"></div>
   <div id="modes">
     <button class="ibtn" id="mReset" title="Put the whole map back to how it loads: every layer and slider at its default, nothing selected, and the camera at the opening view">Reset map</button>
   </div>
@@ -468,6 +476,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-ui);font
 
 <div id="br" class="ui">
   <div id="layers">
+    <div class="stabs rtabs" id="setTabs"><button data-rt="body">Body</button><button class="on" data-rt="set">Settings</button></div>
     <label><input type="checkbox" data-layer="clouds" checked> Procedural star clouds</label>
     <label><input type="checkbox" data-layer="stars" checked> Star field</label>
     <label><input type="checkbox" data-layer="named" checked> Named stars</label>
@@ -759,13 +768,33 @@ p.snote{margin:10px 0 0;font-size:11px;line-height:1.5;color:var(--mute);border-
 #layers .lgrp{font:600 10px var(--f-ui);letter-spacing:.12em;text-transform:uppercase;color:var(--mute);margin-top:8px;padding-top:8px;border-top:1px solid var(--line)}
 #scenLocTxt{font:11px var(--f-mono);color:var(--ink2);margin:3px 0 5px;word-break:break-all;max-width:280px}
 @media (max-width:980px){#scen{left:14px;right:14px;width:auto;top:64px;bottom:auto;max-height:66vh}}
+/* ---------- v1.4.3: the system bar, the contents list, and settings as a tab of the right-hand column ---------- */
+#sbar{display:none;flex-wrap:wrap;justify-content:center;align-items:center;gap:5px;background:var(--glass);border:1px solid var(--line);border-radius:12px;padding:6px;backdrop-filter:blur(10px)}
+#sbar.on{display:flex}
+#sbar .ibtn{height:26px;font-size:11.5px;padding:0 9px;max-width:230px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#sbar .ibtn.on{background:rgba(127,227,255,.16);border-color:rgba(127,227,255,.45);color:#fff}
+#sbar .ibtn[disabled]{opacity:.35;cursor:default}
+#sbar .crd{font:11px var(--f-mono);color:var(--ink2);padding:0 4px;min-width:118px;text-align:center}
+#sysc{position:fixed;z-index:5;top:64px;bottom:110px;left:14px;width:350px;max-width:calc(100vw - 28px);background:var(--glass);border:1px solid var(--line);border-radius:14px;backdrop-filter:blur(12px);display:none;flex-direction:column;overflow:hidden;box-shadow:0 10px 40px rgba(0,0,0,.35)}
+#sysc.open{display:flex}
+#sysc .hd{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;padding:14px 16px 10px;flex:none}
+#sysc .hd h2{margin:0;font:700 16px var(--f-ui);letter-spacing:-.01em;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:280px}
+#sysc .hd p{margin:2px 0 0;font-size:11.5px;color:var(--mute)}
+#sysc .sbody{display:flex;flex-direction:column;gap:3px;flex:1;min-height:0;padding:0 12px 14px;overflow-y:auto;overscroll-behavior:contain}
+#sysc .yrow:hover{background:rgba(255,255,255,.06)}
+.rtabs{flex:none;padding:0 12px 8px}
+#setTabs{display:none;padding:0 0 6px;position:sticky;top:-12px;background:#12161c;z-index:1;margin:-12px 0 0;padding-top:12px}
+body.setdock #layers{position:fixed;z-index:6;top:64px;bottom:110px;right:14px;width:340px;max-height:none;border-radius:14px;box-sizing:border-box}
+body.setdock #setTabs{display:flex}
+body.setdock #sydi,body.setdock #info{visibility:hidden}
+@media (max-width:980px){#sysc{left:14px;right:14px;width:auto;top:64px;bottom:auto;max-height:50vh}}
 </style>
 <div id="hint">Drag to orbit · scroll or hold +/− to zoom · click to select and lock on, click again to fly</div>
 
 <!-- d20: the About sheet -->
 <div class="ov" id="ovAbout" hidden>
  <div class="sheet narrow" role="dialog" aria-modal="true" aria-labelledby="aboutH">
-  <div class="sh"><div><h2 id="aboutH">About this map</h2><p>Version 1.4.2. What it is, and where everything came from</p></div>
+  <div class="sh"><div><h2 id="aboutH">About this map</h2><p>Version 1.4.3. What it is, and where everything came from</p></div>
    <button class="x" id="aboutX" aria-label="Close">&times;</button></div>
   <div class="sb">
 
@@ -877,7 +906,7 @@ p.snote{margin:10px 0 0;font-size:11px;line-height:1.5;color:var(--mute);border-
    <p>A scenario is a separate file that sits on top of the map and never changes it. Open the scenario panel with the button at the top, start a new one, and anything you add goes into that file: factions, designations and new stars. Close it and the map is exactly as it shipped.</p>
    <p>Factions come first. Give one a name, a short code and a colour. The Human Sphere and the Covenant are already there as chart factions, read-only, so you can filter and export them alongside your own.</p>
    <p>To designate a star, select it and press Designate in its panel. A Daybreak system keeps its chart name and gains a faction and a status. A catalogue star can take a name of its own as well, and keeps every designation it already had. The status is one of surveyed, claimed, outpost, colony, contested or abandoned. One faction per star, for now.</p>
-   <p>New star puts a star where the catalogues have none. Type its position in galactic X, Y and Z, in l, b and distance, or in RA, Dec and distance, or click the map and set the height with the slider. It gets a DBK number, takes its colour from the class you give it, and is drawn with a ring so nobody mistakes it for a real star. If you place it on top of a real one, the map asks whether you meant that star.</p>
+   <p>New star puts a star where the catalogues have none. Type its position in galactic X, Y and Z, in l, b and distance, or in RA, Dec and distance, or click the map and set the height with the slider. It can be a black hole, a neutron star, a pulsar or a magnetar as well as an ordinary star. It gets a DBK number, takes its colour from the class you give it, and is drawn with a ring so nobody mistakes it for a real star. If you place it on top of a real one, the map asks whether you meant that star.</p>
    <p>Notes can be laid out. A line starting ## is a section heading and ### a sub-heading for a world or a station; a line starting - is a bullet, a blank line starts a new paragraph and **text** is bold. The toolbar over the box adds these for you, with preset sections (Overview, Worlds, History, Population, Government, Military, Economy, Forerunner sites, Human sites, Covenant sites, Points of interest), and Preview shows how the panel will read.</p>
    <p>Save writes the scenario to your save folder, which you choose the first time. Undo and redo cover every edit, and a recovery copy is kept while you work, so a crash costs you a minute at most. Export writes the systems you choose to a CSV, every catalogue designation, class, distance from Sol and height above the plane included, or a points file for Houdini.</p>
    <p>If you want your work in Daybreak, send me the scenario file.</p>
@@ -885,16 +914,21 @@ p.snote{margin:10px 0 0;font-size:11px;line-height:1.5;color:var(--mute);border-
    <h3>Designing systems</h3>
    <p>Any star can have a system of your own: a catalogue star, a Daybreak system, a new star, or an empty point in space for something with no star at all.</p>
    <p>Select it and press <span class="kbd">Design system</span>. On a system the map already models, such as Sol, Epsilon Eridani or Soell, you start from a copy, and the original stays as it is. A copy of Sol carries the real masses of the planets and the larger moons. <span class="kbd">Revert to built-in</span> brings it back.</p>
-   <p>The designer opens inside the system view. Bodies are on the left, the selected body's details are on the right, and Add has everything from stars and gas giants to comets, Oort clouds and orbital rings. A body either orbits something, sits at a fixed position, or rides along on another body. Drag a body along its orbit to move it, or drag the orbit to resize it.</p>
+   <p>The designer opens inside the system view. Bodies are on the left, the selected body's details are on the right, and Add has everything from stars and gas giants to comets, Oort clouds and rings: natural, artificial, or built round a world. A body either orbits something, sits at a fixed position, or rides along on another body. Drag a body along its orbit to move it, or drag the orbit to resize it.</p>
    <p>Realistic fills in what real astronomy would give you: a star's mass, size and brightness from its spectral type, a planet's mass from its size (a gas giant's only up to about Jupiter's size, since bigger ones are all much the same size whatever their mass), a period from the orbit. It also warns you when a moon is too close to survive or two planets are packed too tightly. Every value can be overridden, and a mass you type stays when you change the size; <span class="kbd">Use the computed value</span> goes back. Free turns all of that off, so you can put a ring world round a black hole if you want to.</p>
-   <p>The clock lets you pause, speed up or step through time. It goes back to today's date when you leave.</p>
+   <p>Time stands still while you edit; press <span class="kbd">Play</span> to set it going. It goes back to today's date when you leave the system.</p>
+   <p>Settings opens as a tab beside the body you are editing.</p>
    <p>Designs save with the scenario, undo and redo cover them, and Export writes a system's bodies to a CSV. If you want a system in Daybreak, send me the scenario file.</p>
 
-   <p><span class="kbd">Generate</span> fills a system for you. It places planets outwards from each star, and round pairs of stars that share a centre where there is room, rocky ones inside the frost line and giants beyond it, spaced so they would last, then adds moons, belts and an Oort cloud by chance. Giant planets sets how many giants it aims for. It's plausible, not a survey. The same seed gives the same system, and it adds to what you've built unless you tell it to replace it.</p>
+   <p><span class="kbd">Generate</span> fills a system for you. It places planets outwards from each star, and round pairs of stars that share a centre where there is room, rocky ones inside the frost line and giants beyond it, spaced so they would last, then adds moons, belts and an Oort cloud by chance. Giant planets sets how many giants it aims for, and Habitable worlds how many go inside the habitable zone, up to what the zone has room for. It's plausible, not a survey. The same seed gives the same system, and it adds to what you've built unless you tell it to replace it.</p>
    <p>A system can have up to four stars. A companion can orbit the main star, or the two can share a centre, and the designer tells you where planets can orbit one star or both without being thrown out. Every star lights the planets. If your stars orbit one another the older way, <span class="kbd">Make every star share a centre</span> on any companion switches them all in one step.</p>
    <p>Any body can sit at one of the five Lagrange points of a pair, which is where the Halos sit, between a gas giant and one of its moons.</p>
    <p>Stars that share a centre. Set a companion to share a centre with the main star and the two swing round a point between them. A third star can share a centre with that pair, as Joori does with Urs and Fied. Planets can orbit either star, the pair or the whole system, and the checks follow the same nesting: stable zones round each star and pair (Holman and Wiegert 1999) and whether the three stay together (Mardling and Aarseth 2001).</p>
    <p>Accepting a warning. Some systems break the rules on purpose. Accept greys a warning out and saves that with the system; Restore brings it back.</p>
+   <p>A planet and a large moon can share a centre, as Pluto and Charon do. Pick it under Placement on the moon, and both go round the point their masses set.</p>
+   <p>Moons are tidally locked unless you say otherwise, so a day lasts one orbit and the same side always faces the planet. The tick box is there for planets too.</p>
+   <p>Stations. Synchronous orbit keeps one over the same spot on the world below. Finish switches a model between a hologram and a solid one. Destroyed leaves a wreck where the station was, on the same orbit, so salvagers can find it, and the list marks it as destroyed. A space elevator hangs its station at synchronous height on its own, and moves it if the day length changes.</p>
+   <p>A city marks a place on a world's surface by latitude and longitude and turns with it. Glassed is a planet type, and a look any rocky world can take; Glow runs from fresh from the bombardment to long cooled.</p>
    <p>While the designer is open, clicks only pick bodies in the system you are editing. Search still finds anything.</p>
    <p>Black holes, pulsars and magnetars are in Add with the stars, and the galaxy map marks a system built round one. Dyson swarms, shells and rings are under Megastructures, and the Forerunner group has Halos, Lesser Rings, shield worlds, portals and the rest, sized from the Daybreak wiki where it gives a size and marked as constructed where it doesn't. If your scenario needs an Ark or a Dyson sphere like the one under Onyx, they're there too.</p>
    <p>Export can write a system for Houdini, and <span class="kbd">Save system as</span> writes one system to its own file, so you can send a single system without the whole scenario.</p>
@@ -902,6 +936,7 @@ p.snote{margin:10px 0 0;font-size:11px;line-height:1.5;color:var(--mute);border-
    <h3>Going into a star system</h3>
    <p>Get within about a third of a light year of a star and the map stops treating it as a point of light and builds the system around it, with planets, moons and orbit lines.</p>
    <p>Try Sol. Select it, press <span class="kbd">Enter system</span>, and note that you land on Earth rather than the Sun.</p>
+   <p>The bar at the bottom pauses, slows and speeds up time in any system, and opens the contents list, where a click takes you to a body. <span class="kbd">Lock camera</span> keeps the view on the selected body however fast it moves, until you unlock it.</p>
    <p>Everything in here is true scale against true orbital distance, which is unflattering to planets. They are specks until you are almost on top of them. Positions run on the real clock, so Jupiter is wherever Jupiter is this afternoon. The house icon at the top gets you back to the galaxy.</p>
    <figure><img src="help/system.webp" width="1500" height="943" loading="lazy" decoding="async" alt="Earth drawn at true scale inside the Sol system, with its information panel open"><figcaption>Earth, at true size against true orbital distance, with the clock running.</figcaption></figure>
 
@@ -5015,7 +5050,7 @@ const D2R = Math.PI/180;
 const R0 = 26000;                 // Sun–galactic-centre distance, ly
 const LY_PER_PC = 3.26156;
 const fmt = n => Math.round(n).toLocaleString('en-GB');
-const fmtLy = n => n <= 0 ? '0 ly' : n < 1.5e-7 ? Math.round(n*9.4607e12).toLocaleString('en-GB')+' km' : n < 0.02 ? (n*63241.1).toFixed(n*63241.1<10?2:1)+' AU' : n < 10 ? n.toFixed(2)+' ly' : n < 1000 ? n.toFixed(0)+' ly' : n < 1e5 ? (n/1000).toFixed(1)+' kly' : (n/1000).toFixed(0)+' kly';
+const fmtLy = n => n <= 0 ? '0 ly' : n < 1.05e-13 ? Math.round(n*9.4607e15)+' m' : n < 1.05e-12 ? (n*9.4607e12).toFixed(1)+' km' : n < 1.5e-7 ? Math.round(n*9.4607e12).toLocaleString('en-GB')+' km' : n < 0.02 ? (n*63241.1).toFixed(n*63241.1<10?2:1)+' AU' : n < 10 ? n.toFixed(2)+' ly' : n < 1000 ? n.toFixed(0)+' ly' : n < 1e5 ? (n/1000).toFixed(1)+' kly' : (n/1000).toFixed(0)+' kly';
 const fmtT = s => { const m=Math.floor(s/60), sec=s-m*60; return m+':'+(sec<10?'0':'')+sec.toFixed(1); };
 const clamp = (v,a,b) => Math.max(a, Math.min(b, v));
 const smooth = (a,b,x) => { const t = clamp((x-a)/(b-a),0,1); return t*t*(3-2*t); };
@@ -7549,7 +7584,8 @@ function renderSystems(){
   sysCam.position.copy(SHIFT).sub(activeSys.anchor).add(camera.position).multiplyScalar(AU_PER_LY); sysCam.quaternion.copy(camera.quaternion);
   sysCam.fov = camera.fov; sysCam.aspect = camera.aspect;
   const dT = controls.target.distanceTo(camera.position)*AU_PER_LY;
-  sysCam.near = Math.max(1e-8, dT*0.002); sysCam.far = Math.max(400, dT*6000); sysCam.updateProjectionMatrix();   // v45: 1.5 km near floor, was 30 km
+  sysCam.near = dT < 1.25e-6 ? Math.max(1e-16, dT*0.008) : Math.max(1e-8, dT*0.002);   // v1.4.3: closer than 190 km the near plane comes in too
+  sysCam.far = Math.max(400, dT*6000); sysCam.updateProjectionMatrix();   // v45: 1.5 km near floor, was 30 km
   // orbit lines fade when you are close to a body so they do not slice through the view
   if (activeSys.design){ sydFade(activeSys); return; }
   for (const o of activeSys.bodies){ if (o.star || o.belt) continue; const d = o.posAU.distanceTo(sysCam.position), r = o.R/AU_KM; const near = smooth(r*4, r*60, d);
@@ -8789,12 +8825,16 @@ function buildSearchKeys(){
 const home = { target: new THREE.Vector3(0,0,0), pos: new THREE.Vector3(-70000, 95000, 110000) };
 camera.position.copy(home.pos); controls.target.copy(home.target);
 let fly = null; const _flyD = new THREE.Vector3();
-function flyTo(target, pos, dur, obj){ follow = null; fly = { t0: performance.now(), dur: dur||2600, p0: camera.position.clone(), t0v: controls.target.clone(), p1: pos.clone().sub(SHIFT), t1: target.clone().sub(SHIFT), obj: obj||null }; }
+function flyTo(target, pos, dur, obj){ follow = null; if (LOCK && obj && obj !== LOCK && obj.sys === LOCK.sys) LOCK = obj; fly = { t0: performance.now(), dur: dur||2600, p0: camera.position.clone(), t0v: controls.target.clone(), p1: pos.clone().sub(SHIFT), t1: target.clone().sub(SHIFT), obj: obj||null, rel: (obj && pos._rel) || null }; }
+// v1.4.3: where the camera stops, as an offset from the body. Added to a position 26,000 ly from the core it would be rounded to the nearest
+// few tens of km, which is nothing to a planet and everything to a station 2 km wide
+function camRel(p, off){ const pos = p.clone().add(off); pos._rel = off; return { target:p, pos }; }
 const ease = t => t<0.5 ? 4*t*t*t : 1-Math.pow(-2*t+2,3)/2;
 // v16: selecting something moves the orbit pivot to it and leaves the camera exactly where it was. Easing
 // rather than snapping keeps a drag that is already in flight from jumping, and 250 ms is short enough that
 // the next input lands on the new pivot. A flight in progress wins, because flight sets the target itself.
 let pivot = null;
+var LOCK = null;   // v1.4.3: the body the camera is locked to
 function setPivot(o, dur){
   if (!o) return;
   if (follow && follow !== o) follow = null;
@@ -8815,13 +8855,14 @@ function stepFly(now){
   if (!fly) return;
   // v46: a flight to a body tracks it. A moon can cover a few hundred km during the flight, which used to leave
   // the pivot that far off its centre until follow caught up; that was invisible at 28,000 km and is not at 190.
-  if (fly.obj){ const nt = lposOf(fly.obj); _flyD.copy(nt).sub(fly.t1); fly.t1.copy(nt); fly.p1.add(_flyD); }
+  if (fly.obj){ const nt = lposOf(fly.obj); _flyD.copy(nt).sub(fly.t1); fly.t1.copy(nt); if (fly.rel) fly.p1.copy(nt).add(fly.rel); else fly.p1.add(_flyD); }
   const u = Math.min(1, (now-fly.t0)/fly.dur), e = ease(u);
   controls.target.lerpVectors(fly.t0v, fly.t1, e);
-  const d0 = fly.p0.distanceTo(fly.t0v), d1 = fly.p1.distanceTo(fly.t1);
-  const dir = fly.p0.clone().sub(fly.t0v).normalize().lerp(fly.p1.clone().sub(fly.t1).normalize(), e).normalize();
+  const d0 = Math.max(1e-15, fly.p0.distanceTo(fly.t0v)), d1 = Math.max(1e-15, fly.rel ? fly.rel.length() : fly.p1.distanceTo(fly.t1));
+  const dir = fly.p0.clone().sub(fly.t0v).normalize().lerp((fly.rel ? fly.rel.clone() : fly.p1.clone().sub(fly.t1)).normalize(), e).normalize();
   camera.position.copy(controls.target).addScaledVector(dir, Math.exp(THREE.MathUtils.lerp(Math.log(d0), Math.log(d1), e)));
-  if (u>=1) fly=null;
+  // v1.4.3: follow takes over the moment the flight lands; at a fast clock a tenth of a second was enough to lose the planet
+  if (u>=1 && !(fly.rel && fly.obj.sys !== activeSys && now - fly.t0 < fly.dur + 8000)){ const fo = fly.obj; if (fo && !fo.star && selected === fo && !LOCK){ follow = fo; fo.lastL = fly.t1.clone(); } fly = null; }
 }
 function viewOf(o){
   const p = o.pos;
@@ -8829,8 +8870,9 @@ function viewOf(o){
   if (o.kind==='body' || o.kind==='dbody'){ const A = o.sys.anchor, up = o.sys.up.clone();
     if (o.star) return { target:p, pos:p.clone().addScaledVector(o.sys.toWorld(1,0,0), 40/AU_PER_LY).addScaledVector(up, 30/AU_PER_LY) };
     if (o.belt){ const r = 0.35/AU_PER_LY; return { target:p, pos:p.clone().addScaledVector(up, r*0.6).addScaledVector(p.clone().sub(A).normalize(), r) }; }
-    const r = Math.max(o.kind === 'dbody' ? (o.Rs || 0)*AU_KM : o.R, 200)/LY_KM, out = p.clone().sub(A).normalize(), side = new THREE.Vector3().crossVectors(up, out).normalize();
-    return { target:p, pos:p.clone().addScaledVector(side, r*5).addScaledVector(up, r*2.5).addScaledVector(out, -r*3) }; }
+    if (o.kind === 'dbody' && o.attachDir && o.def.kind !== 'oring'){ const r = camSizeKm(o)/LY_KM, d = o.attachDir, w = new THREE.Vector3().crossVectors(up, d).normalize(); return camRel(p, new THREE.Vector3().addScaledVector(d, r*5).addScaledVector(up, r*2.2).addScaledVector(w, r*3)); }   // v1.4.3: from above the ground, never from inside the world
+    const r = (o.kind === 'dbody' ? camSizeKm(o) : Math.max(o.R, 200))/LY_KM, out = p.clone().sub(A).normalize(), side = new THREE.Vector3().crossVectors(up, out).normalize();
+    return camRel(p, new THREE.Vector3().addScaledVector(side, r*5).addScaledVector(up, r*2.5).addScaledVector(out, -r*3)); }
   if (o.kind==='deep'){ const dir = p.clone().sub(SUN).normalize(), up = new THREE.Vector3(0,1,0), side = new THREE.Vector3().crossVectors(up, dir).normalize(); const r = Math.max(o.size*2.6, 6); return { target:p, pos:p.clone().addScaledVector(dir, -r*0.9).addScaledVector(up, r*0.5).addScaledVector(side, r*0.4) }; }
   if (o.kind==='con'){ const dir = o.cen.clone().sub(SUN).normalize(); return { target:SUN.clone(), pos:SUN.clone().addScaledVector(dir, -0.4) }; }
   if (o.kind==='star' && o.inMag){ return { target:p, pos:p.clone().add(new THREE.Vector3(60, 90, 160)) }; }
@@ -8841,7 +8883,7 @@ function viewOf(o){
   if (o.kind==='gal'){ const dir = p.clone().sub(o.lg ? SUN : GC).normalize(); return { target:p, pos:p.clone().addScaledVector(dir, o.R*2.2).add(new THREE.Vector3(0,o.R*1.6,o.R*1.2)) }; }
   return { target:p, pos:p.clone().add(new THREE.Vector3(0, 6, 14)) };
 }
-function zoomBy(f){ const d = camera.position.distanceTo(controls.target)*f; const dir = camera.position.clone().sub(controls.target).normalize(); flyTo(controls.target, controls.target.clone().addScaledVector(dir, clamp(d, 2e-11, 1.4e7)), 600); }
+function zoomBy(f){ const d = camera.position.distanceTo(controls.target)*f; const dir = camera.position.clone().sub(controls.target).normalize(); flyTo(controls.target, controls.target.clone().addScaledVector(dir, clamp(d, controls.minDistance, 1.4e7)), 600, LOCK || null); }
 // v10: press and hold to zoom continuously, the way Galaxium does, instead of one discrete 600 ms hop per click. The dolly is exponential
 // so it feels the same at every scale, and it accelerates a little the longer the button is held, which makes crossing from a planet
 // surface out to the Local Group a single gesture. A quick tap still gives a small step, because the hold simply runs for that long.
@@ -8852,7 +8894,7 @@ function stepZoom(dt){
   const held = (performance.now() - zoomT0)/1000;
   const rate = 1.5 + Math.min(2.5, held*1.7);                 // e-folds per second, ramping over the first ~1.5 s
   const d = camera.position.distanceTo(controls.target);
-  const nd = clamp(d*Math.exp(zoomHold*rate*dt), 2e-11, 1.4e7);
+  const nd = clamp(d*Math.exp(zoomHold*rate*dt), controls.minDistance, 1.4e7);
   zoomDir.copy(camera.position).sub(controls.target).normalize();
   camera.position.copy(controls.target).addScaledVector(zoomDir, nd);
 }
@@ -8920,7 +8962,7 @@ function syncGutters(){ const rs = document.documentElement.style;
   const fOpen = $('#filters').classList.contains('open');
   // d12: the slipspace calculator is a third left dock, but it never shares the edge with the other two
   const sEl = document.getElementById('slip');
-  const sOpen = !!(sEl && sEl.classList.contains('open')) || !!document.querySelector('#scen.open') || !!document.querySelector('#syd.open');   // d35: the scenario dock sits where the calculator does
+  const sOpen = !!(sEl && sEl.classList.contains('open')) || !!document.querySelector('#scen.open') || !!document.querySelector('#syd.open') || !!document.querySelector('#sysc.open');   // d35: the scenario dock sits where the calculator does
   rs.setProperty('--fl', bOpen ? '350px' : '14px');
   rs.setProperty('--lw', (sOpen ? 364 : ((bOpen ? 350 : 14) + (fOpen ? 336 : 0))) + 'px');
   rs.setProperty('--rw', info.classList.contains('hidden') && !document.querySelector('#sydi.open') ? '14px' : '368px');
@@ -8941,6 +8983,7 @@ function tidyLeft(keep){
   }
   if (keep !== 'scen' && SCEN && SCEN.open) setScen(false);   // d35
   if (keep !== 'syd' && SYD && SYD.open) sydClose();   // v1.3.0
+  if (keep !== 'sysc' && SBAR && SBAR.cont){ if (keep !== 'syd') SBAR.hid = true; SBAR.browse = false; sysContents(false); }   // v1.4.3
   // below MOBILE the panels reflow to the full width of the window, so the settings stack cannot share the
   // screen with them at all and stands down whenever a panel opens
   if (innerWidth < MOBILE) $('#layers').classList.remove('open');
@@ -9269,7 +9312,8 @@ function showObject(o, noFly){
   if (o.kind==='body'){ const d = o.def, ANC = o.sys.anchor, SN = o.sys.name; if (o.star) h += `<div><span class="k">Radius</span><span class="v">${fmt(o.R)} km</span></div><div><span class="k">Spectral type</span><span class="v${/assumed/.test(o.sp||'')?' q':''}">${o.sp||'—'}</span></div><div><span class="k">System</span><span class="v">${o.sys.name}</span></div>`;
     else if (o.belt) h += `<div><span class="k">System</span><span class="v">${o.sys.name}</span></div><div><span class="k">Inner edge</span><span class="v q">${d.el[0].toFixed(2)} AU</span></div><div><span class="k">Star</span><span class="v">${SN}</span></div>`;
     else if (o.moon) h += `<div><span class="k">Distance (${SN})</span><span class="v">${(o.pos.distanceTo(ANC)*AU_PER_LY).toFixed(3)} AU</span></div><div><span class="k">Orbit radius</span><span class="v">${fmt(d.a)} km</span></div><div><span class="k">Period</span><span class="v">${d.P.toFixed(2)} d</span></div><div><span class="k">Radius</span><span class="v">${fmt(d.R)} km</span></div><div><span class="k">Parent</span><span class="v">${o.parent.name}</span></div>`;
-    else h += `<div><span class="k">Distance (${SN})</span><span class="v">${(o.pos.distanceTo(ANC)*AU_PER_LY).toFixed(3)} AU</span></div><div><span class="k">Semi-major axis</span><span class="v">${d.el[0].toFixed(3)} AU</span></div><div><span class="k">Eccentricity</span><span class="v">${d.el[1].toFixed(4)}</span></div><div><span class="k">Inclination</span><span class="v">${Math.abs(d.el[2]).toFixed(2)}°</span></div><div><span class="k">Period</span><span class="v">${(Math.pow(d.el[0],1.5)).toFixed(2)} yr</span></div><div><span class="k">Radius</span><span class="v">${fmt(d.R)} km</span></div><div><span class="k">Rotation</span><span class="v">${Math.abs(d.rot)<48?Math.abs(d.rot).toFixed(2)+' h':(Math.abs(d.rot)/24).toFixed(1)+' d'}${d.rot<0?' (retrograde)':''}</span></div>${o.moons.length?`<div><span class="k">Moons drawn</span><span class="v" style="font-size:10.5px;white-space:normal">${(()=>{ const nm=o.moons.filter(m=>!m.minor).map(m=>m.name), k=o.moons.length-nm.length; return (nm.join(', ')||'')+(k?(nm.length?' + ':'')+k+' smaller (constructed)':''); })()}</span></div>`:''}${o.approx?`<div><span class="k">Orbit phase</span><span class="v q">approximate</span></div>`:''}${o.constructed?`<div><span class="k">Orbit</span><span class="v q">constructed</span></div>`:''}`; }
+    else h += `<div><span class="k">Distance (${SN})</span><span class="v">${(o.pos.distanceTo(ANC)*AU_PER_LY).toFixed(3)} AU</span></div><div><span class="k">Semi-major axis</span><span class="v">${d.el[0].toFixed(3)} AU</span></div><div><span class="k">Eccentricity</span><span class="v">${d.el[1].toFixed(4)}</span></div><div><span class="k">Inclination</span><span class="v">${Math.abs(d.el[2]).toFixed(2)}°</span></div><div><span class="k">Period</span><span class="v">${(Math.pow(d.el[0],1.5)).toFixed(2)} yr</span></div><div><span class="k">Radius</span><span class="v">${fmt(d.R)} km</span></div><div><span class="k">Day length</span><span class="v">${Math.abs(d.rot)<48?Math.abs(d.rot).toFixed(2)+' h':(Math.abs(d.rot)/24).toFixed(1)+' d'}${d.rot<0?' (retrograde)':''}</span></div>${o.moons.length?`<div><span class="k">Moons drawn</span><span class="v" style="font-size:10.5px;white-space:normal">${(()=>{ const nm=o.moons.filter(m=>!m.minor).map(m=>m.name), k=o.moons.length-nm.length; return (nm.join(', ')||'')+(k?(nm.length?' + ':'')+k+' smaller (constructed)':''); })()}</span></div>`:''}${o.approx?`<div><span class="k">Orbit phase</span><span class="v q">approximate</span></div>`:''}${o.constructed?`<div><span class="k">Orbit</span><span class="v q">constructed</span></div>`:''}`; }
+  if (o.kind==='body' && o.moon){ const dl = sydDayTxt(o.def.P*24, true); if (dl) h += `<div><span class="k">Day length</span><span class="v${o.sys.holo ? ' q' : ''}">${dl}</span></div>`; }   // v1.4.3
   if (o.kind==='star' && o.inMag) h += `${o.sp?`<div><span class="k">Spectral type</span><span class="v">${o.sp}</span></div>`:''}${o.vmag!=null?`<div><span class="k">Apparent mag</span><span class="v">${o.vmag}</span></div>`:''}<div><span class="k">Galaxy</span><span class="v">${o.gal}</span></div>`;
   if (o.kind==='star' && o.db && o.db.chart){ const c = o.db.chart; h += `<div><span class="k">2565 population</span><span class="v">${c.pop}</span></div>` + (c.worlds||[]).map(w => `<div><span class="k">${w[0]}</span><span class="v" style="font-size:10.5px">${w[1]}</span></div>`).join('') + (c.cat && c.cat.length ? `<div><span class="k">Chart catalogue</span><span class="v" style="font-size:10.5px">${c.cat.join(' · ')}</span></div>` : ''); }
   if (o.kind==='star' && o.db && o.db.chartAdded) h += `<div><span class="k">2565 population</span><span class="v">${o.db.chartPop}</span></div>` + (o.db.worlds||[]).filter(w=>w.status).map(w => `<div><span class="k">${w.n}</span><span class="v" style="font-size:10.5px">${w.status}</span></div>`).join('');
@@ -9303,7 +9347,7 @@ function showObject(o, noFly){
 // the only route that travels. Fly to, a second click on a marker, and Enter system all come through here.
 function flyToObject(o){
   const v = viewOf(o); flyTo(v.target, v.pos, undefined, o.kind === 'body' || o.kind === 'dbody' ? o : null);
-  if ((o.kind === 'body' || o.kind === 'dbody') && !o.star) setTimeout(() => { if (selected === o){ follow = o; o.lastPos = null; o.lastL = null; } }, 2700);   // v46: lastL cleared too, or a stale one throws the camera the whole way the body has travelled since
+  if ((o.kind === 'body' || o.kind === 'dbody') && !o.star) setTimeout(() => { if (selected === o && follow !== o && !fly && !LOCK){ follow = o; o.lastPos = null; o.lastL = null; } }, 2700);   // v46: lastL cleared too, or a stale one throws the camera the whole way the body has travelled since
 }
 // v16: the browse panel drills and selects; every action button now lives in the right panel
 pbody.addEventListener('click', e => {
@@ -9321,7 +9365,7 @@ ibody.addEventListener('click', e => {
     if (sy && sy.localView){ const v = sy.localView(); flyTo(v.target, v.pos, 3400); return; }   // d29: the Ark's local view has no bodies to land on
     // Sol has no installation to host, so Earth is the landing point rather than whichever planet is first
     const host = sy.haloHost || sy.bodies.find(b => b.id === 'body-earth') || sy.bodies.find(b=>!b.star && !b.moon && !b.belt);
-    if (host){ showObject(host, true); const v = viewOf(host); flyTo(v.target, v.pos, 3400, host); setTimeout(()=>{ if (selected===host){ follow = host; host.lastPos = null; host.lastL = null; } }, 3500); }
+    if (host){ showObject(host, true); const v = viewOf(host); flyTo(v.target, v.pos, 3400, host); setTimeout(()=>{ if (selected===host && follow!==host && !fly && !LOCK){ follow = host; host.lastPos = null; host.lastL = null; } }, 3500); }
     else if (sy && sy.design){ const t = sy.star || sy.bodies[0]; if (t){ showObject(t, true); const v = viewOf(t); flyTo(v.target, v.pos, 3400); } else flyTo(sy.anchor.clone(), sy.anchor.clone().add(new THREE.Vector3(0, 1.5/AU_PER_LY, 3/AU_PER_LY)), 3400); } }
   if (act==='orbit'){ flyTo(selected.pos, selected.pos.clone().add(new THREE.Vector3(12000, 22000, 30000)), 2200); }
   if (act==='back'){ showCatalogue(); }
@@ -9690,7 +9734,7 @@ function frame(now){
     CAP.last = Math.max(CAP.last + iv, now - iv); }
   const _jsT0 = performance.now();
   const t = clock.getElapsedTime(), dt = Math.min(0.1, t-lastT); lastT = t;
-  stepFly(now); stepPivot(now); controls.update(); stepZoom(dt);   // after controls.update(), so OrbitControls' damping does not undo the dolly
+  stepFloor(); stepFly(now); stepPivot(now); controls.update(); stepZoom(dt);   // after controls.update(), so OrbitControls' damping does not undo the dolly
   stepIdle(dt);   // after the dolly, and it calls controls.update() itself
   // v21: the camera watchdog. A single non-finite component anywhere in the camera or the pivot used to
   // take the whole map down permanently, because every downstream number then inherits it and the frame
@@ -9747,7 +9791,9 @@ function frame(now){
     if (starGroup.visible !== (cl && !sysActive)) starGroup.visible = cl && !sysActive;
     for (let i=1;i<layers.stars.length;i++) if (layers.stars[i].visible !== on) layers.stars[i].visible = on; }
   stepDeep(camD, uScale); stepConstellations(camD(SUN)); renderSystems(); stepSystems(sysJD(), dt); stepHaloRings(); stepCovTerr(); stepScen(); stepSyd(); stepArk(now); stepSlip(now);
-  if (follow && !fly){ const lp = lposOf(follow); if (follow.lastL){ const delta = lp.clone().sub(follow.lastL); controls.target.add(delta); camera.position.add(delta); } follow.lastL = lp.clone(); }   // v46: local delta, exact
+  stepLock();   // v1.4.3
+  if (follow && !fly && !LOCK){ const lp = lposOf(follow); if (follow.lastL){ const delta = lp.clone().sub(follow.lastL); controls.target.add(delta); camera.position.add(delta); } follow.lastL = lp.clone(); }   // v46: local delta, exact
+  if ((follow || LOCK) && !fly && sysActive && activeSys) camCatchUp();   // v1.4.3
   const solD = camD(SUN);
   stepSectorPlane(solD); stepRefPlane(solD); stepGalPlane(solD);
   LGRID.clear();
@@ -10478,6 +10524,7 @@ function setSlip(open){
     if (innerWidth < MOBILE) $('#layers').classList.remove('open');
     if (SCEN && SCEN.open) setScen(false);   // d35
     if (SYD && SYD.open) sydClose();   // v1.3.0
+    if (SBAR && SBAR.cont){ SBAR.hid = true; SBAR.browse = false; sysContents(false); }   // v1.4.3
   }
   $('#btnSlip').classList.toggle('on', open);
   syncGutters();
@@ -10792,7 +10839,7 @@ if (sol) slipSet('From', sol);
 // remembered in localStorage 'daybreak.savedir'; a recovery copy in the app's local data folder); in a plain browser
 // files download and upload instead, and the recovery copy and the last scenario live in localStorage.
 var SCEN = null;
-const SCEN_SCHEMA = 3, SCEN_APP = '1.4.2', SCEN_FORMAT = 'daybreak-scenario';
+const SCEN_SCHEMA = 4, SCEN_APP = '1.4.3', SCEN_FORMAT = 'daybreak-scenario';
 const SCEN_STATUS = [
   ['surveyed', 'Surveyed', 'Visited and charted. Nobody holds it.'],
   ['claimed', 'Claimed', 'Claimed by the faction, with no one living there.'],
@@ -10807,8 +10854,9 @@ const SCEN_PALETTE = ['#4fc3f7', '#81c784', '#ffb74d', '#e57373', '#ba68c8', '#4
 // spectral class (CLS nibble) and evolution class for new stars, as the class filter knows them
 const SCEN_SPEC = [[1,'O'],[2,'B'],[3,'A'],[4,'F'],[5,'G'],[6,'K'],[7,'M'],[8,'L'],[9,'T'],[10,'Y'],[12,'White dwarf']];
 const SCEN_LUM = [[1,'Main sequence'],[2,'Subgiant'],[3,'Giant'],[4,'Bright giant / supergiant'],[5,'White dwarf'],[6,'Brown dwarf']];
+const SCEN_EXO = { bh:'Black hole', ns:'Neutron star', pulsar:'Pulsar', magnetar:'Magnetar' }, scenExoOf = v => /^x:/.test(String(v)) && SCEN_EXO[String(v).slice(2)] ? String(v).slice(2) : null;   // v1.4.3
 const SCEN_SPEC_RGB = { 1:[0.61,0.69,1], 2:[0.67,0.75,1], 3:[0.79,0.84,1], 4:[0.97,0.97,1], 5:[1,0.96,0.92], 6:[1,0.82,0.63], 7:[1,0.8,0.44], 8:[1,0.6,0.35], 9:[0.88,0.38,0.48], 10:[0.69,0.31,0.5], 12:[0.85,0.89,1] };
-function scenDefaultAbsMag(sp, lu){
+function scenDefaultAbsMag(sp, lu, exo){ if (exo) return 20;
   if (lu === 5 || sp === 12) return 12;
   if (lu === 6) return sp === 9 ? 15 : sp === 10 ? 17 : 13.5;
   if (lu === 4) return -5;
@@ -10989,7 +11037,7 @@ async function scenSave(){
   if (SCEN.doc.author) lsSet('daybreak.author', SCEN.doc.author);
   if (!SFS.desktop){ const t = JSON.stringify(SCEN.doc, null, 1); SFS.download(scenSafeName(SCEN.doc.name) + '.json', t, 'application/json');
     lsSet('daybreak.lastdoc', t); lsSet('daybreak.recovery', null); SCEN.dirty = false; SCEN.savedAt = Date.now(); SCEN.path = null; SCEN.msg = ''; scenStatus(); renderScenPanel(); return true; }
-  if (SCEN.path) return await scenWriteTo(SCEN.path);
+  if (SCEN.path){ if (await sfsClash(SCEN.path, SCEN_FORMAT)){ await sfsClashSay(SCEN.path, SCEN_FORMAT); return await scenSaveAs(); } return await scenWriteTo(SCEN.path); }
   const dir = await SFS.ensureFolder(); if (!dir) return false;
   // Save writes straight to the save folder; a name already taken by another scenario gets a number
   const base = scenSafeName(SCEN.doc.name); let p = await SFS.join(dir, base + '.json');
@@ -11000,8 +11048,7 @@ async function scenSaveAs(){
   if (!SCEN.doc) return false;
   if (!SFS.desktop) return await scenSave();
   const dir = await SFS.ensureFolder(); if (!dir) return false;
-  let p = null; try { p = await SFS.T().dialog.save({ defaultPath:await SFS.join(dir, scenSafeName(SCEN.doc.name) + '.json'), filters:[{ name:'Daybreak scenario', extensions:['json'] }] }); } catch(e){ p = null; }
-  if (!p) return false; if (!/\.json$/i.test(p)) p += '.json';
+  const p = await sfsPick(await SFS.join(dir, scenSafeName(SCEN.doc.name) + '.json'), SCEN_FORMAT, 'Daybreak scenario'); if (!p) return false;   // v1.4.3: never over a system file
   return await scenWriteTo(p);
 }
 // recovery: one copy of the open scenario, about a minute after the last edit
@@ -11090,18 +11137,25 @@ function scenResolve(d){
 // the position fallback, one pass over the field for every designation the ids could not place (within 0.5 ly)
 function scenResolveByPos(list){
   if (!list.length || !realStarsLoaded) return;
-  const P = realPts.userData.pos, N = realStarCount, cell = new Map(), key = (x, y, z) => x + ',' + y + ',' + z;
-  for (const d of list){ const w = scenWorldOf(d.pos[0], d.pos[1], d.pos[2]); d._w = w; d._best = 0.5; d._k = -1; cell.set(key(Math.round(w.x), Math.round(w.y), Math.round(w.z)), (cell.get(key(Math.round(w.x), Math.round(w.y), Math.round(w.z))) || []).concat([d])); }
-  for (let i = 0; i < N; i++){
-    const x = P[i*3], y = P[i*3+1], z = P[i*3+2], cx = Math.round(x), cy = Math.round(y), cz = Math.round(z);
-    for (let a = -1; a <= 1; a++) for (let b = -1; b <= 1; b++) for (let c = -1; c <= 1; c++){
-      const L = cell.get(key(cx + a, cy + b, cz + c)); if (!L) continue;
-      for (const d of L){ const q = Math.hypot(x - d._w.x, y - d._w.y, z - d._w.z); if (q < d._best){ d._best = q; d._k = i; } } }
+  // v1.4.3: about one field star in eleven has no HIP or Gaia number, so it is found by where it is. The first version built 27 text
+  // keys for each of 5.6 million stars, a minute a time, and did it again on every edit for anything it couldn't find. Now each
+  // target is filed under its own cell and the 26 round it, and a star only looks up the one cell it is in.
+  const P = realPts.userData.pos, N = realStarCount, cell = new Map(), key = (x, y, z) => ((x + 100000)*200003 + (y + 100000))*200003 + (z + 100000);
+  const lo = [Infinity, Infinity, Infinity], hi = [-Infinity, -Infinity, -Infinity];
+  for (const d of list){ const w = scenWorldOf(d.pos[0], d.pos[1], d.pos[2]), v = [w.x, w.y, w.z]; d._w = w; d._best = 0.5; d._k = -1; if (!v.every(q => Math.abs(q) < 99000)) continue;
+    v.forEach((q, i) => { lo[i] = Math.min(lo[i], q - 0.6); hi[i] = Math.max(hi[i], q + 0.6); });
+    const c = v.map(Math.round); for (let a = -1; a <= 1; a++) for (let b = -1; b <= 1; b++) for (let e = -1; e <= 1; e++){ const k = key(c[0] + a, c[1] + b, c[2] + e), q = cell.get(k); if (q) q.push(d); else cell.set(k, [d]); } }
+  if (cell.size) for (let i = 0; i < N; i++){
+    const x = P[i*3]; if (!(x >= lo[0] && x <= hi[0])) continue; const y = P[i*3+1]; if (!(y >= lo[1] && y <= hi[1])) continue; const z = P[i*3+2]; if (!(z >= lo[2] && z <= hi[2])) continue;
+    const L = cell.get(key(Math.round(x), Math.round(y), Math.round(z))); if (!L) continue;
+    for (const d of L){ const q = Math.hypot(x - d._w.x, y - d._w.y, z - d._w.z); if (q < d._best){ d._best = q; d._k = i; } }
   }
   for (const d of list){ if (d._k >= 0) SCEN.resolved.set(d.key, fieldObjOrNamed(d._k));
-    else { const s = starObjs.find(o => !o.inMag && o.pos.distanceTo(d._w) < 0.5); if (s) SCEN.resolved.set(d.key, s); }
+    else { const s = starObjs.find(o => !o.inMag && o.pos.distanceTo(d._w) < 0.5); if (s) SCEN.resolved.set(d.key, s); else scenMissed().add(scenMissKey(d)); }
     delete d._w; delete d._best; delete d._k; }
 }
+const scenMissed = () => SCEN.missed || (SCEN.missed = new Set());
+const scenMissKey = d => d.key + '|' + d.pos.join(',') + '|' + GAIA_SHELL.on;
 const scenDName = d => d.name || d.label || d.key;
 const scenItemFac = it => it && it.faction ? it.faction : null;
 // the faction key an item counts under in the Factions filter: a scenario faction, or 'none'
@@ -11128,7 +11182,10 @@ function scenRebuild(){
   if (doc){
     // designations
     const need = [];
-    for (const d of doc.designations){ const o = scenResolve(d); if (!o && !d.chart && Array.isArray(d.pos)) need.push(d); }
+    for (const d of doc.designations){ const o = scenResolve(d); if (!o && !d.chart && Array.isArray(d.pos) && !scenMissed().has(scenMissKey(d))) need.push(d); }
+    // v1.4.3: a designed system's own star too, when it has no number to find it by; until now it lost its link on reopening
+    for (const D of doc.systems || []){ const H = D.host; if (!H || !H.key || H.chart || /^(builtin|scen):/.test(H.key) || !Array.isArray(H.pos)) continue; const q = { key:H.key, ids:H.ids || {}, chart:false, pos:H.pos };
+      if (!scenResolve(q) && !scenMissed().has(scenMissKey(q)) && !need.some(x => x.key === q.key)) need.push(q); }
     if (need.length) scenResolveByPos(need);
     for (const d of doc.designations){
       const o = SCEN.resolved.get(d.key) || scenResolve(d);
@@ -11237,7 +11294,7 @@ function scenNearest(w, maxD, fgk){
 // ---------- the scenario panel ----------
 function setScen(open){
   const el = $('#scen'); el.classList.toggle('open', open); SCEN.open = open;
-  if (open){ if (SYD && SYD.open) sydClose(); panel.classList.add('hidden'); if ($('#filters').classList.contains('open')) setFilters(false); if (typeof setSlip === 'function' && SLIP.open) setSlip(false);
+  if (open){ if (SYD && SYD.open) sydClose(); if (SBAR && SBAR.cont){ SBAR.hid = true; SBAR.browse = false; sysContents(false); } panel.classList.add('hidden'); if ($('#filters').classList.contains('open')) setFilters(false); if (typeof setSlip === 'function' && SLIP.open) setSlip(false);
     if (innerWidth < MOBILE) $('#layers').classList.remove('open'); renderScenPanel(); }
   else { SCEN.placing = false; }
   $('#btnScen').classList.toggle('on', open); syncGutters();
@@ -11295,7 +11352,7 @@ function scenNfBlank(){ const t = controls.target.clone().add(SHIFT), g = scenGa
   return { uuid:null, point:false, name:'', faction:'', status:'', founded:'', notes:'', fictional:true, spec:5, lum:1, absMag:'4.8', magTouched:false,
     place:'xyz', x:scenFix(g[0], 1), y:scenFix(g[1], 1), z:scenFix(g[2], 1), l:'', b:'', d:'', ra:'', dec:'', dr:'', mapZ:Math.round(g[2]), err:'' }; }
 function scenNfFrom(s){ const nf = scenNfBlank(); Object.assign(nf, { uuid:s.uuid, point:!!s.point, name:s.name || '', faction:s.faction || '', status:s.status || '', founded:s.founded || '', notes:s.notes || '', fictional:s.fictional !== false,
-  spec:s.spec || 5, lum:s.lum || 1, absMag:String(isFinite(s.absMag) ? s.absMag : scenDefaultAbsMag(s.spec, s.lum)), magTouched:true, x:scenFix(s.pos[0], 2), y:scenFix(s.pos[1], 2), z:scenFix(s.pos[2], 2), mapZ:Math.round(s.pos[2]) }); return nf; }
+  spec:s.exotic ? 'x:' + s.exotic : s.spec || 5, lum:s.lum || 1, absMag:String(isFinite(s.absMag) ? s.absMag : scenDefaultAbsMag(s.spec, s.lum)), magTouched:true, x:scenFix(s.pos[0], 2), y:scenFix(s.pos[1], 2), z:scenFix(s.pos[2], 2), mapZ:Math.round(s.pos[2]) }); return nf; }
 // the position the form currently describes, from whichever tab is active
 function scenNfPos(nf){
   if (nf.place === 'xyz' || nf.place === 'map'){ const v = [scenNum(nf.x), scenNum(nf.y), nf.place === 'map' ? +nf.mapZ : scenNum(nf.z)]; return v.every(isFinite) ? v : null; }
@@ -11324,8 +11381,8 @@ function scenNfHtml(){ const nf = SCEN.nf, P = nf.place, tab = (k, t) => `<butto
     ${fld('founded', 'Founded (optional)')}
     <label class="sl">Notes</label>${notesEditor('data-nf', 'notes', nf.notes, 6)}
     ${nf.point ? '' : `<label class="schk2"><input type="checkbox" data-nf="fictional"${nf.fictional ? ' checked' : ''}> Fictional</label><p class="shint">Off means a real object the map's catalogues do not carry, such as a missing brown dwarf.</p>
-    <div class="s2col"><div><label class="sl">Spectral class</label><select data-nf="spec">${SCEN_SPEC.map(s => scenOpt(s[0], s[1], nf.spec)).join('')}</select></div>
-    <div><label class="sl">Evolution class</label><select data-nf="lum">${SCEN_LUM.map(s => scenOpt(s[0], s[1], nf.lum)).join('')}</select></div></div>
+    <div class="s2col"><div><label class="sl">Spectral class</label><select data-nf="spec">${SCEN_SPEC.map(s => scenOpt(s[0], s[1], nf.spec)).join('')}${Object.entries(SCEN_EXO).map(([k, t]) => scenOpt('x:' + k, t, nf.spec)).join('')}</select></div>
+    <div${scenExoOf(nf.spec) ? ' style="display:none"' : ''} id="scenLumBox"><label class="sl">Evolution class</label><select data-nf="lum">${SCEN_LUM.map(s => scenOpt(s[0], s[1], nf.lum)).join('')}</select></div></div>
     <p class="shint">These drive the star's colour, the class filter and the CSV.</p>
     ${fld('absMag', 'Absolute magnitude')}<p class="shint">How bright it draws. Change it if you want a brighter or fainter star.</p>`}
     <label class="sl">Place by</label><div class="stabs">${tab('xyz', 'Galactic X, Y, Z')}${tab('lbd', 'Galactic l, b, distance')}${tab('radec', 'RA, Dec, distance')}${tab('map', 'On the map')}</div>
@@ -11361,7 +11418,7 @@ function scenNfSave(){
   if (!nf.name.trim()){ nf.err = 'A new star needs a name.'; renderScenPanel(); return; }
   if (!pos || Math.hypot(...pos) > 200000){ nf.err = 'Enter a position.'; renderScenPanel(); return; }
   const M = scenNum(nf.absMag), rec = { point:!!nf.point, name:nf.name.trim(), faction:nf.faction || null, status:nf.status || null, founded:nf.founded.trim(), notes:nf.notes.trim(), fictional:!!nf.fictional,
-    spec:+nf.spec, lum:+nf.lum, absMag:isFinite(M) ? M : scenDefaultAbsMag(+nf.spec, +nf.lum), pos:pos.map(v => Math.round(v*1000)/1000) };
+    spec:scenExoOf(nf.spec) ? 0 : +nf.spec, lum:scenExoOf(nf.spec) ? 0 : +nf.lum, exotic:nf.point ? undefined : scenExoOf(nf.spec) || undefined, absMag:isFinite(M) ? M : scenDefaultAbsMag(+nf.spec, +nf.lum, scenExoOf(nf.spec)), pos:pos.map(v => Math.round(v*1000)/1000) };
   const uuid = nf.uuid; SCEN.nf = null; SCEN.placing = false; SCEN.snapMsg = ''; scenPreview(null);
   scenEdit(doc => { if (uuid){ const s = doc.customStars.find(x => x.uuid === uuid); if (s) Object.assign(s, rec); }
     else doc.customStars.push(Object.assign({ uuid:scenUUID(), dbk:scenNextDBK(), author:doc.author || '', scenario:doc.id, created:scenNow() }, rec)); });
@@ -11419,7 +11476,8 @@ $('#scenBody').addEventListener('input', e => {
   if (t.dataset.ff && SCEN.facForm){ SCEN.facForm[t.dataset.ff] = val; return; }
   if (t.dataset.nf && SCEN.nf){ const nf = SCEN.nf, k = t.dataset.nf; nf[k] = val; nf.err = '';
     if (k === 'mapZ'){ const z = document.getElementById('scenMapZv'); if (z) z.textContent = val; }
-    if ((k === 'spec' || k === 'lum') && !nf.magTouched){ nf.absMag = String(scenDefaultAbsMag(+nf.spec, +nf.lum)); const m = $('#scenBody [data-nf="absMag"]'); if (m) m.value = nf.absMag; }
+    if (k === 'spec'){ const lb = document.getElementById('scenLumBox'); if (lb) lb.style.display = scenExoOf(nf.spec) ? 'none' : ''; }
+    if ((k === 'spec' || k === 'lum') && !nf.magTouched){ nf.absMag = String(scenDefaultAbsMag(+nf.spec, +nf.lum, scenExoOf(nf.spec))); const m = $('#scenBody [data-nf="absMag"]'); if (m) m.value = nf.absMag; }
     if (k === 'absMag') nf.magTouched = true;
     if (['x','y','z','l','b','d','ra','dec','dr','mapZ'].includes(k)){ SCEN.keepNear = false; scenNfUpdate(); } }
 });
@@ -11521,7 +11579,7 @@ function scenBlock(o){
   h += `<div class="acts"><button class="btn" data-scen="dopen">Edit</button><button class="btn ghost" data-scen="ddel">Remove designation</button></div>`;
   return h;
 }
-function clsTextOf(s){ const lu = s.lum || 0, sp = s.spec || 0, L = (SCEN_SPEC.find(x => x[0] === sp) || [0, ''])[1];
+function clsTextOf(s){ if (s.exotic) return (SCEN_EXO[s.exotic] || '').toLowerCase(); const lu = s.lum || 0, sp = s.spec || 0, L = (SCEN_SPEC.find(x => x[0] === sp) || [0, ''])[1];
   if (lu === 5) return 'white dwarf'; if (lu === 6) return 'brown dwarf' + (sp >= 8 && sp <= 10 ? ' (' + L + '-type)' : '');
   if (lu === 1) return sp === 7 ? 'red dwarf (M-type main sequence)' : sp === 6 ? 'orange dwarf (K-type main sequence)' : sp === 5 ? 'yellow dwarf (G-type main sequence)' : L + '-type main-sequence star';
   return L + '-type ' + (SCEN_LUM.find(x => x[0] === lu) || [0, 'star'])[1].toLowerCase(); }
@@ -11579,7 +11637,7 @@ function scenRowValues(row, nearest){
   const fi = custom ? -1 : scenFidx(o), rec = fi >= 0 && fi < fieldBase ? starIdRec(fi) : null, des = o.kind === 'star' && o.idx != null ? DES[o.idx] : null;
   const pick = (...v) => { for (const x of v) if (x != null && x !== '') return String(x); return ''; };
   let spec = '', lum = '';
-  if (custom){ spec = (SCEN_SPEC.find(x => x[0] === it.spec) || [0, ''])[1]; lum = (SCEN_LUM.find(x => x[0] === it.lum) || [0, ''])[1].toLowerCase(); }
+  if (custom){ spec = it.exotic ? SCEN_EXO[it.exotic] || '' : (SCEN_SPEC.find(x => x[0] === it.spec) || [0, ''])[1]; lum = it.exotic ? '' : (SCEN_LUM.find(x => x[0] === it.lum) || [0, ''])[1].toLowerCase(); }
   else if (fi >= 0 && CLS.ready){ const c = CLS.a[fi]; if (c !== 127){ spec = c & 15 ? SPEC_NAME[c & 15] : ''; lum = c >> 4 ? LUM_NAME[c >> 4] : ''; } }
   let absM = NaN, appM = NaN;
   if (custom) absM = +it.absMag; else if (fi >= 0) absM = realPts.userData.M[fi]; else if (o.mag != null) appM = o.mag;
@@ -11892,7 +11950,7 @@ const sydHex = rgb => '#' + rgb.map(v => Math.round(Math.max(0, Math.min(1, v))*
 // ---------- the kinds of body the designer can place ----------
 // cat: star, planet, moon, ring, belt (belts, discs and clouds), comet, art (artificial), halo (copied ring installations)
 // look: the procedural surface type; R km; M Earth masses; a in AU (or km for moons, via the parent)
-const SYD_GROUPS = [['star', 'Stars'], ['planet', 'Planets'], ['sat', 'Satellites'], ['small', 'Small bodies'], ['art', 'Artificial']];
+const SYD_GROUPS = [['star', 'Stars'], ['planet', 'Planets'], ['sat', 'Satellites'], ['rings', 'Rings'], ['small', 'Small bodies'], ['art', 'Artificial']];
 const SYD_KINDS = {
   ms:{ g:'star', cat:'star', n:'Main-sequence star', tip:'Hydrogen-burning, O to M. Set the spectral type and the rest follows.', spec:'G2V' },
   subgiant:{ g:'star', cat:'star', n:'Subgiant', tip:'Leaving the main sequence, brighter and larger.', spec:'G5IV' },
@@ -11917,13 +11975,14 @@ const SYD_KINDS = {
   icegiant:{ g:'planet', cat:'planet', n:'Ice giant', tip:'Like Uranus and Neptune.', R:25000, M:15, look:'icegiant', c1:'#6fb8d6', c2:'#3f78b8', atm:'thick', A:0.3, giant:true },
   gasgiant:{ g:'planet', cat:'planet', n:'Gas giant', tip:'Like Jupiter and Saturn. Set its cloud class for its colour.', R:69911, M:317.8, look:'gas', sud:1, c1:'#d9b48a', c2:'#9c6b47', atm:'thick', A:0.34, giant:true },
   hotjupiter:{ g:'planet', cat:'planet', n:'Hot Jupiter', tip:'A gas giant in a very close orbit.', R:90000, M:300, look:'gas', sud:5, c1:'#5a3a3a', c2:'#b2643c', atm:'thick', A:0.05, giant:true, a:0.05 },
+  glassed:{ g:'planet', cat:'planet', n:'Glassed', tip:'Burned to glass by plasma bombardment.', R:6371, look:'glassed', c1:'#3a302a', c2:'#ff8a2a', cloud:0.35, ocean:0, atm:'thin', A:0.12 },
   dwarf:{ g:'planet', cat:'planet', n:'Dwarf planet', tip:'Round, but hasn\'t cleared its orbit.', R:1150, look:'barren', c1:'#b8a898', c2:'#7d6a5a', atm:'none', A:0.5 },
   eyeball:{ g:'planet', cat:'planet', n:'Eyeball world', tip:'Tidally locked: one hot face, one frozen face, a ring of twilight.', R:6800, look:'eyeball', c1:'#2a5f8a', c2:'#e8f0f4', cloud:0.25, ocean:0.6, atm:'earth', A:0.3, locked:true },
   rogue:{ g:'planet', cat:'planet', n:'Rogue planet', tip:'No star. Placed by free position.', R:7000, look:'ice', c1:'#59646e', c2:'#2f3840', atm:'thin', A:0.3, free:true },
   moon:{ g:'sat', cat:'moon', n:'Moon', tip:'Orbits a planet.', R:1737, look:'barren', c1:'#a9a59e', c2:'#6c6862', atm:'none', A:0.12 },
   moonlet:{ g:'sat', cat:'moon', n:'Moonlet', tip:'A small irregular moon.', R:15, look:'barren', c1:'#7d766d', c2:'#4e4943', atm:'none', A:0.07 },
   captured:{ g:'sat', cat:'moon', n:'Captured moon', tip:'Inclined and retrograde, as if captured.', R:120, look:'barren', c1:'#6f6a64', c2:'#47433f', atm:'none', A:0.06, retro:true, i:32, e:0.25 },
-  ring:{ g:'sat', cat:'ring', n:'Ring system', tip:'Rings around any body.', c1:'#d8c9ad' },
+  ring:{ g:'rings', cat:'ring', n:'Natural rings', tip:'Ice and rock around any body.', c1:'#d8c9ad' },
   belt:{ g:'small', cat:'belt', n:'Asteroid belt', r0:2.2, r1:3.2, h:0.25, es:0.12, is:8, pts:20000, c1:'#a89a86' },
   comet:{ g:'small', cat:'comet', n:'Comet', tip:'An eccentric orbit, with a tail near the star.', R:5, look:'barren', c1:'#5c5752', c2:'#2f2c29', A:0.04, a:18, e:0.9, i:24, tail:1 },
   kuiper:{ g:'small', cat:'belt', n:'Kuiper belt', r0:30, r1:50, h:6, es:0.1, is:10, pts:30000, c1:'#9aa7b6' },
@@ -11934,15 +11993,15 @@ const SYD_KINDS = {
   protodisc:{ g:'small', cat:'belt', n:'Protoplanetary disc', r0:0.1, r1:100, h:0.06, es:0.02, is:1, pts:80000, c1:'#d79a5f', flare:true },
   station:{ g:'art', cat:'art', n:'Station', S:2 }, satellite:{ g:'art', cat:'art', n:'Satellite', S:0.01 }, shipyard:{ g:'art', cat:'art', n:'Shipyard', S:20 },
   defence:{ g:'art', cat:'art', n:'Defence platform', S:1 }, beacon:{ g:'art', cat:'art', n:'Beacon', S:0.05 }, oneill:{ g:'art', cat:'art', n:'O\'Neill cylinder', S:32 },
-  oring:{ g:'art', cat:'art', n:'Orbital ring', S:20, attach:true }, elevator:{ g:'art', cat:'art', n:'Space elevator', S:5, attach:true }, ringhab:{ g:'art', cat:'art', n:'Ring habitat', S:2000 },
+  oring:{ g:'rings', cat:'art', n:'Orbital ring', tip:'A solid ring built round a world, tethered to the ground.', S:20, attach:true }, city:{ g:'art', cat:'art', n:'City', tip:'A marker on a world\'s surface, placed by latitude and longitude.', S:40, attach:true, attachUp:true, city:true, c1:'#ffd98a' }, elevator:{ g:'art', cat:'art', n:'Space elevator', S:5, attach:true }, ringhab:{ g:'art', cat:'art', n:'Ring habitat', S:2000 },
   halo:{ g:null, cat:'halo', n:'Halo installation' }
 };
 const SYD_ART_TIP = 'Simple procedural models, sized as you set them.';
 const SYD_SUD = [[1, 'I', 'Ammonia clouds, cool, pale banded', '#d9c2a0', '#a47c56'], [2, 'II', 'Water clouds, bright white', '#f1f1ea', '#c7cfd6'], [3, 'III', 'Cloudless, blue', '#5f86c4', '#3b5f9c'],
   [4, 'IV', 'Alkali metals, dark', '#4a3d39', '#7a5a43'], [5, 'V', 'Silicate clouds, hottest', '#8a5b45', '#d08a50']];
-const SYD_LOOKS = [['terran', 'Terran'], ['ocean', 'Ocean'], ['desert', 'Desert'], ['ice', 'Ice'], ['lava', 'Lava'], ['iron', 'Iron'], ['carbon', 'Carbon'], ['barren', 'Barren'],
+const SYD_LOOKS = [['terran', 'Terran'], ['ocean', 'Ocean'], ['desert', 'Desert'], ['ice', 'Ice'], ['lava', 'Lava'], ['iron', 'Iron'], ['carbon', 'Carbon'], ['barren', 'Barren'], ['glassed', 'Glassed'],
   ['gas', 'Gas giant'], ['icegiant', 'Ice giant'], ['eyeball', 'Eyeball'], ['holo', 'Hologram']];
-const SYD_LOOK_ID = { terran:0, ocean:1, desert:2, ice:3, lava:4, iron:5, carbon:6, barren:7, gas:8, icegiant:9, bd:10, eyeball:11 };
+const SYD_LOOK_ID = { terran:0, ocean:1, desert:2, ice:3, lava:4, iron:5, carbon:6, barren:7, gas:8, icegiant:9, bd:10, eyeball:11, glassed:13 };
 const SYD_ATM = [['none', 'None'], ['thin', 'Thin'], ['earth', 'Earth-like'], ['thick', 'Thick']];
 const SYD_ATM_K = { none:0, thin:0.35, earth:0.7, thick:1 };
 // units: canonical AU, km, Earth masses, days, hours
@@ -12026,7 +12085,7 @@ const sydGLab = G => G.name + (!G.up && G.stars.length > 2 ? ' (the whole system
 function sydBaryLab(D, b, prim){ const g = sydGroups(D), G = g.byId.get(b.uuid); if (G) return G.X.name;
   let n = g.leaf.get(prim.uuid) || null; while (n && n.up && n.up.a < (+b.place.a || Infinity) && !n.up.stars.includes(b)) n = n.up; return n ? n.name : (prim.name || sydK(prim).n); }
 // height of a synchronous orbit above a body's surface (km), from its mass and rotation; null when either is missing
-function sydSyncAlt(p){ const rot = +p.phys.rot, M = sydMassOf(p); if (!(rot > 0) || !(M > 0)) return null; const GM = M*398600.4418, T = rot*3600;
+function sydSyncAlt(p){ const rot = Math.abs(+p.phys.rot), M = sydMassOf(p); if (!(rot > 0) || !(M > 0)) return null; const GM = M*398600.4418, T = rot*3600;
   return Math.cbrt(GM*T*T/(4*Math.PI*Math.PI)) - (+p.phys.R || 0); }
 // accepted warnings: a warning is known by its text with the figures taken out, so it stays accepted as numbers move
 const sydWKey = t => String(t).replace(/\d[\d,.]*/g, '#');
@@ -12047,6 +12106,7 @@ function sydDerive(D){
   }
   for (const b of D.bodies){ if ((b.place.mode !== 'orbit' && b.place.mode !== 'bary') || b.over.P) continue;
     const P = b.place.mode === 'bary' ? sydBaryP(D, b) : sydPeriod(+b.place.a, sydCentralMass(D, b), +b.phys.M || 0); b.place.P = P ? +P.toPrecision(8) : null; }
+  sydDerive143(D);
 }
 // v1.4.1: a star sharing a centre takes its period from everything on each side, so Joori goes round Urs and Fied together
 function sydBaryP(D, b){ const G = sydGroups(D).byId.get(b.uuid); if (G) return sydPeriod(G.a, G.X.m, G.B.m);
@@ -12060,8 +12120,8 @@ function sydNewBody(D, kind, parent){
     if (!D.bodies.some(x => sydIsCentre(x))) b.place = { mode:'centre' };
     else { const pr = D.bodies.find(x => sydIsCentre(x) && sydCat(x) === 'star'); b.place = { mode:pr ? 'bary' : 'orbit', a:Math.max(50, ...sibs.map(x => +x.place.a || 0))*1.8, e:0.1, i:5, node:0, argp:0, phase:0, retro:false }; if (pr) b.place.partner = pr.uuid; } }
   if (c === 'planet' || c === 'moon' || c === 'comet'){
-    b.phys.R = K.R; if (K.M) b.phys.M = K.M; b.phys.rot = c === 'moon' ? null : 20 + Math.round(Math.random()*20); b.phys.tilt = c === 'moon' ? 0 : Math.round(Math.random()*25);
-    b.phys.A = K.A; b.phys.atm = K.atm || 'none'; b.phys.cloud = K.cloud || 0; b.phys.ocean = K.ocean || 0; b.phys.lights = false; if (K.sud) b.phys.sud = K.sud; if (K.tail) b.phys.tail = K.tail;
+    b.phys.R = K.R; if (K.M) b.phys.M = K.M; b.phys.rot = c === 'moon' ? (kind === 'captured' ? 6 + Math.round(Math.random()*18) : null) : K.giant ? 10 + Math.round(Math.random()*7) : 20 + Math.round(Math.random()*20); if (c === 'moon') b.phys.locked = kind !== 'captured'; b.phys.tilt = c === 'moon' ? 0 : Math.round(Math.random()*25);
+    b.phys.A = K.A; b.phys.atm = K.atm || 'none'; b.phys.cloud = K.cloud || 0; b.phys.ocean = K.ocean || 0; b.phys.lights = false; if (kind === 'glassed') b.phys.glow = 1; if (K.sud) b.phys.sud = K.sud; if (K.tail) b.phys.tail = K.tail;
     const pR = p && sydCat(p) !== 'star' ? (+p.phys.R || 6371)/149597870.7 : 0;
     let a = K.a || (pR ? pR*(3 + sibs.length*2.2) : sibs.length ? Math.max(...sibs.map(x => +x.place.a || 0))*1.6 : 1);
     if (!pR && !sibs.length && p && sydCat(p) === 'star' && !K.a){ const L = +p.phys.lum || 1; a = 0.6*Math.sqrt(L); }
@@ -12071,9 +12131,10 @@ function sydNewBody(D, kind, parent){
   if (c === 'belt'){ Object.assign(b.phys, { r0:K.r0, r1:K.r1, h:K.h, es:K.es, is:K.is, pts:K.pts });
     if (p && sydCat(p) !== 'star'){ const R = (+p.phys.R || 6371)/149597870.7; b.phys.r0 = R*2; b.phys.r1 = R*4; b.phys.h = R*0.1; b.phys.pts = 6000; }
     b.place = { mode:'belt' }; }
-  if (c === 'art'){ b.phys.S = K.S; b.look.c1 = '#c9ced4';
+  if (c === 'art'){ b.phys.S = K.S; b.look.c1 = K.c1 || SYD_HOLO; if (!SYD_OWNMODEL.has(kind)) b.look.fin = 'holo';
     const pR = p ? (+p.phys.R || 6371) : 0;
-    if (K.attach){ const sy = kind === 'elevator' && p ? sydSyncAlt(p) : null; b.place = { mode:'attached', lat:0, lon:0, h:kind === 'oring' ? Math.round(pR*0.6 || 20000) : sy != null && sy > 0 ? Math.round(2.5*(sy + pR) - pR) : 100000 }; }
+    if (K.city) b.place = { mode:'attached', lat:15, lon:(D.bodies.filter(x => x.kind === 'city' && x.parent === b.parent).length*37 + 20) % 360, h:0 };
+    else if (K.attach){ const sy = kind === 'elevator' && p ? sydSyncAlt(p) : null; b.place = { mode:'attached', lat:0, lon:0, h:kind === 'oring' ? Math.round(pR*0.6 || 20000) : sy != null && sy > 0 ? Math.round(2.5*(sy + pR) - pR) : 100000 }; }
     else b.place = { mode:'orbit', a:p && sydCat(p) !== 'star' ? (pR + 400 + sibs.length*300)/149597870.7 : 1, e:0, i:0, node:0, argp:0, phase:Math.round(Math.random()*360), retro:false }; }
   sydNewBodyB(D, b, K, p, sibs);
   b.name = sydAutoName(D, b, p);
@@ -12196,7 +12257,7 @@ SYD_FREEZE = { on:false, jd:null };
 const SYD_RATES = [0, 1, 10, 100, 1000, 10000];   // days per second; 0 is real time
 var SYD_FREEZE;   // v1.4.1: Settings, Freeze orbits (var: read before this line runs)
 function sysJD(){ if (SYD_FREEZE && SYD_FREEZE.on) return SYD_FREEZE.jd; const C = SYD.clock; if (C.base == null) return JD_NOW(); return C.base + (C.paused ? 0 : (performance.now() - C.t0)/1000*(SYD_RATES[C.idx] || 1/86400)); }
-function sydClockSet(idx, paused){ const C = SYD.clock, now = sysJD(); C.base = now; C.t0 = performance.now(); if (idx != null) C.idx = Math.max(0, Math.min(SYD_RATES.length - 1, idx)); if (paused != null) C.paused = paused;
+function sydClockSet(idx, paused){ if (paused != null) SYD.autoP = false; const C = SYD.clock, now = sysJD(); C.base = now; C.t0 = performance.now(); if (idx != null) C.idx = Math.max(0, Math.min(SYD_RATES.length - 1, idx)); if (paused != null) C.paused = paused;
   if (C.idx === 0 && !C.paused){ C.base = null; } sydClockUI(); }
 function sydClockReset(){ SYD.clock = { base:null, t0:0, idx:0, paused:false }; sydClockUI(); }
 function sydCands(){ if (!SYD.cands) SYD.cands = SYSTEMS.filter(s => !s.overridden).concat(SYD.list); return SYD.cands; }
@@ -12236,6 +12297,7 @@ function sydRebuild(){
   // stopped tracking; it now moves on to the rebuilt body
   if (follow && follow.kind === 'dbody' && !SYD.list.some(s => s.bodies.includes(follow))){ const s = SYD.list.find(x => x.uuid === follow.sys.uuid), o = s && s.bodies.find(b => b.def.uuid === follow.def.uuid);
     follow = o || null; if (o){ o.lastL = null; o.lastPos = null; } }
+  if (LOCK && LOCK.kind === 'dbody' && !SYD.list.some(s => s.bodies.includes(LOCK))){ const s = SYD.list.find(x => x.uuid === LOCK.sys.uuid); LOCK = (s && s.bodies.find(b => b.def.uuid === LOCK.def.uuid)) || null; }   // v1.4.3
 }
 const sydOvlKey = () => Object.keys(SYD.ovl).filter(k => SYD.ovl[k]).join(',');
 function sydLinkHost(s){
@@ -12263,6 +12325,7 @@ function sydDispose(s){
 const SYD_UNIT = new THREE.SphereGeometry(1, 64, 40); SYD_UNIT.userData.shared = true;
 function sydBuild(D){
   sydMassFix(D);   // v1.4.2: designs saved before 1.4.2
+  sydDerive143(D);
   const hostObj = sydHostObj(D.host), bs = D.builtin ? SYSTEMS.find(x => x.id === D.builtin) : null;
   let anchor = bs ? bs.anchor.clone() : hostObj ? (hostObj.viewPos || hostObj.pos).clone() : Array.isArray(D.host && D.host.pos) ? scenWorldOf(D.host.pos[0], D.host.pos[1], D.host.pos[2]) : null;
   if (!anchor) return null;
@@ -12303,10 +12366,10 @@ function sydBuild(D){
   sydOverlays(s);
   for (const o of s.bodies){ objects.push(o); if (o.def.hidden || o.cat === 'halo' || o.cat === 'ring' || o.cat === 'disc' || o.cat === 'jet' || o.cat === 'dyson') continue;
     const b = o.def, pl = b.place, u = pl.mode === 'orbit' ? sydUnitOf(b, 'a', D) || 'AU' : null;
-    const sub = SYD.ovl.olab && u ? sydFmt(+pl.a/sydUF('dist', u)) + ' ' + u : (SYD_KINDS[b.kind] ? SYD_KINDS[b.kind].n.toLowerCase() : '');
+    const sub = SYD.ovl.olab && u ? sydFmt(+pl.a/sydUF('dist', u)) + ' ' + u : (SYD_KINDS[b.kind] ? sydKindTxt(b).toLowerCase() : '');
     const el = document.createElement('div'); el.className = 'lab dbody'; el.innerHTML = esc(o.name) + (sub ? `<span class="sub">${esc(sub)}</span>` : ''); el.style.display = 'none'; labelRoot.appendChild(el);
     const L = { o, el, cls:'dbody', vis:0 }; labelled.push(L); s.labels.push(L); }
-  LORD.n = -1;
+  LORD.n = -1; sydSharedBuild(s);
   sydShell(s); sydPostBuild(s);
   stepDesign(s, sysJD(), 0);
   return s;
@@ -12316,7 +12379,7 @@ function stepDesign(s, jd, dt){
   const sch = sydSchem(), days = jd - J2000, starPos = s.star ? s.star.posAU : null;
   sydBaryPre(s, jd);
   for (const o of (s.stepList || (s.stepList = sydStepOrder(s)))){
-    const b = o.def, pl = b.place, pp = o.parent ? o.parent.posAU : (o._hostG && s._gcPos && s._gcPos.get(o._hostG.id)) || _sydZ;   // v1.4.1: round its pair
+    const b = o.def, pl = b.place, pp = o.parent ? (o._ppC && o.parent._shC) || o.parent.posAU : (o._hostG && s._gcPos && s._gcPos.get(o._hostG.id)) || _sydZ;   // v1.4.1: round its pair
     if (pl.mode === 'centre' || !pl.mode){ o.posAU.set(0, 0, 0); }
     else if (pl.mode === 'bary'){ const A = o._gA; if (A && A._gC) o.posAU.copy(A._gC).add(o._goff); else o.posAU.set(0, 0, 0); }
     else if (pl.mode === 'lagrange'){ sydLagPos(s, o); }
@@ -12328,8 +12391,8 @@ function stepDesign(s, jd, dt){
       o.posAU.copy(pp).add(v);
     }
     else if (pl.mode === 'free'){ const v = sydW(o.frame, +pl.x || 0, +pl.y || 0, +pl.z || 0); if (sch){ const r = v.length(); if (r > 0) v.multiplyScalar(SYD_S(r)/r); } o.posAU.copy(pp).add(v); }
-    else if (pl.mode === 'attached' && o.parent){ const P = o.parent, spin = P.spin || 0, lat = (+pl.lat || 0)*D2R, lon = (+pl.lon || 0)*D2R;
-      const r = (sch ? (P.Rs || P.R/AU_KM) : P.R/AU_KM) + (sch ? (P.Rs || 0)*((+pl.h || 0)/Math.max(1, P.R)) : (+pl.h || 0)/AU_KM);
+    else if (pl.mode === 'attached' && o.parent){ const P = o.parent, hA = b.kind === 'elevator' ? sydElevAt(P.def, +pl.h || 0) : (+pl.h || 0), spin = P.spin || 0, lat = (+pl.lat || 0)*D2R, lon = (+pl.lon || 0)*D2R;
+      const r = (sch ? (P.Rs || P.R/AU_KM) : P.R/AU_KM) + (sch ? (P.Rs || 0)*(hA/Math.max(1, P.R)) : hA/AU_KM);
       _sv.set(Math.cos(lat)*Math.cos(lon + spin), Math.sin(lat), -Math.cos(lat)*Math.sin(lon + spin)).applyQuaternion(P.tiltQ);
       o.posAU.copy(P.posAU).addScaledVector(_sv, b.kind === 'oring' ? 0 : r); o.attachDir = _sv.clone(); o.attachR = r; }
     else if (pl.mode === 'belt'){ const rm = ((+b.phys.r0 || 0) + (+b.phys.r1 || 0))/2; let v = sydW(o.frame, rm*Math.cos(0.7), rm*Math.sin(0.7), 0);
@@ -12339,24 +12402,25 @@ function stepDesign(s, jd, dt){
     // v1.4.1: the star a set of shared centres hangs from: where its own placement puts it is the centre of the whole set
     if (o._gA === o && o._goff){ o._gC = (o._gC || new THREE.Vector3()).copy(o.posAU); o.posAU.add(o._goff);
       for (const [id, v] of o._gRel){ let q = s._gcPos.get(id); if (!q){ q = new THREE.Vector3(); s._gcPos.set(id, q); } q.copy(o._gC).add(v); } }
+    if (o._sh) sydSharedPre(s, o, jd);   // v1.4.3: the planet of a pair, on its side of the point they share
     o.grp.position.copy(o.posAU);
     o.pos.copy(s.anchor).addScaledVector(o.posAU, 1/AU_PER_LY);
     // spin and the light
-    const rot = +b.phys.rot; o.spin = rot > 0 ? (days*24/rot)*2*Math.PI : 0;
+    const rot = +b.phys.rot; o.spin = rot ? (days*24/rot)*2*Math.PI : 0; if (b.phys.locked && pl.mode === 'orbit' && !(b.over && b.over.rot)) o.spin = sydLockSpin(o, pp);
     if (o.mesh){ o.mesh.quaternion.copy(o.tiltQ).multiply(_sq.setFromAxisAngle(_Y, o.spin)); }
     if (o.lightU && starPos){ o.lightU.value.copy(starPos).sub(o.posAU); if (o.lightU.value.lengthSq() < 1e-30) o.lightU.value.set(1, 0, 0); o.lightU.value.normalize(); }
     if (o.timeU) o.timeU.value = (days % 1000);
-    if (o.line){ const G = o._gLineAt; if (G) o.line.position.copy(G.o ? G.o.posAU : s._gcPos.get(G.g) || _sydZ); else if (o.parent || o._hostG) o.line.position.copy(pp); }
+    if (o.line){ const G = o._gLineAt; if (G) o.line.position.copy(G.o ? G.o.posAU : s._gcPos.get(G.g) || _sydZ); else if (o.parent || o._hostG) o.line.position.copy(o._shK && o._shK._shC || pp); }
     if (o.beltU){ o.beltU.uDt.value = days - s.days0; o.beltU.uC.value.copy(pl.mode === 'lagrange' ? (o._lagC || _sydZ) : pp); }
     if (o.attach && o.attachDir){ o.attach.quaternion.setFromUnitVectors(_Y, o.attachDir); }
-    if (o.ringFollow && o.parent){ o.ringFollow.position.copy(o.parent.posAU); o.ringFollow.quaternion.copy(o.parent.tiltQ); o.ringFollow.visible = !o.hidden; }
+    if (o.ringFollow && o.parent){ o.ringFollow.position.copy(o.parent.posAU); o.ringFollow.quaternion.copy(o.parent.tiltQ); o.ringFollow.visible = !o.hidden; if (sch) o.ringFollow.scale.setScalar((o.parent.Rs || 0)/Math.max(1e-12, o.parent.R/AU_KM)); }
     if (o.cat === 'comet') sydTail(s, o, starPos);
     if (o.cat === 'halo') sydHaloStep(s, o, jd);
     if (o.hill && o.parent){ o.hill.position.copy(o.posAU); }
     if (o.roche && o.parent){ o.roche.position.copy(o.parent.posAU); }
   }
   for (const L of (s._gLines || [])){ L.line.position.copy(L.at.o ? L.at.o.posAU : s._gcPos.get(L.at.g) || _sydZ); L.line.visible = layers.orbitsOn !== false; }
-  sydStepB(s, jd);
+  sydStepB(s, jd); sydStep143(s);
 }
 // the orbit lines fade as you close on a body, as they do in the built-in systems
 function sydFade(s){
@@ -12389,10 +12453,18 @@ function sydPlanetMat(o){
   if (look === 'gas' && P.sud && !(b.over && (b.over.c1 || b.over.c2))){ const s = SYD_SUD.find(x => x[0] === +P.sud); if (s){ c1 = s[3]; c2 = s[4]; } }
   const u = { uType:{ value:SYD_LOOK_ID[look] != null ? SYD_LOOK_ID[look] : 7 }, uC1:{ value:new THREE.Color(c1) }, uC2:{ value:new THREE.Color(c2) }, uSeed:{ value:(+L.seed || 1)%997*0.731 },
     uCloud:{ value:+P.cloud || 0 }, uOcean:{ value:+P.ocean || 0 }, uLights:{ value:P.lights ? 1 : 0 }, uAtm:{ value:SYD_ATM_K[P.atm] || 0 }, uL:{ value:new THREE.Vector3(1, 0, 0) }, uT:{ value:0 },
-    uLs:{ value:[0, 1, 2, 3].map(() => new THREE.Vector3(1, 0, 0)) }, uLc:{ value:[0, 1, 2, 3].map(() => new THREE.Vector3()) }, uLn:{ value:0 } };
+    uLs:{ value:[0, 1, 2, 3].map(() => new THREE.Vector3(1, 0, 0)) }, uLc:{ value:[0, 1, 2, 3].map(() => new THREE.Vector3()) }, uLn:{ value:0 }, uGlow:{ value:P.glow == null ? 1 : Math.max(0, Math.min(1, +P.glow || 0)) } };
   o.lightU = u.uL; o.timeU = u.uT; o.lightS = u;
-  return new THREE.ShaderMaterial({ uniforms:u, vertexShader:SYD_VS, fragmentShader:`uniform int uType, uLn; uniform vec3 uC1, uC2, uL; uniform vec3 uLs[4]; uniform vec3 uLc[4]; uniform float uSeed, uCloud, uOcean, uLights, uAtm, uT; varying vec3 vO; varying vec3 vN; varying vec3 vP;
+  return new THREE.ShaderMaterial({ uniforms:u, vertexShader:SYD_VS, fragmentShader:`uniform int uType, uLn; uniform vec3 uC1, uC2, uL; uniform vec3 uLs[4]; uniform vec3 uLc[4]; uniform float uSeed, uCloud, uOcean, uLights, uAtm, uT, uGlow; varying vec3 vO; varying vec3 vN; varying vec3 vP;
     ${SYD_NOISE}
+    // v1.4.3: strike marks for a glassed world. The sphere is cut into cells, some cells hold one strike, and each strike is a broken
+    // glowing ring with embers inside it. x: rings, y: embers
+    vec2 sydStrike(vec3 s, float fr, float sd, float th, float wob){ vec2 o = vec2(0.0); vec3 p = s*fr, b = floor(p - 0.5);
+      for (int i = 0; i < 8; i++){ vec3 c = b + vec3(float(i & 1), float((i >> 1) & 1), float((i >> 2) & 1)); float e = sydH(c + sd); if (e < th) continue;
+        vec3 m = c + 0.5 + 0.35*(vec3(sydH(c + sd + 3.1), sydH(c + sd + 5.7), sydH(c + sd + 9.2)) - 0.5); if (abs(length(m) - fr) > 0.5) continue;
+        float r = 0.13 + 0.27*sydH(c + sd + 1.7), d = length(p - normalize(m)*fr) + (wob - 0.5)*0.16; float g = (d - r)/0.022, live = 0.35 + 0.65*sydH(c + sd + 7.3);
+        o.x += (exp(-g*g) + 0.22*exp(-abs(d - r)/0.05))*live; o.y += (1.0 - smoothstep(0.0, r, d))*live; }
+      return o; }
     void main(){ vec3 N = normalize(vN), V = normalize(-vP), Ld = normalize(uL), s = normalize(vO); vec3 q = s*2.2 + uSeed;
       float lat = s.y, nl = dot(N, Ld), h = sydF(q*1.3), d = smoothstep(-0.05, 0.25, nl);
       vec3 col = uC1; float glow = 0.0, spec = 0.0, land = 1.0, fline = 0.0;
@@ -12416,12 +12488,24 @@ function sydPlanetMat(o){
       } else if (uType == 9){ float band = 0.5 + 0.5*sin(lat*9.0 + sydF(q)*1.5); col = mix(uC1, uC2, band*0.4); }
       else if (uType == 12){ vec2 g = vec2(atan(s.z, s.x)*8.0, asin(clamp(s.y, -1.0, 1.0))*8.0); vec2 f = fract(g);
         fline = 1.0 - smoothstep(0.0, 0.05, min(min(f.x, 1.0 - f.x), min(f.y, 1.0 - f.y))); col = mix(uC1, uC2, 0.35*sydH(vec3(floor(g), uSeed)))*(0.85 + 0.15*sydF(q*6.0)); spec = 0.3; }
+      vec3 emis = vec3(0.0);
+      if (uType == 13){
+        float n1 = sydF(q*2.6), n2 = sydF(q*11.0), land13 = smoothstep(0.40, 0.56, sydF(q*1.15 + 4.0));
+        col = uC1*mix(0.45, 1.55, smoothstep(0.28, 0.72, n1))*(0.6 + 0.8*n2); float gls = smoothstep(0.50, 0.60, sydF(q*1.9 + 11.0)); col = mix(col, uC1*1.5 + vec3(0.07, 0.07, 0.075), gls*0.4); spec = 0.10 + 0.5*gls;
+        float w1 = sydF(q*7.0), w2 = sydF(q*16.0); float hot0 = smoothstep(0.44, 0.66, sydF(q*2.1 + 2.7)); vec2 k1 = sydStrike(s, 2.6, uSeed, 0.66, w1), k2 = sydStrike(s, 5.2, uSeed + 21.0, 0.76, w1)*(0.35 + 0.8*hot0), k3 = sydStrike(s, 12.0, uSeed + 47.0, 0.86, w2)*hot0;
+        float brk = smoothstep(0.40, 0.66, 0.55*w2 + 0.45*sydN(q*31.0))*1.7, ring = (k1.x*0.95 + k2.x*0.95 + k3.x*0.9)*brk, bed = k1.y*0.30 + k2.y*0.55 + k3.y*0.8;
+        float hot = hot0*land13;                                       // the built-up regions, still burning
+        float clus = smoothstep(0.38, 0.70, sydF(q*9.0 + 1.3)); float dots = (1.25*smoothstep(0.66, 0.86, sydN(q*52.0)) + 0.9*smoothstep(0.70, 0.88, sydN(q*118.0)))*clus;
+        float vein = smoothstep(0.03, 0.0, abs(sydF(q*6.0 + 5.0) - 0.5))*(hot + 0.4*bed)*clus; float heat = (ring + dots*(hot*1.35 + bed*1.1) + 0.5*vein)*uGlow;
+        float ash = uCloud > 0.0 ? smoothstep(1.0 - uCloud*0.95, 1.12 - uCloud*0.45, sydF(q*vec3(2.2, 3.4, 2.2) + 0.7*n1 + vec3(uT*0.002, 0.0, 0.0))) : 0.0;
+        emis = mix(uC2*vec3(0.75, 0.32, 0.22), uC2, smoothstep(0.1, 0.55, heat))*min(heat, 1.6)*1.15 + vec3(1.0, 0.86, 0.62)*smoothstep(0.75, 1.6, heat)*0.9 + uC2*vec3(0.5, 0.16, 0.10)*(hot*clus*0.34 + bed*0.16)*uGlow;
+        emis *= (1.0 - 0.75*ash); col = mix(col, mix(uC1, vec3(0.27, 0.235, 0.205), 0.65)*(0.7 + 0.6*n2), ash*0.8); spec *= 1.0 - ash; col *= mix(1.0, 0.82, uGlow); }
       vec3 Hh = normalize(Ld + V); float sp = pow(max(0.0, dot(N, Hh)), 40.0)*spec*d;
       vec3 dif = vec3(max(0.0, nl)); for (int k = 1; k < 4; k++){ if (k < uLn) dif += uLc[k]*max(0.0, dot(N, normalize(uLs[k]))); }
       vec3 c = col*(0.035 + 0.965*dif) + vec3(sp);
       if (uLights > 0.5 && uType != 8 && uType != 9 && uType != 10){ float city = smoothstep(0.55, 0.75, sydN(q*22.0))*land*(uType == 0 || uType == 11 ? 1.0 : smoothstep(0.5, 0.72, sydF(q*1.6))); c += vec3(1.0, 0.82, 0.5)*city*(1.0 - smoothstep(-0.15, 0.1, nl))*1.2; }
-      c += uC2*glow*(uType == 4 ? 1.0 : 0.6); c += vec3(0.5, 0.89, 1.0)*fline*0.55;
-      float rim = pow(1.0 - max(0.0, dot(N, V)), 3.0)*uAtm*0.55*(0.15 + 0.85*d); c += mix(vec3(0.35, 0.55, 1.0), uC1, uType >= 8 ? 0.7 : 0.15)*rim;
+      c += uC2*glow*(uType == 4 ? 1.0 : 0.6); c += vec3(0.5, 0.89, 1.0)*fline*0.55; c += emis;
+      float rim = pow(1.0 - max(0.0, dot(N, V)), 3.0)*uAtm*0.55*(0.15 + 0.85*d); c += (uType == 13 ? vec3(0.42, 0.76, 0.88)*9.0*pow(1.0 - max(0.0, dot(N, V)), 3.0) : mix(vec3(0.35, 0.55, 1.0), uC1, uType >= 8 ? 0.7 : 0.15))*rim;
       gl_FragColor = vec4(c, 1.0); }` });
 }
 function sydStarMat(o){
@@ -12496,26 +12580,19 @@ function sydTail(s, o, starPos){
 }
 // simple procedural models for the artificial kinds; sizes in km, drawn in AU
 function sydArtModel(o){
-  const k = o.def.kind, S = Math.max(0.001, +o.def.phys.S || 1)/AU_KM, g = new THREE.Group(), col = new THREE.Color(o.def.look.c1 || '#c9ced4');
-  const mat = new THREE.MeshLambertMaterial({ color:col, emissive:col.clone().multiplyScalar(0.12) }), mat2 = new THREE.MeshLambertMaterial({ color:0x6f8aa8, emissive:0x101820 });
-  const add = (geo, m, f) => { const x = new THREE.Mesh(geo, m || mat); x.frustumCulled = false; if (f) f(x); g.add(x); return x; };
+  const k = o.def.kind, S = Math.max(0.001, +o.def.phys.S || 1)/AU_KM, g = new THREE.Group(), col = new THREE.Color(sydArtCol(o.def)), holo = sydFin(o.def) === 'holo';   // v1.4.3: hologram or solid
+  if (k === 'city') return sydCityModel(o, S, col); if (k === 'oring') return sydORing(o, S, col, holo, +o.def.look.seed || 1); if (k === 'elevator') return sydElevModel(o, S, col, holo);
+  const mat = holo ? sydHoloMat(col) : new THREE.MeshLambertMaterial({ color:col, emissive:col.clone().multiplyScalar(0.12) }), mat2 = holo ? mat : new THREE.MeshLambertMaterial({ color:0x6f8aa8, emissive:0x101820 });
+  const add = (geo, m, f) => { const x = new THREE.Mesh(geo, m || mat); x.frustumCulled = false; if (f) f(x); if (holo && (!m || m === mat)) x.add(sydEdges(geo, S, col)); g.add(x); return x; };
   if (k === 'station'){ add(new THREE.TorusGeometry(S/2, S/14, 12, 48), mat, x => x.rotation.x = Math.PI/2); add(new THREE.CylinderGeometry(S/12, S/12, S*0.5, 16));
     for (let i = 0; i < 4; i++) add(new THREE.BoxGeometry(S, S/40, S/40), mat, x => x.rotation.y = i*Math.PI/4); }
   else if (k === 'satellite'){ add(new THREE.BoxGeometry(S*0.4, S*0.4, S*0.6)); add(new THREE.BoxGeometry(S*2.2, S*0.02, S*0.5), mat2); }
   else if (k === 'shipyard'){ for (let i = 0; i < 6; i++){ add(new THREE.BoxGeometry(S, S/30, S/30), mat, x => { x.position.y = (i % 3 - 1)*S/3; x.position.z = (i < 3 ? -1 : 1)*S/6; }); }
     for (let i = 0; i < 4; i++) add(new THREE.BoxGeometry(S/30, S*0.7, S/30), mat, x => { x.position.x = (i % 2 ? 1 : -1)*S/2; x.position.z = (i < 2 ? -1 : 1)*S/6; }); }
   else if (k === 'defence'){ add(new THREE.OctahedronGeometry(S/2)); for (const d of [[1,0,0],[-1,0,0],[0,1,0],[0,-1,0],[0,0,1],[0,0,-1]]) add(new THREE.ConeGeometry(S/14, S*0.6, 8), mat2, x => { x.position.set(d[0]*S*0.55, d[1]*S*0.55, d[2]*S*0.55); x.quaternion.setFromUnitVectors(_Y, new THREE.Vector3(...d)); }); }
-  else if (k === 'beacon'){ add(new THREE.SphereGeometry(S/2, 16, 12)); const gl = glowSprite('rgba(127,227,255,1)'); gl.scale.set(S*30, S*30, 1); gl.material.opacity = 0.8; g.add(gl); o.pulse = gl; }
+  else if (k === 'beacon'){ add(new THREE.SphereGeometry(S/2, 16, 12)); const gl = glowSprite('rgba(127,227,255,1)'); gl.scale.set(S*30, S*30, 1); gl.material.opacity = 0.8; gl.material.color.copy(col); g.add(gl); o.pulse = gl; }
   else if (k === 'oneill'){ add(new THREE.CylinderGeometry(S*0.1, S*0.1, S, 24), mat, x => x.position.x = -S*0.12); add(new THREE.CylinderGeometry(S*0.1, S*0.1, S, 24), mat, x => x.position.x = S*0.12); }
-  else if (k === 'ringhab'){ add(new THREE.CylinderGeometry(S/2, S/2, S*0.03, 128, 1, true), new THREE.MeshLambertMaterial({ color:col, emissive:col.clone().multiplyScalar(0.12), side:THREE.DoubleSide })); }
-  else if (k === 'oring'){ const R = (o.parent ? o.parent.R : 6371) + (+o.def.place.h || 0); add(new THREE.TorusGeometry(R/AU_KM, Math.max(S, 1)/AU_KM, 8, 256), mat, x => x.rotation.x = Math.PI/2); }
-  else if (k === 'elevator'){   // v1.4.1: a cable from the surface through synchronous orbit to a counterweight (1.4.0 drew a box four times its size)
-    const hk = Math.max(1, +o.def.place.h || 1), h = hk/AU_KM, pd = o.parent && o.parent.def, sy = pd ? sydSyncAlt(pd) : null;
-    const cab = new THREE.Line(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(0, 0, 0), new THREE.Vector3(0, -h, 0)]), new THREE.LineBasicMaterial({ color:col, transparent:true, opacity:0.8 })); cab.frustumCulled = false; g.add(cab);
-    add(new THREE.CylinderGeometry(S/20, S/20, h, 6, 1, true), mat, x => x.position.y = -h/2);
-    add(new THREE.IcosahedronGeometry(S*1.2, 0), mat2);
-    if (sy != null && sy > 0 && sy < hk){ const y = -(hk - sy)/AU_KM; add(new THREE.CylinderGeometry(S*1.6, S*1.6, S*0.5, 6), mat, x => x.position.y = y); add(new THREE.TorusGeometry(S*2.3, S*0.12, 6, 6), mat2, x => { x.position.y = y; x.rotation.x = Math.PI/2; }); }
-    add(new THREE.CylinderGeometry(S*0.9, S*1.4, S*0.6, 6), mat, x => x.position.y = -h + S*0.3); }
+  else if (k === 'ringhab'){ add(new THREE.CylinderGeometry(S/2, S/2, S*0.03, 128, 1, true), holo ? mat : new THREE.MeshLambertMaterial({ color:col, emissive:col.clone().multiplyScalar(0.12), side:THREE.DoubleSide })); }
   else if (!sydArtModelB(o, g, S, mat, mat2, add)) add(new THREE.BoxGeometry(S, S, S));
   return g;
 }
@@ -12541,7 +12618,8 @@ function sydMakeVisual(s, o){
     const uv = rg.attributes.uv, ps = rg.attributes.position; for (let i = 0; i < uv.count; i++){ const r = Math.hypot(ps.getX(i), ps.getY(i)); uv.setXY(i, (r - ri)/(ro - ri), 0.5); }
     const ring = new THREE.Mesh(rg, sydRingMat(o)); ring.rotation.x = -Math.PI/2; ring.frustumCulled = false; o.parent.mesh.add(ring); o.mesh = null; o.ringMesh = ring; o.Rs = o.parent.Rs*ro;
   } else if (c === 'belt'){ const p = sydBelt(s, o); s.group.add(p); o.pts = p;
-  } else if (c === 'art'){ const g = sydArtModel(o); if (sydSchem()) g.scale.setScalar(Math.max(1, (o.parent ? (o.parent.Rs || 0.05)*0.25 : 0.03)/Math.max(1e-12, (+b.phys.S || 1)/AU_KM)));
+  } else if (c === 'art'){ const g = sydArtModel(o); if (sydWrecked(b)) sydWreck(o, g, Math.max(0.001, +b.phys.S || 1)/AU_KM);
+    if (sydSchem() && b.kind !== 'oring') for (const q of g.userData.parts || [g]) q.scale.setScalar(Math.max(1, (o.parent ? (o.parent.Rs || 0.05)*0.25 : 0.03)/Math.max(1e-12, (+b.phys.S || 1)/AU_KM)));
     if (b.kind === 'elevator' || sydK(b).attachUp) o.attach = g;
     if (b.kind === 'oring'){ s.group.add(g); o.ringFollow = g; } else o.grp.add(g);
   } else if (c === 'halo' && o.parent){
@@ -12628,15 +12706,16 @@ function sydShell(s){
   s.shell.frustumCulled = false; scene.add(s.shell);
 }
 function stepSyd(){
-  const on = SCEN && SCEN.on && !sysActive; if (SYD.mark && SYD.mark.visible !== on) SYD.mark.visible = on; if (SYD.markX && SYD.markX.visible !== on) SYD.markX.visible = on; sydLensStep();
+  const on = SCEN && SCEN.on && !sysActive; if (SYD.mark && SYD.mark.visible !== on) SYD.mark.visible = on; if (SYD.markX && SYD.markX.visible !== on) SYD.markX.visible = on; sydLensStep(); stepSysUI();
   for (const s of SYD.list) if (s.shell){ const w = SCEN.on && !(sysActive && activeSys === s); if (s.shell.visible !== w) s.shell.visible = w; }
-  if (activeSys && activeSys.design){ for (const o of activeSys.bodies) if (o.pulse) o.pulse.material.opacity = 0.45 + 0.4*Math.sin(performance.now()*0.004); }
+  if (activeSys && activeSys.design){ for (const o of activeSys.bodies) if (o.pulse) o.pulse.material.opacity = (0.45 + 0.4*Math.sin(performance.now()*0.004))*smooth(12, 120, sysCam.position.distanceTo(o.posAU)/Math.max(1e-12, o.Rs)); }   // v1.4.3: a beacon's glow no longer fills the view up close
   if (SYD.pending && activeSys === SYD.pending.sys){ const p = SYD.pending; SYD.pending = null; sydOpenNow(p.sys, p.sel); }
   if (SYD.open && SYD.sys && activeSys !== SYD.sys && !SYD.pending && !fly) sydClose();
 }
 const sydLabelShow = o => sysActive && o.sys === activeSys && !o.hidden && (() => { const d = camD(o.pos), dAU = d*AU_PER_LY;
   if (d < o.R/LY_KM*3) return false; if (o.star) return dAU > 0.02*10 || o.sys.bodies.length === 1;
   if (o.belt){ const r1 = +o.def.phys.r1 || 1, f = !o.parent || o.parent.cat === 'star' ? 1 : (o.parent.Rs || 0.05)/Math.max(1e-12, o.parent.R/AU_KM); return dAU < r1*f*(sydSchem() ? 6 : 25); }
+  if (o.def.kind === 'city' && o.attachDir && o.parent){ _sv.copy(sysCam.position).sub(o.posAU); if (_sv.dot(o.attachDir) < 0 || dAU > o.parent.Rs*60) return false; }   // v1.4.3: not through the world
   if (o.parent && o.parent.cat !== 'star'){ const far = Math.max(...o.parent.kids.map(k => k.posAU.distanceTo(o.parent.posAU))); return dAU < far*40; }
   return dAU < Math.max(20, o.posAU.length()*45); })();
 
@@ -12654,11 +12733,13 @@ function sydHostBlock(o){
 // the panel of a designed body (shown when the designer is closed)
 function sydBodyBlock(o){
   const b = o.def, D = o.sys.design, K = sydK(b), P = b.phys || {}, pl = b.place || {}, doc = SCEN.doc;
+  const day = ['planet', 'moon'].includes(o.cat) ? sydDayTxt(P.rot, P.locked) : null;   // v1.4.3
   let h = `<p>Added in the scenario ${esc(doc ? doc.name : '')}${D.author ? ' by ' + esc(D.author) : ''}.</p><div class="kv">`;
   const row = (k, v) => v == null || v === '' ? '' : `<div><span class="k">${k}</span><span class="v">${v}</span></div>`;
-  h += row('Kind', esc(K.n)) + row('Orbits', esc(o.parent ? o.parent.name : 'The system centre'));
+  h += row('Kind', esc(sydKindTxt(b))) + row('Orbits', esc(o.parent ? o.parent.name : 'The system centre'));
   if (pl.mode === 'orbit'){ const u = sydUnitOf(b, 'a', D); h += row('Semi-major axis', sydFmt(+pl.a/sydUF('dist', u)) + ' ' + u) + row('Period', pl.P ? sydFmt(pl.P) + ' days' : null); }
   if (o.cat !== 'belt' && o.cat !== 'ring' && o.cat !== 'halo') h += row('Radius', P.R ? sydFmt(+P.R) + ' km' : o.cat === 'art' ? sydFmt(+P.S) + ' km' : null) + row('Mass', P.M ? sydFmt(+P.M) + ' M⊕' : null);
+  h += row('Day length', day);
   const t = o.cat === 'star' ? P.teff : sydReadouts(D, b).teq; h += row('Temperature', t ? Math.round(t).toLocaleString('en-GB') + ' K' : null);
   h += `</div>` + (K.note ? `<p class="shint">${esc(K.note)}</p>` : '') + (K.wiki && pl.mode !== 'halo' ? `<p class="shint">From the Project Daybreak Wiki: ${esc(K.wiki)}.</p>` : '') + notesBlock(b.notes) + `<div class="acts"><button class="btn" data-syd="editin">Edit in the designer</button></div>`;
   return h;
@@ -12691,12 +12772,13 @@ async function sydStart(o){
 // the star a catalogue object already is: its spectral type, or its class byte, or the new star's classes
 function sydSpecOfHost(o){
   const sp = o.sp || (o.db && o.db.sp) || '', m = sydSpecOf(sp); if (m) return m;
+  if (o.kind === 'scen' && o.scen.exotic) return '';   // v1.4.3
   if (o.kind === 'scen'){ const s = o.scen, L = (SCEN_SPEC.find(x => x[0] === s.spec) || [0, 'G'])[1]; if (s.lum === 5) return 'DA'; return /^[OBAFGKMLTY]$/.test(L) ? L + '5' + (['', 'V', 'IV', 'III', 'I'][s.lum] || 'V') : ''; }
   const i = scenFidx(o); if (i >= 0 && CLS.ready && i < CLS.a.length){ const c = CLS.a[i], sp2 = c & 15, lu = c >> 4, L = (SCEN_SPEC.find(x => x[0] === sp2) || [0, ''])[1];
     if (lu === 5) return 'DA'; if (/^[OBAFGKMLTY]$/.test(L)) return L + '5' + (['', 'V', 'IV', 'III', 'I', '', 'V'][lu] || 'V'); }
   return '';
 }
-function sydKindOfHost(o){ const s = sydSpecOfHost(o), p = sydSpec(s); if (/^D/.test(s)) return 'wd'; if (!p) return 'ms';
+function sydKindOfHost(o){ if (o.kind === 'scen' && SCEN_EXO[o.scen.exotic]) return o.scen.exotic; const s = sydSpecOfHost(o), p = sydSpec(s); if (/^D/.test(s)) return 'wd'; if (!p) return 'ms';
   if (p.code >= 70) return 'bd'; return p.lc === 'III' ? 'giant' : p.lc === 'I' || p.lc === 'II' ? 'supergiant' : p.lc === 'IV' ? 'subgiant' : 'ms'; }
 
 // ---------- opening and closing the designer ----------
@@ -12709,6 +12791,7 @@ function sydOpen(s, sel){
   else flyTo(s.anchor.clone(), s.anchor.clone().add(new THREE.Vector3(0, 1.5/AU_PER_LY, 3/AU_PER_LY)), 3000);
 }
 function sydOpenNow(s, sel){
+  if (!SYD.open && !SYD.clock.paused){ sydClockSet(null, true); SYD.autoP = true; }   // v1.4.3: time stands still while you edit
   SYD.open = true; SYD.sys = s; SYD.palette = false; SYD.menu = null; SYD.msg = '';
   tidyLeft('syd'); if (SCEN.open) setScen(false); if ($('#filters').classList.contains('open')) setFilters(false); panel.classList.add('hidden');
   $('#syd').classList.add('open'); $('#sydi').classList.add('open'); info.classList.add('hidden');
@@ -12717,7 +12800,7 @@ function sydOpenNow(s, sel){
   syncGutters();
 }
 function sydClose(){
-  if (!SYD.open) return; SYD.open = false; SYD.pending = null; SYD.drag = null; controls.enabled = true;
+  if (!SYD.open) return; if (SYD.autoP) sydClockSet(null, false); SYD.open = false; SYD.pending = null; SYD.drag = null; controls.enabled = true;
   $('#syd').classList.remove('open'); $('#sydi').classList.remove('open');
   if (selected && objects.includes(selected)) showObject(selected, true); syncGutters();
 }
@@ -12751,7 +12834,7 @@ function sydRenderDock(){
   let lastG = null; for (const b of order){ const dep = sydDepth(D, b), on = SYD.sel === b.uuid, w = real && sydWarnList(D, b, warn).filter(x => !x.acc).length;
     if (dep === 0){ const hg = sydHostG(D, b), gk = hg ? hg.id : null; if (hg && gk !== lastG) h += `<div class="ygrp"><span>${esc(hg.name)}</span><span class="t">shared centre</span></div>`; lastG = gk; }   // v1.4.1
     h += `<div class="yrow${on ? ' on' : ''}${b.hidden ? ' hid' : ''}" style="padding-left:${6 + dep*14}px"><button class="yeye" data-y="hide" data-u="${b.uuid}" title="Hide in the view (stays in the file)" aria-label="Hide in the view">${b.hidden ? '&#9675;' : '&#9679;'}</button>`
-      + `<button class="ynm" data-y="sel" data-u="${b.uuid}"><span>${esc(b.name || sydK(b).n)}${w ? ' <em class="yw">&#9650;</em>' : ''}</span><span class="t">${esc(sydK(b).n)}</span></button>`
+      + `<button class="ynm" data-y="sel" data-u="${b.uuid}"><span>${esc(b.name || sydK(b).n)}${w ? ' <em class="yw">&#9650;</em>' : ''}</span><span class="t">${esc(sydKindTxt(b))}</span></button>`
       + `<button class="ymore" data-y="menu" data-u="${b.uuid}" aria-label="More">&#8943;</button></div>`;
     if (SYD.menu === b.uuid){ const c = sydCat(b), acts = [];
       if (c === 'planet' || c === 'moon') acts.push(['addmoon', 'Add moon']); if (['planet', 'moon', 'star'].includes(c)) acts.push(['addring', 'Add ring']);
@@ -12767,7 +12850,7 @@ function sydRenderDock(){
     h += `</div>`; }
   el.innerHTML = h; sydClockUI();
 }
-function sydClockUI(){
+function sydClockUI(){ sydBar();
   const el = document.getElementById('sydClock'); if (!el) return; const C = SYD.clock, r = SYD_RATES[C.idx];
   if (SYD_FREEZE.on){ el.innerHTML = `<span class="crd">Frozen in Settings</span>`; return; }   // v1.4.1
   el.innerHTML = `<button class="ibtn" data-y="clk" data-v="${C.paused ? 'play' : 'pause'}">${C.paused ? 'Play' : 'Pause'}</button><button class="ibtn" data-y="clk" data-v="slow">Slower</button><button class="ibtn" data-y="clk" data-v="fast">Faster</button>`
@@ -12785,7 +12868,7 @@ function sydUnitOf(b, f, D0){
   if (f === 'R') return c === 'star' ? (['ns', 'wd', 'bh', 'pulsar', 'magnetar'].includes(b.kind) ? 'km' : 'R☉') : 'km';
   if (f === 'M') return c === 'star' ? 'M☉' : K.giant || b.kind === 'minineptune' ? 'M♃' : 'M⊕';
   if (f === 'P') return (+b.place.P || 0) > 2000 ? 'years' : 'days';
-  if (f === 'rot') return 'hours';
+  if (f === 'rot') return b.phys.locked && Math.abs(+b.phys.rot) > 96 ? 'days' : 'hours';
   if (f === 'r0' || f === 'r1' || f === 'h') return around ? 'km' : 'AU';
   return null;
 }
@@ -12805,20 +12888,21 @@ function sydRenderInsp(){
   let h = SYD.err ? `<p class="serr">${esc(SYD.err)}</p>` : '';
   h += `<div class="sbtns2 sfly"><button class="btn" data-y="fly" title="Fly there and follow it.">Fly to</button></div>`;   // v1.4.1
   h += `<div class="grp">Identity</div><div class="sform"><label class="sl">Name</label><input type="text" data-yf="name" data-dim="" value="${esc(b.name || '')}" id="sydName">`;
-  if (c !== 'halo') h += sydSel('kind', 'Kind', Object.entries(SYD_KINDS).filter(([k, x]) => x.g === K.g && x.cat === K.cat).map(([k, x]) => [k, x.n, x.tip]), b.kind);
+  if (c !== 'halo') h += sydSel('kind', 'Kind', Object.entries(SYD_KINDS).filter(([k, x]) => x.g === K.g && (x.cat === K.cat || K.g === 'rings')).map(([k, x]) => [k, x.n, x.tip]), b.kind);
   h += `<label class="sl">Notes</label>` + notesEditor('data-yn', 'notes', b.notes || '', 6) + `</div>`;
   // placement
   h += `<div class="grp">Placement</div><div class="sform">`;
   const modes = sydModesFor(D, b, c);
-  if (modes) h += sydSel('place.mode', 'Placement', modes, pl.mode);
+  if (modes) h += sydSel('place.mode', 'Placement', modes, pl.shared && pl.mode === 'orbit' ? 'shared' : pl.mode);
   if ((c !== 'halo' || pl.mode === 'orbit') && pl.mode !== 'bary' && pl.mode !== 'lagrange'){ const bad = new Set([b.uuid, ...sydDesc(D, b.uuid)]), g = sydGroups(D), gl = c !== 'star' && pl.mode !== 'attached' && g.list.length && g.def;
     // v1.4.1: round a pair is a choice of its own; no parent means the default pair
     const opts = [['', gl ? sydGLab(g.def) : 'The system centre']].concat(gl ? g.list.filter(G => G !== g.def).map(G => ['grp:' + G.id, sydGLab(G)]) : []).concat(sydOrder(D).filter(x => !bad.has(x.uuid) && !['belt', 'ring', 'halo'].includes(sydCat(x))).map(x => [x.uuid, x.name || sydK(x).n]));
     const cur = b.parent || (gl && pl.around && g.byId.get(pl.around) && g.byId.get(pl.around) !== g.def ? 'grp:' + pl.around : '');
     h += sydSel('parent', pl.mode === 'attached' ? 'Body' : 'Orbits', opts, cur); }
   h += sydPlaceB(D, b);
+  h += sydPlace143(D, b);
   if (pl.mode === 'orbit' || pl.mode === 'bary'){
-    h += sydNum(b, 'place.a', 'Semi-major axis', 'Average distance from what it orbits.') + sydNum(b, 'place.e', 'Eccentricity', '0 is a circle; towards 1 is a long ellipse.', { dim:null })
+    h += sydNum(b, 'place.a', pl.shared ? 'Separation' : 'Semi-major axis', 'Average distance from what it orbits.') + sydNum(b, 'place.e', 'Eccentricity', '0 is a circle; towards 1 is a long ellipse.', { dim:null })
       + sydNum(b, 'place.i', 'Inclination', 'Tilt of the orbit against the system\'s plane (a moon\'s: against its planet\'s equator).', { dim:null, suffix:'°' })
       + sydNum(b, 'place.node', 'Ascending node', 'Where the orbit crosses the plane going upwards.', { dim:null, suffix:'°' })
       + sydNum(b, 'place.argp', 'Argument of periapsis', 'Where along the orbit the closest point lies.', { dim:null, suffix:'°' })
@@ -12826,23 +12910,25 @@ function sydRenderInsp(){
       + `<label class="schk2" title="Orbits the wrong way round."><input type="checkbox" data-yc="place.retro"${pl.retro ? ' checked' : ''}> Retrograde</label>`
       + sydNum(b, 'place.P', 'Period', 'Worked out from the masses. Type a value to fix it.', { comp:'From the masses' }); }
   if (pl.mode === 'free') h += sydNum(b, 'place.x', 'X') + sydNum(b, 'place.y', 'Y') + sydNum(b, 'place.z', 'Z') + `<p class="shint">Fixed in place. No orbit, no physics.</p>`;
-  if (pl.mode === 'attached') h += sydNum(b, 'place.lat', 'Latitude', null, { dim:null, suffix:'°' }) + sydNum(b, 'place.lon', 'Longitude', null, { dim:null, suffix:'°' }) + sydNum(b, 'place.h', b.kind === 'elevator' ? 'Counterweight height' : 'Height', null, { dim:null, suffix:'km' })
-    + `<p class="shint">Moves with the body: for elevators, orbital rings, surface stations.</p>`;
+  if (pl.mode === 'attached') h += sydNum(b, 'place.lat', 'Latitude', null, { dim:null, suffix:'°' }) + sydNum(b, 'place.lon', 'Longitude', null, { dim:null, suffix:'°' }) + sydNum(b, 'place.h', b.kind === 'elevator' ? 'Counterweight height' : 'Height', null, { dim:null, suffix:'km', comp:b.kind === 'elevator' ? 'From the day length' : null })
+    + (b.kind === 'elevator' ? `<p class="shint">The station hangs at synchronous height on its own, and moves if the day length changes.</p>` : `<p class="shint">Moves with the body: for elevators, orbital rings, cities and surface stations.</p>`);
   h += `</div>`;
   // physical
   h += `<div class="grp">Physical</div><div class="sform">`;
-  h += sydPhysB(D, b);
+  h += sydPhysB(D, b) + sydPhys143(D, b);
   if (c === 'star' && !K.exotic){ const sc = b._src === 'typical' ? 'Typical for its class' : 'From the spectral type';
     h += `<label class="sl">Spectral type</label><input type="text" data-yf="phys.spec" data-dim="" value="${esc(P.spec || '')}" placeholder="G2V">`
       + sydNum(b, 'phys.teff', 'Temperature (K)', null, { dim:null, comp:sc, ok:'teff' }) + sydNum(b, 'phys.lum', 'Luminosity (L☉)', null, { dim:null, comp:sc, ok:'lum' })
-      + sydNum(b, 'phys.M', 'Mass', null, { comp:b._noMass ? null : sc }) + sydNum(b, 'phys.R', 'Radius', null, { comp:sc }) + sydNum(b, 'phys.rot', 'Rotation period');
+      + sydNum(b, 'phys.M', 'Mass', null, { comp:b._noMass ? null : sc }) + sydNum(b, 'phys.R', 'Radius', null, { comp:sc }) + sydNum(b, 'phys.rot', 'Day length');
     if (real && b._src === 'typical') h += `<p class="shint">Typical values for this class. Approximate.</p>`; }
   if (c === 'planet' || c === 'moon' || c === 'comet'){
-    h += sydNum(b, 'phys.R', 'Radius') + sydNum(b, 'phys.M', 'Mass', null, { comp:sydPlanetMassR(b.kind, +P.R) != null ? 'From the radius' : SYD_GASK.has(b.kind) ? 'Typical value' : null }) + (real && SYD_GASK.has(b.kind) && !(b.over || {}).M && sydPlanetMassR(b.kind, +P.R) == null ? `<p class="shint">Above about 1.04 Jupiter radii a gas giant's size hardly changes with its mass, so the size can't give a mass and a typical one is used. Type one if it isn't right.</p>` : '') + sydNum(b, 'phys.rot', 'Rotation period')
+    h += sydNum(b, 'phys.R', 'Radius') + sydNum(b, 'phys.M', 'Mass', null, { comp:sydPlanetMassR(b.kind, +P.R) != null ? 'From the radius' : SYD_GASK.has(b.kind) ? 'Typical value' : null }) + (real && SYD_GASK.has(b.kind) && !(b.over || {}).M && sydPlanetMassR(b.kind, +P.R) == null ? `<p class="shint">Above about 1.04 Jupiter radii a gas giant's size hardly changes with its mass, so the size can't give a mass and a typical one is used. Type one if it isn't right.</p>` : '') + sydNum(b, 'phys.rot', 'Day length', 'One turn on its axis. Negative turns backwards.', { comp:P.locked || (c === 'moon' && (b.over || {}).rot) ? 'From the orbit' : null })
+      + (pl.mode === 'orbit' ? sydChk('data-yc="phys.locked"', 'Tidally locked', !!P.locked, 'The same side always faces what it orbits, so a day lasts one orbit.') : '')
       + sydNum(b, 'phys.tilt', 'Axial tilt', null, { dim:null, suffix:'°' }) + sydNum(b, 'phys.A', 'Albedo', null, { dim:null })
       + sydSel('phys.atm', 'Atmosphere', SYD_ATM, P.atm || 'none')
       + sydNum(b, 'phys.cloud', 'Cloud cover', null, { dim:null, suffix:'0 to 1' }) + sydNum(b, 'phys.ocean', 'Ocean cover', null, { dim:null, suffix:'0 to 1' })
       + `<label class="schk2"><input type="checkbox" data-yc="phys.lights"${P.lights ? ' checked' : ''}> Night lights</label>`;
+    if (((b.look && b.look.preset) || K.look) === 'glassed') h += sydNum(b, 'phys.glow', 'Glow', '1 is fresh from the bombardment, 0 is long cooled.', { dim:null, suffix:'0 to 1' });
     if ((b.look && b.look.preset) === 'gas' || K.look === 'gas') h += sydSel('phys.sud', 'Cloud class', SYD_SUD.map(s => [s[0], s[1] + ' · ' + s[2], s[2]]), P.sud || 1);
     if (c === 'comet') h += sydNum(b, 'phys.tail', 'Tail length', null, { dim:null }); }
   if (c === 'belt' && pl.mode === 'lagrange') h += sydNum(b, 'phys.es', 'Eccentricity spread', null, { dim:null }) + sydNum(b, 'phys.is', 'Inclination spread', null, { dim:null, suffix:'°' })
@@ -12852,13 +12938,14 @@ function sydRenderInsp(){
     + sydNum(b, 'phys.pts', 'Points drawn', null, { dim:null }) + `<p class="shint">Only what's drawn. Lower it on a weaker graphics card.</p>`
     + (sydK(b).cloud || (+P.is || 0) > 60 ? `<p class="shint">The view switches to the galaxy map ${SYS_LEAVE} ly from the star. Beyond that the cloud is shown as a faint shell on the map.</p>` : '');
   if (c === 'ring') h += sydNum(b, 'phys.rin', 'Inner radius') + sydNum(b, 'phys.rout', 'Outer radius') + sydNum(b, 'phys.op', 'Opacity', null, { dim:null });
-  if (c === 'art') h += sydNum(b, 'phys.S', 'Size', null, { dim:null, suffix:'km' }) + sydSel('kind', 'Model', Object.entries(SYD_KINDS).filter(([k, x]) => x.g === K.g && x.cat === 'art').map(([k, x]) => [k, x.n]), b.kind);
+  if (c === 'art') h += sydNum(b, 'phys.S', 'Size', null, { dim:null, suffix:'km' }) + (K.g === 'rings' ? '' : sydSel('kind', 'Model', Object.entries(SYD_KINDS).filter(([k, x]) => x.g === K.g && x.cat === 'art').map(([k, x]) => [k, x.n]), b.kind));
   h += `</div>`;
   // look
   if ((c === 'planet' || c === 'moon' || c === 'comet' || c === 'star' || c === 'belt' || c === 'ring' || c === 'art' || c === 'dyson' || c === 'disc' || c === 'jet') && !K.bh){
     h += `<div class="grp">Look</div><div class="sform">`;
     if (c === 'planet' || c === 'moon' || c === 'comet'){ const L = SYD_LOOKS.concat(b.look && b.look.tex ? [['tex', 'Texture (built-in)']] : []); h += sydSel('look.preset', 'Preset', L, (b.look && b.look.preset) || K.look); }
-    if (c !== 'star') h += `<div class="s2col"><div><label class="sl">Main colour</label><input type="color" data-yk="look.c1" value="${esc(sydColHex(b.look.c1))}"></div>`
+    if (c === 'art' && !SYD_OWNMODEL.has(b.kind)) h += sydSel('look.fin', 'Finish', [['holo', 'Hologram'], ['solid', 'Solid']], sydFin(b));
+    if (c !== 'star' && b.kind !== 'ark') h += `<div class="s2col"><div><label class="sl">Main colour</label><input type="color" data-yk="look.c1" value="${esc(sydColHex(c === 'art' ? sydArtCol(b) : b.look.c1))}"></div>`
       + (c === 'belt' || c === 'ring' || c === 'art' || c === 'dyson' || c === 'disc' || c === 'jet' ? '' : `<div><label class="sl">Second colour</label><input type="color" data-yk="look.c2" value="${esc(sydColHex(b.look.c2))}"></div>`) + `</div>`;
     h += `<label class="sl">Seed</label><div class="yin"><input type="text" data-yf="look.seed" data-dim="" value="${esc(b.look.seed || '')}"><button class="ibtn" data-y="reroll" title="Same type, different surface">Reroll</button></div></div>`; }
   // readouts and warnings
@@ -12962,7 +13049,7 @@ document.addEventListener('click', async e => {
   if (a === 'del'){ const b = sydBodyOf(D, u); if (!b) return; const ds = sydDesc(D, u); SYD.menu = null;
     if (ds.length){ const r = await scenModal({ title:'Delete', html:`<p>Delete ${esc(b.name || sydK(b).n)} and the ${ds.length} bodies that orbit it? You can undo this.</p>`, buttons:[['go', 'Delete', true], ['cancel', 'Cancel']] }); if (r !== 'go') return; }
     if (SYD.sel === u || ds.includes(SYD.sel)) SYD.sel = null; sydEdit(X => { const gone = new Set([u, ...ds]); X.bodies = X.bodies.filter(x => !gone.has(x.uuid)); }); return; }
-  if (a === 'reset'){ const f = t.dataset.f, b = sydSelBody(); if (!b) return; sydEdit(X => { const x = sydBodyOf(X, b.uuid); if (x && x.over) delete x.over[f]; }); return; }
+  if (a === 'reset'){ const f = t.dataset.f, b = sydSelBody(); if (!b) return; sydEdit(X => { const x = sydBodyOf(X, b.uuid); if (x && x.over) delete x.over[f]; if (x && f === 'rot' && x.place.mode === 'orbit') x.phys.locked = true; }); return; }
   if (a === 'allbary'){ sydEdit(X => { for (const p of sydPairs(X).filter(p => !p.bary).sort((x, y) => x.a - y.a)){ const x = p.B; x.place.mode = 'bary'; x.place.partner = p.A.uuid; x.parent = null; } }); return; }   // v1.4.2
   if (a === 'reroll'){ const b = sydSelBody(); if (!b) return; sydEdit(X => { const x = sydBodyOf(X, b.uuid); x.look.seed = Math.floor(Math.random()*9000) + 1000; }); return; }
 });
@@ -12986,24 +13073,25 @@ document.addEventListener('change', e => {
   if (t.dataset.yu){ const f = t.dataset.yu, v = t.value; sydEdit(X => { const x = sydBodyOf(X, b.uuid); x.units = x.units || {}; x.units[f] = v; }); return; }
   if (t.dataset.yf){ const path = t.dataset.yf, dim = t.dataset.dim, f = path.split('.').pop(); let v;
     if (path === 'name' || path === 'phys.spec'){ v = t.value.trim(); if (path === 'name' && !v){ SYD.err = 'A body needs a name.'; sydRenderInsp(); return; } }
-    else { const n = sydParse(t.value); if (t.value.trim() === '' && (f === 'P' || f === 'M' || f === 'teff' || f === 'lum' || f === 'R')){ v = null; } else { if (!isFinite(n)){ sydRenderInsp(); return; } v = dim ? n*sydUF(dim, t.dataset.u) : n; } }
+    else { const n = sydParse(t.value); if (t.value.trim() === '' && (f === 'P' || f === 'M' || f === 'teff' || f === 'lum' || f === 'R' || sydBlankOK(b, f))){ v = null; } else { if (!isFinite(n)){ sydRenderInsp(); return; } v = dim ? n*sydUF(dim, t.dataset.u) : n; } }
     if (f === 'e' && !(v >= 0 && v < 1)){ SYD.err = 'Eccentricity must be at least 0 and below 1.'; sydRenderInsp(); return; }
     if (f === 'a' && path === 'place.a' && !(v > 0)){ SYD.err = 'Semi-major axis must be above zero.'; sydRenderInsp(); return; }
     SYD.err = '';
     sydEdit(X => { const x = sydBodyOf(X, b.uuid); const ks = path.split('.'); let o = x; for (let i = 0; i < ks.length - 1; i++){ o[ks[i]] = o[ks[i]] || {}; o = o[ks[i]]; } o[ks[ks.length - 1]] = v;
-      x.over = x.over || {}; if (['teff', 'lum', 'R', 'M', 'P'].includes(f)){ if (v == null) delete x.over[f]; else x.over[f] = true; }
+      x.over = x.over || {}; if (['teff', 'lum', 'R', 'M', 'P'].includes(f)){ if (v == null) delete x.over[f]; else x.over[f] = true; } sydNum143(X, x, path, v);
       if (path === 'phys.spec'){ delete x.over.teff; delete x.over.lum; if (!X.builtin){ delete x.over.R; delete x.over.M; } }
       if (path.startsWith('place.') && x.place.ephem && ['a', 'e', 'i', 'node', 'argp', 'phase'].includes(f)) delete x.place.ephem;
       /* v1.4.2: a mass typed by hand stays when the size changes; Use the computed value goes back */ });
     return; }
-  if (t.dataset.ys){ const path = t.dataset.ys, v = t.value;
+  if (t.dataset.ys){ const path = t.dataset.ys; let v = t.value;
     if (path === 'parent'){ const nv = v || null; if (nv && (nv === b.uuid || sydDesc(D, b.uuid).includes(nv))){ SYD.err = 'A body can\'t orbit itself or one of its own moons.'; sydRenderInsp(); return; } }
     SYD.err = '';
     sydEdit(X => { const x = sydBodyOf(X, b.uuid);
       if (path === 'parent'){ if (String(v).startsWith('grp:')){ x.parent = null; x.place.around = v.slice(4); } else { x.parent = v || null; delete x.place.around; } if (x.place.mode === 'centre' && x.parent) x.place.mode = 'orbit'; if (x.place.mode === 'orbit' && !(+x.place.a > 0)) Object.assign(x.place, { a:1, e:0, i:0, node:0, argp:0, phase:0 }); return; }
-      if (path === 'kind'){ const K = SYD_KINDS[v]; x.kind = v; sydKindSwitchB(X, x, K); if (K.cat === 'star'){ x.phys.spec = K.spec; delete x.over.teff; delete x.over.lum; delete x.over.R; delete x.over.M; }
+      if (path === 'look.preset') sydPreset143(x, v);
+      if (path === 'kind'){ if (sydKind143(X, x, v)) return; const K = SYD_KINDS[v]; x.kind = v; sydKindSwitchB(X, x, K); if (K.cat === 'star'){ x.phys.spec = K.spec; delete x.over.teff; delete x.over.lum; delete x.over.R; delete x.over.M; }
         else if (K.look){ if (x.look.preset !== 'tex' && x.look.preset !== 'holo') x.look.preset = K.look; x.look.c1 = K.c1 || x.look.c1; x.look.c2 = K.c2 || x.look.c2; if (K.R && !x.over.R) x.phys.R = K.R; if (K.sud) x.phys.sud = K.sud; } return; }
-      if (path === 'place.mode'){ x.place.mode = v; if (v === 'centre') x.parent = null; if (sydModeSwitchB(X, x, v)) return;
+      if (path === 'place.mode'){ delete x.place.sync; delete x.place.shared; if (v === 'shared'){ for (const q of X.bodies) if (q.parent === x.parent) delete q.place.shared; x.place.shared = true; v = 'orbit'; } x.place.mode = v; if (v === 'centre') x.parent = null; if (sydModeSwitchB(X, x, v)) return;
         if (v === 'orbit' && !(+x.place.a > 0)) Object.assign(x.place, { a:1, e:0, i:0, node:0, argp:0, phase:0 });
         if (v === 'free' && x.place.x == null){ const o = SYD.sys.bodies.find(q => q.def.uuid === x.uuid), p = o && o.parent ? o.parent.posAU : new THREE.Vector3(), d = o ? o.posAU.clone().sub(p) : new THREE.Vector3(1, 0, 0), F = o ? o.frame : FLAT_BASIS;
           Object.assign(x.place, { x:+d.dot(F.X).toPrecision(6), y:+d.dot(F.Y).toPrecision(6), z:+d.dot(F.Z).toPrecision(6) }); }
@@ -13012,7 +13100,7 @@ document.addEventListener('change', e => {
       const ks = path.split('.'); x[ks[0]][ks[1]] = /^(phys\.sud)$/.test(path) ? +v : v;
       if (path === 'phys.sud'){ delete x.over.c1; delete x.over.c2; } });
     return; }
-  if (t.dataset.yc){ const path = t.dataset.yc, v = t.checked; sydEdit(X => { const x = sydBodyOf(X, b.uuid), ks = path.split('.'); x[ks[0]][ks[1]] = v; }); return; }
+  if (t.dataset.yc){ const path = t.dataset.yc, v = t.checked; sydEdit(X => { const x = sydBodyOf(X, b.uuid), ks = path.split('.'); x[ks[0]][ks[1]] = v; sydSwitch143(X, x, path, v); }); return; }
   if (t.dataset.yk){ const path = t.dataset.yk, v = t.value; sydEdit(X => { const x = sydBodyOf(X, b.uuid), ks = path.split('.'); x[ks[0]][ks[1]] = v; x.over = x.over || {}; x.over[ks[1]] = true; }); return; }
   if (t.dataset.yn){ sydNotesCommit(t); return; }
 });
@@ -13036,7 +13124,7 @@ canvas.addEventListener('pointerdown', e => {
 }, true);
 canvas.addEventListener('pointermove', e => {
   const G = SYD.drag; if (!G) return; const o = sydSelObj(); if (!o){ SYD.drag = null; controls.enabled = true; return; }
-  const b = o.def, pl = b.place, P0 = o.parent ? o.parent.posAU.clone() : new THREE.Vector3();
+  const b = o.def, pl = b.place, P0 = o.parent ? (o._shK && o._shK._shC || o.parent.posAU).clone() : new THREE.Vector3();
   if (G.mode === 'move'){ const n = o.frame.Z, hit = sydRayPlane(e, o.posAU, n); if (!hit) return; const d = hit.sub(P0); pl.x = +d.dot(o.frame.X).toPrecision(7); pl.y = +d.dot(o.frame.Y).toPrecision(7); }
   else { const n = sydOrbNormal(o.frame, pl), hit = sydRayPlane(e, P0, n); if (!hit) return; const rel = hit.sub(P0);
     if (pl.ephem){ Object.assign(pl, sydElOfEphem(pl.ephem.el)); delete pl.ephem; }
@@ -13044,7 +13132,7 @@ canvas.addEventListener('pointermove', e => {
     const nu = Math.atan2(rel.dot(Q), rel.dot(peri));
     if (G.mode === 'phase'){ const E = 2*Math.atan(Math.sqrt((1 - e0)/(1 + e0))*Math.tan(nu/2)), M = E - e0*Math.sin(E), base = pl.P > 0 ? 2*Math.PI*(sysJD() - J2000)/pl.P : 0;
       pl.phase = +((((M - base)/D2R) % 360 + 360) % 360).toFixed(3); }
-    else { const r = rel.length(), a = r*(1 + e0*Math.cos(nu))/(1 - e0*e0); if (a > 0) pl.a = +a.toPrecision(7); } }
+    else { const r = rel.length()/(o._shK ? 1 - o._shK._shF : 1), a = r*(1 + e0*Math.cos(nu))/(1 - e0*e0); if (a > 0) pl.a = +a.toPrecision(7); } }
   G.moved = true; sydDerive(o.sys.design); o.sys.json = '';
   if (G.mode === 'size' && o.line){ const pts = []; for (let k = 0; k <= 360; k++){ const q = sydOrbXYZ(pl, k/360*2*Math.PI); pts.push(sydW(o.frame, q[0], q[1], q[2])); } o.line.geometry.dispose(); o.line.geometry = new THREE.BufferGeometry().setFromPoints(pts); }
   stepDesign(o.sys, sysJD(), 0);
@@ -13072,10 +13160,11 @@ function sydExportRows(scope){
         pl.mode === 'orbit' ? n(pl.e) : '', pl.mode === 'orbit' ? n(pl.i) : '', pl.mode === 'orbit' ? n(pl.node) : '', pl.mode === 'orbit' ? n(pl.argp) : '', pl.mode === 'orbit' ? n(pl.phase) : '',
         pl.mode === 'orbit' ? (pl.retro ? 1 : 0) : '', pl.mode === 'orbit' ? n(pl.P) : '', K.cat === 'art' ? n(P.S) : n(P.R), n(P.M), K.cat === 'star' ? n(P.teff) : '', K.cat === 'star' ? n(P.lum) : '',
         K.cat === 'star' ? P.spec || '' : '', n(P.rot), n(P.tilt), n(P.A), r.teq ? Math.round(r.teq) : '', r.hz || '', pl.mode === 'free' ? n(pl.x) : '', pl.mode === 'free' ? n(pl.y) : '', pl.mode === 'free' ? n(pl.z) : '',
-        (b.look && b.look.preset) || K.look || '', b.notes || '', D.author || '']); } }
+        (b.look && b.look.preset) || K.look || '', b.notes || '', D.author || '',
+        ['planet', 'moon'].includes(K.cat) ? (P.locked ? 1 : 0) : '', K.cat === 'art' || K.cat === 'halo' ? (P.destroyed ? 1 : 0) : '', pl.mode === 'attached' ? n(pl.lat) : '', pl.mode === 'attached' ? n(pl.lon) : '']); } }
   return rows; }
 const SYD_COLS = ['system','host','body','kind','parent','placement','a','a_unit','e','i_deg','node_deg','argp_deg','phase_deg','retrograde','period_days','radius_km','mass_earth','temp_k','luminosity_sun',
-  'spectral_type','rotation_h','axial_tilt_deg','albedo','eq_temp_k','hz_status','free_x_au','free_y_au','free_z_au','look_preset','notes','scenario_author'];
+  'spectral_type','rotation_h','axial_tilt_deg','albedo','eq_temp_k','hz_status','free_x_au','free_y_au','free_z_au','look_preset','notes','scenario_author','tidally_locked','destroyed','surface_lat','surface_lon'];
 
 // notes change nothing in the scene, so they are saved quietly (one undo step, no rebuild) as you type
 function sydNotesCommit(t){ clearTimeout(SYD.noteT); const b = sydSelBody(), D = SCEN.doc && SYD.sys ? SCEN.doc.systems.find(x => x.uuid === SYD.sys.uuid) : null; if (!b || !D) return;
@@ -13140,7 +13229,7 @@ Object.assign(SYD_KINDS, {
   ark:{ g:'fore', cat:'art', n:'The Ark', tip:'Installation 00, 127,530 km across. The canonical one is already on the map.', S:127530, fore:true, wiki:'Installation 00',
     note:'Your scenario\'s own Ark. The canonical Installation 00 is the built-in one, 262,144 light years from the galactic core.' },
   orrery:{ g:'fore', cat:'art', n:'Orrery habitat', tip:'A large habitat on a tuned orbit, as at Nuduron.', S:2000, fore:true, cons:true, wiki:'Nuduron' },
-  fring:{ g:'fore', cat:'ring', n:'Artificial ring system', tip:'Thin metallic bands round any body.', c1:'#b9c4cc', fore:true, wiki:'Nuduron' },
+  fring:{ g:'rings', cat:'ring', n:'Artificial rings', tip:'Thin metallic bands round any body.', c1:'#b9c4cc', fore:true, wiki:'Nuduron' },
   portal:{ g:'fore', cat:'art', n:'Slipspace portal', tip:'A 117 km portal disc on a world\'s surface.', S:117, attach:true, attachUp:true, fore:true, wiki:'Kenyan Excession' },
   linestation:{ g:'fore', cat:'art', n:'Line station', tip:'One station of the Jat-Krula defences.', S:5, fore:true, cons:true, wiki:'Jat-Krula' },
   fdebris:{ g:'fore', cat:'belt', n:'Ring debris', tip:'What is left of a destroyed ring.', r0:2, r1:4, h:0.05, es:0, is:0.5, pts:3000, c1:'#9fd8ea', fore:true, wiki:'Soell' }
@@ -13153,7 +13242,7 @@ SYD.ovl.lag = false; SYD.msg = ''; SYD.hu = 'au';
 const SYD_EXOTIC_CENTRE = new Set(['bh', 'ns', 'pulsar', 'magnetar']);
 const SYD_B_KINDS = new Set(['bh', 'pulsar', 'magnetar', 'adisc', 'jets', 'dswarm', 'dshell', 'dring', 'lesserring', 'shieldworld', 'shellworld', 'microdyson', 'onyxdyson', 'ark', 'orrery', 'fring', 'portal', 'linestation', 'fdebris']);
 // files using anything from part B are schema 3, so 1.3.0 refuses them instead of drawing them wrong
-function sydSchemaOf(doc){ const L = doc.systems || []; if (!L.length) return 1;
+function sydSchemaOf(doc){ if (sydNeeds4(doc)) return 4; const L = doc.systems || []; if (!L.length) return 1;
   for (const D of L) for (const b of D.bodies || []){ const pl = b.place || {};
     if (SYD_B_KINDS.has(b.kind) || pl.mode === 'bary' || pl.mode === 'lagrange' || (b.kind === 'halo' && pl.mode !== 'halo') || (b.look && b.look.preset === 'fmetal')) return 3; }
   return 2; }
@@ -13201,6 +13290,8 @@ function sydReadoutsB(D, b){
     if (K.bh){ const m = (+P.M || 0)/SYD_MSUN, a = +P.spin || 0; if (m > 0){ r.bhH = sydBhR(m, a); r.bhP = sydBhPh(m, a); r.bhI = sydBhIsco(m, a); } } }
   if (c === 'dyson'){ r.caught = sydCaught(b); const st = sydParentOf(D, b) || sydStarOf(D, b); if (st && +st.phys.teff > 0 && +P.r > 0) r.teqD = sydTeq(+st.phys.teff, +st.phys.R, +P.r, 0); }
   if (pl.mode === 'lagrange'){ const B = sydBodyOf(D, pl.of); if (B){ r.lagOf = B; const d = sydLagDist(D, b, B); if (d != null) r.lagD = d; } }
+  if (pl.sync){ const sy = sydCanSync(D, b); if (sy != null) r.sync = sy; }   // v1.4.3
+  if (pl.shared && pl.mode === 'orbit'){ const p = sydParentOf(D, b), m = sydMassOf(b), M = p ? sydMassOf(p) : 0; if (p && m > 0 && M > 0) r.shC = [p, (+pl.a)*AU_KM*m/(M + m)]; }
   if (b.kind === 'elevator' && pl.mode === 'attached'){ const p = sydParentOf(D, b), sy = p ? sydSyncAlt(p) : null; if (sy != null && sy > 0) r.sync = sy; }
   return r; }
 // how far a Lagrange point is from the body it belongs to, in AU, from the masses and the orbit
@@ -13216,6 +13307,7 @@ function sydReadLinesB(D, r){ const L = [], au = v => v < 0.01 ? sydFmt(v*AU_KM)
   if (r.zones){ const s2 = v => sydFmt(+v.toPrecision(2)), z2 = v => v < 0.01 ? sydFmt(Math.round(v*AU_KM)) + ' km' : s2(v) + ' AU';
     for (const [n, lo, hi] of r.zones) L.push(`Stable orbits round ${n}: ` + (lo != null && hi != null ? (hi <= lo ? `none, the inner limit (${z2(lo)}) is beyond the outer one (${z2(hi)})` : lo >= 0.01 ? `between ${s2(lo)} and ${z2(hi)}` : `between ${z2(lo)} and ${z2(hi)}`) : lo != null ? 'beyond ' + z2(lo) : 'inside ' + z2(hi))); }
   if (r.sync) L.push('Synchronous orbit ' + sydFmt(Math.round(r.sync)) + ' km up');
+  if (r.shC) L.push(`Shared centre ${Math.round(r.shC[1]).toLocaleString('en-GB')} km from ${nm(r.shC[0])}'s middle, ${r.shC[1] > (+r.shC[0].phys.R || 0) ? 'outside' : 'inside'} its surface`);   // v1.4.3
   if (r.bhH) L.push('Event horizon ' + sydFmt(r.bhH) + ' km'); if (r.bhP) L.push('Photon ring ' + sydFmt(r.bhP) + ' km'); if (r.bhI) L.push('Innermost stable orbit ' + sydFmt(r.bhI) + ' km');
   if (r.caught != null) L.push('Starlight caught ' + Math.round(r.caught*100) + '%'); if (r.teqD) L.push('Equilibrium temperature ' + Math.round(r.teqD) + ' K');
   if (r.lagD != null && r.lagOf) L.push(au(r.lagD) + ' from ' + nm(r.lagOf));
@@ -13268,6 +13360,9 @@ function sydChecksB(D, add, nm){
   for (const b of D.bodies){ if (b.kind !== 'elevator' || b.place.mode !== 'attached') continue; const p = sydParentOf(D, b); if (!p) continue;
     if (Math.abs(+b.place.lat || 0) > 0.5) add(b, `${nm(b)} is off the equator. A space elevator only hangs straight from the equator.`);
     const sy = sydSyncAlt(p); if (sy != null && sy > 0 && (+b.place.h || 0) < sy) add(b, `${nm(b)}'s counterweight is below synchronous orbit, so the cable would fall.`); }
+  // v1.4.3: a synchronous orbit has to sit inside the part of the world's Hill sphere where things last
+  for (const b of D.bodies){ if (!(b.place.sync || b.kind === 'elevator')) continue; const p = sydParentOf(D, b); if (!p || p.place.mode !== 'orbit') continue; const sy = sydSyncAlt(p), gp = sydParentOf(D, p), M = gp ? +gp.phys.M : sydCentralMass(D, p);
+    if (sy != null && +p.phys.M > 0 && M > 0 && sy + (+p.phys.R || 0) > 0.4895*(+p.place.a)*AU_KM*Math.cbrt(+p.phys.M/(3*M))*(1 - 1.0305*(+p.place.e || 0))) add(b, `${nm(b)}'s synchronous orbit is beyond the stable part of ${nm(p)}'s Hill sphere and would drift away.`); }
   // black holes: the innermost stable orbit and the horizon
   for (const h of D.bodies){ if (!sydK(h).bh) continue; const m = (+h.phys.M || 0)/SYD_MSUN, a = +h.phys.spin || 0; if (!(m > 0)) continue;
     const rH = sydBhR(m, a), rI = sydBhIsco(m, a);
@@ -13298,7 +13393,8 @@ function sydModesFor(D, b, c){
   if (c === 'halo') return b.place.mode === 'halo' ? null : [['lagrange', 'At a Lagrange point'], ['orbit', 'Orbit']];
   if (c === 'belt' && !sydK(b).cloud && !sydK(b).flare) return [['belt', 'Belt'], ['lagrange', 'At Lagrange points']];   // v1.4.1: trojan swarms
   if (['planet', 'moon', 'comet', 'art'].includes(c)){ const m = [['orbit', 'Orbit'], ['free', 'Free position'], ['attached', 'Attached to a body'], ['lagrange', 'At a Lagrange point']];
-    if (canCentre || b.place.mode === 'centre') m.unshift(['centre', 'At the system centre']); return m; }
+    if (canCentre || b.place.mode === 'centre') m.unshift(['centre', 'At the system centre']);
+    if (sydCanShare(D, b)) m.splice(m.findIndex(x => x[0] === 'orbit') + 1, 0, ['shared', 'Shares a centre with ' + nm(sydParentOf(D, b))]); return m; }   // v1.4.3
   return null; }
 // bodies a Lagrange point can belong to: anything on an orbit round something
 function sydLagCands(D, b){ const bad = new Set([b.uuid, ...sydDesc(D, b.uuid)]);
@@ -13375,6 +13471,7 @@ function sydParentForB(D, kind, K, sel, centre){
   if (kind === 'halo' || kind === 'lesserring' || kind === 'orrery'){ const g = isGiant(sel) ? sel : D.bodies.find(isGiant) || (sel && sydCat(sel) === 'planet' ? sel : null) || D.bodies.find(x => sydCat(x) === 'planet'); return (g || centre || {}).uuid || null; }
   if (K.cat === 'dyson'){ const s = sel ? starUp(sel) : null; return (s || centre || {}).uuid || null; }
   if (K.cat === 'disc' || K.cat === 'jet'){ if (sel && ['star', 'planet'].includes(sydCat(sel))) return sel.uuid; return (centre || {}).uuid || null; }
+  if (kind === 'city'){ const ok = x => x && ['planet', 'moon'].includes(sydCat(x)) && !sydK(x).giant, p = ok(sel) ? sel : sel && sel.parent && ok(sydBodyOf(D, sel.parent)) ? sydBodyOf(D, sel.parent) : D.bodies.find(ok); return (p || centre || {}).uuid || null; }   // v1.4.3
   if (kind === 'fdebris' || kind === 'portal'){ if (sel && ['planet', 'moon'].includes(sydCat(sel))) return sel.uuid; const p = D.bodies.find(x => sydCat(x) === 'planet'); return (p || centre || {}).uuid || null; }
   if (kind === 'ark') return null;
   return undefined; }
@@ -13383,6 +13480,7 @@ function sydNewBodyB(D, b, K, p, sibs){
   const P = b.phys, pR = p ? +p.phys.R || 6371 : 6371;
   if (K.bh){ P.M = K.M; P.spin = 0.5; P.lens = true; sydBhDerive(b, true); }
   if (K.beams){ P.spin = K.spin; P.bw = 10; P.btilt = 30; }
+  if (K.cat === 'disc' || b.kind === 'elevator') P.dv = 1;   // v1.4.3: figures that follow what they belong to
   if (K.cat === 'dyson'){ const L = p && +p.phys.lum > 0 ? +p.phys.lum : 1;
     Object.assign(P, { r:b.kind === 'onyxdyson' ? 1 : +Math.max(0.05, Math.sqrt(L)).toPrecision(3), cov:K.dy === 'swarm' ? 0.3 : K.dy === 'ring' ? 0.8 : 1, open:b.kind === 'onyxdyson' ? 0.25 : 0, w:0.02, pts:20000 });
     b.place = { mode:'ring' }; if (K.fore) b.look.fore = true; }
@@ -13396,7 +13494,7 @@ function sydNewBodyB(D, b, K, p, sibs){
   if (K.cut != null){ P.interior = K.cut; P.shells = K.shells; }
   if (b.kind === 'portal') b.place.h = 0;
   if (b.kind === 'ark'){ const c = D.bodies.some(x => sydIsCentre(x)); b.place = c ? { mode:'free', x:2, y:0, z:0 } : { mode:'centre' }; }
-  if (b.kind === 'fring'){ b.look.fore = true; P.op = 0.85; }
+  if (b.kind === 'fring'){ b.look.fore = true; P.op = 0.85; P.bands = 1; }
   if (b.kind === 'fdebris'){ b.look.fore = true; }
 }
 function sydKindSwitchB(X, x, K){
@@ -13406,7 +13504,6 @@ function sydKindSwitchB(X, x, K){
 }
 
 // ---------- looks for the part B kinds (all procedural, made for this project) ----------
-const SYD_FMAT = () => new THREE.MeshLambertMaterial({ color:0xb9c2ca, emissive:0x0d1a22 });
 const SYD_FLINE = () => new THREE.MeshBasicMaterial({ color:0x7fe3ff, transparent:true, opacity:0.9, blending:THREE.AdditiveBlending, depthWrite:false });
 // a thin bright ring on a canvas, for a black hole's photon ring and the exotic galaxy-map marker
 function sydPhotonTex(){ const c = document.createElement('canvas'); c.width = c.height = 256; const g = c.getContext('2d'), gr = g.createRadialGradient(128, 128, 0, 128, 128, 128);
@@ -13430,10 +13527,12 @@ function sydDiscVisual(s, o){
     fragmentShader:`uniform float uT, uOp, uK; uniform vec3 uC; varying vec2 vUv; varying float vD; ${SYD_NOISE}
       void main(){ float x = vUv.x, r = 1.0 + x*(uK - 1.0); float w = 1.0/pow(r, 1.5); float a = vUv.y + uT*w*6.0;
         float n = sydF(vec3(cos(a)*r*1.5, sin(a)*r*1.5, r*0.7)); float t = pow(r, -0.75);
-        vec3 hot = mix(uC*0.9, vec3(0.85, 0.9, 1.0), smoothstep(0.35, 1.0, t)); float beam = pow(clamp(1.0 + 0.6*vD, 0.35, 1.6), 3.0);
+        vec3 hot = mix(uC*0.9, vec3(0.85, 0.9, 1.0), smoothstep(0.35, 1.0, t)); float beam = clamp(1.0 + 0.55*vD, 0.5, 1.6);
         float edge = smoothstep(0.0, 0.03, x)*(1.0 - smoothstep(0.75, 1.0, x));
-        gl_FragColor = vec4(hot*(0.3 + 0.8*n)*pow(t, 1.6)*beam*edge*uOp*0.55, 1.0); }` }));
-  m.rotation.x = -Math.PI/2; m.frustumCulled = false; o.parent.mesh.add(m); o.ringMesh = m; o.Rs = o.parent.Rs*ro; }
+        gl_FragColor = vec4(hot*(0.3 + 0.8*n)*pow(t, 1.1)*beam*edge*uOp*0.85, 1.0); }` }));
+  m.rotation.x = -Math.PI/2; m.frustumCulled = false; o.parent.mesh.add(m); o.ringMesh = m; o.Rs = o.parent.Rs*ro;
+  // v1.4.3: from system range the disc is far below a pixel, so it shows as a small glow until you are close enough to see it
+  if (!sydSchem()){ const gl = glowSprite('rgba(255,190,120,0.95)'); gl.material.color.set(o.def.look.c1 || '#ffb070').lerp(new THREE.Color(0xffffff), 0.35); gl.visible = !o.hidden; o.grp.add(gl); o.farGlow = gl; o.discR = o.Rs; } }
 // a pair of cones along an axis: jets, pulsar beams
 function sydConePair(len, half, col, op){
   const g = new THREE.Group(), geo = new THREE.ConeGeometry(Math.max(len*1e-6, Math.tan(half)*len), len, 32, 1, true); geo.rotateX(Math.PI); geo.translate(0, len/2, 0);
@@ -13481,24 +13580,25 @@ function sydInterior(s, o){
     const gl = glowSprite('rgba(255,236,190,0.95)'); gl.scale.set(0.5, 0.5, 1); gl.material.opacity = 0.7; m.add(gl); } }
 // thin regular metallic bands, for the Forerunner ring systems
 function sydForeRingMat(o){ const L = o.def.look || {}, P = o.def.phys || {};
-  const u = { uC:{ value:new THREE.Color(L.c1 || '#b9c4cc') }, uOp:{ value:+P.op || 0.85 }, uSeed:{ value:(+L.seed || 7)%97*0.13 } };
+  const u = { uC:{ value:new THREE.Color(L.c1 || '#b9c4cc') }, uOp:{ value:+P.op || 0.85 }, uSeed:{ value:(+L.seed || 7)%97*0.13 }, uN:{ value:P.bands == null ? 0 : Math.max(1, +P.bands || 1) } };   // v1.4.3: how many bands; 0 is the seven-band look from before
   return new THREE.ShaderMaterial({ uniforms:u, transparent:true, depthWrite:false, side:THREE.DoubleSide,
     vertexShader:'varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix*modelViewMatrix*vec4(position, 1.0); }',
-    fragmentShader:`uniform vec3 uC; uniform float uOp, uSeed; varying vec2 vUv;
-      void main(){ float r = vUv.x, k = r*7.0 + uSeed, f = fract(k); float band = smoothstep(0.0, 0.04, f)*(1.0 - smoothstep(0.30, 0.34, f));
-        float line = smoothstep(0.03, 0.0, abs(f - 0.17)); float a = uOp*band*smoothstep(0.0, 0.02, r)*(1.0 - smoothstep(0.98, 1.0, r));
+    fragmentShader:`uniform vec3 uC; uniform float uOp, uSeed, uN; varying vec2 vUv;
+      void main(){ float r = vUv.x, k = uN < 0.5 ? r*7.0 + uSeed : r*uN*0.99999, f = fract(k), w = uN < 0.5 ? 0.30 : uN < 1.5 ? 0.985 : 0.60, sf = uN < 0.5 ? 0.04 : uN < 1.5 ? 0.012 : 0.03; float band = smoothstep(0.0, sf, f)*(1.0 - smoothstep(w, w + sf, f));
+        float line = uN < 0.5 ? smoothstep(0.03, 0.0, abs(f - 0.17)) : max(smoothstep(0.012, 0.0, abs(f - w*0.5)), 0.6*max(smoothstep(0.012, 0.0, abs(f - w*0.06)), smoothstep(0.012, 0.0, abs(f - w*0.94)))); float a = uOp*band*smoothstep(0.0, 0.02, r)*(1.0 - smoothstep(0.98, 1.0, r));
         gl_FragColor = vec4(uC*(0.75 + 0.3*band) + vec3(0.5, 0.89, 1.0)*line*0.8, max(a, line*uOp*band)); }` }); }
 // models for the Forerunner kinds that are drawn as artificial bodies
 function sydArtModelB(o, g, S, mat, mat2, add){
-  const k = o.def.kind, F = SYD_FMAT(), Ln = SYD_FLINE();
+  const k = o.def.kind, holo = sydFin(o.def) === 'holo', C = new THREE.Color(sydArtCol(o.def)), own = !!(o.def.over && o.def.over.c1);   // v1.4.3: the picked colour, in either finish
+  const F = holo ? mat : new THREE.MeshLambertMaterial({ color:C, emissive:C.clone().multiplyScalar(0.10) }), Ln = SYD_FLINE(); if (holo || own) Ln.color.copy(C).lerp(new THREE.Color(0xffffff), holo ? 0 : 0.3);
   if (k === 'ark'){ const m = arkModel(); for (const x of Object.values(ARK_GEO)) x.userData.shared = true; m.scale.setScalar(S/2); g.add(m); return true; }
-  if (k === 'lesserring'){ const D = S*AU_KM, rg = haloRingModel(D, D*400/7000, {}); rg.frustumCulled = false; g.add(rg);
+  if (k === 'lesserring'){ const D = S*AU_KM, rg = haloRingModel(D, D*400/7000, {}); rg.frustumCulled = false; g.add(rg); if (!holo) rg.children[0].material = new THREE.MeshLambertMaterial({ color:C, emissive:C.clone().multiplyScalar(0.10), side:THREE.DoubleSide }); if (!holo){ rg.children[1].material = rg.children[2].material = new THREE.MeshLambertMaterial({ color:C.clone().lerp(new THREE.Color(0xffffff), 0.35), emissive:C.clone().multiplyScalar(0.18) }); rg.children[3].visible = false; } if (holo && own) rg.traverse(n => { const m = n.material; if (m && m.uniforms && m.uniforms.uColor) m.uniforms.uColor.value.copy(C); else if (m && m.color) m.color.copy(C); });
     for (let i = 0; i < 24; i++){ add(new THREE.BoxGeometry(S*0.03, S*0.004, S*0.012), F, x => { const t = i/24*Math.PI*2; x.position.set(Math.cos(t)*S*0.515, 0, Math.sin(t)*S*0.515); x.rotation.y = -t; }); }
     return true; }
   if (k === 'orrery'){ add(new THREE.SphereGeometry(S*0.12, 32, 20), F);
     [0.35, 0.5, 0.66].forEach((r, i) => { add(new THREE.TorusGeometry(S*r, S*0.008, 8, 160), Ln, x => { x.rotation.x = Math.PI/2 + (i - 1)*0.35; x.rotation.y = i*0.6; });
-      for (let j = 0; j < 3; j++) add(new THREE.SphereGeometry(S*0.04, 16, 12), F, x => { const t = j/3*Math.PI*2 + i; const v = new THREE.Vector3(Math.cos(t)*S*r, 0, Math.sin(t)*S*r);
-        v.applyEuler(new THREE.Euler(Math.PI/2 + (i - 1)*0.35 - Math.PI/2, i*0.6, 0)); x.position.copy(v); }); });
+      for (let j = 0; j < 3; j++) add(new THREE.SphereGeometry(S*0.04, 16, 12), F, x => { const t = j/3*Math.PI*2 + i; const v = new THREE.Vector3(Math.cos(t)*S*r, Math.sin(t)*S*r, 0);
+        v.applyEuler(new THREE.Euler(Math.PI/2 + (i - 1)*0.35, i*0.6, 0)); x.position.copy(v); }); });
     return true; }
   if (k === 'portal'){ add(new THREE.SphereGeometry(S/2, 48, 12, 0, Math.PI*2, 0, Math.PI*0.5), F, x => { x.scale.y = 0.18; });
     add(new THREE.TorusGeometry(S/2, S*0.01, 6, 96), Ln, x => { x.rotation.x = Math.PI/2; });
@@ -13606,7 +13706,7 @@ function sydPhysB(D, b){
     if (K.dy === 'swarm') h += sydNum(b, 'phys.pts', 'Collectors drawn', null, { dim:null }) + `<p class="shint">Only what's drawn. Lower it on a weaker graphics card.</p>`;
     if (K.dy === 'ring') h += sydNum(b, 'phys.w', 'Band width');
     if (K.dy === 'shell') h += `<label class="sl" title="Leave part of the shell open.">Opening (0 to 1)</label><div class="yin"><input type="text" data-yf="phys.open" data-dim="" value="${esc(sydFmt(+P.open || 0))}" title="Leave part of the shell open."></div>`; }
-  if (c === 'disc') h += sydNum(b, 'phys.rin', 'Inner radius') + sydNum(b, 'phys.rout', 'Outer radius') + sydNum(b, 'phys.op', 'Opacity', null, { dim:null });
+  if (c === 'disc') h += sydNum(b, 'phys.rin', 'Inner radius', null, { comp:'From what it circles' }) + sydNum(b, 'phys.rout', 'Outer radius', null, { comp:'From what it circles' }) + sydNum(b, 'phys.op', 'Opacity', null, { dim:null });
   if (c === 'jet') h += sydNum(b, 'phys.len', 'Length') + sydNum(b, 'phys.op', 'Opacity', null, { dim:null });
   if (K.cut != null){ h += chk('data-yc="phys.interior"', 'Show interior', !!P.interior); if (K.shells) h += sydNum(b, 'phys.shells', 'Shells', null, { dim:null, suffix:'2 to 8' }); }
   if (K.cons) h += `<span class="ybadge" title="${esc(SYD_CONS_TIP)}">${SYD_CONS}</span>`;
@@ -13671,7 +13771,7 @@ function sydGenHosts(X, o, only){
 function sydGenPlan(X, H, o){
   if (H && H.uuid) H = sydGenHosts(X, o, H)[0] || { Ms:1, L:1, T:5772, aIn:1, aOut:0 };   // a star given directly: its own zone
   const rnd = sydRng(o.seed), Ms = H.Ms, L = Math.max(1e-6, H.L), T = H.T, fl = sydFrost(L), aIn = H.aIn, aOut = H.aOut;
-  const nP = Math.round(o.min + rnd()*Math.max(0, o.max - o.min)), plan = [];
+  let nP = Math.round(o.min + rnd()*Math.max(0, o.max - o.min)); const plan = [];
   const nG = Math.min(nP, Math.round(sydPick(rnd, SYD_GIANTS[o.giants] || SYD_GIANTS.typical)*Math.min(1, Math.max(0.25, Ms/0.8))));
   const teqAt = a => 278.6*Math.pow(L, 0.25)/Math.sqrt(a);
   // living-world types only inside the habitable zone the checks use (Kopparapu et al. 2014, this place's own light), so a
@@ -13679,6 +13779,7 @@ function sydGenPlan(X, H, o){
   const hz = sydHZ(T, L);
   const rockyAt = (a, i) => { const t = teqAt(a);
     if (t > 1100) return sydPick(rnd, [['lava', 4], ['iron', 2], ['barren', 2], ['hotjupiter', i === 0 && o.giants !== 'rare' ? 1.2 : 0]]);
+    if (o.habN != null && hz && a >= hz[0] && a <= hz[3]) return sydPick(rnd, [['desert', 3], ['barren', 3], ['minineptune', 1.5], ['ice', 1]]);   // v1.4.3: a set number of habitable worlds, placed below
     if (hz ? a >= hz[0] && a <= hz[3] : t > 175 && t < 300) return sydPick(rnd, [['terran', 4], ['ocean', 2.5], ['superearth', 2], ['desert', 1.5], ['eyeball', T < 4000 ? 2 : 0]]);
     if (hz ? a < hz[0] : t >= 300) return sydPick(rnd, [['desert', 4], ['barren', 2.5], ['minineptune', 1.5], ['carbonp', 0.4]]);
     return sydPick(rnd, [['ice', 3], ['barren', 3], ['minineptune', 1.5]]); };
@@ -13691,18 +13792,27 @@ function sydGenPlan(X, H, o){
   let prev = null;
   // v1.4.2: a giant's mass comes first and its size from it (gas giants: Fortney et al. 2007; ice giants: Chen & Kipping 2017),
   // so the mass the designer works out from the size matches; hot Jupiters are puffed up 10 to 40% by their star's heat
-  const place = (a, kind) => { const K = SYD_KINDS[kind], gi = !!K.giant; let R, M;
+  const place = (a, kind, kF) => { const K = SYD_KINDS[kind], gi = !!K.giant; let R, M;
     if (SYD_GASK.has(kind)){ M = massOf(kind, 0); R = sydGiantRFromM(M)*(kind === 'hotjupiter' ? 1.1 + rnd()*0.3 : 1); }
     else if (kind === 'icegiant'){ M = massOf(kind, 0); R = sydRFromMass(M); }
     else { R = (K.R || 6371)*(0.75 + rnd()*0.5); M = massOf(kind, R); }
-    const kH = gi ? 10 + rnd()*2 : 15 + rnd()*30;
-    if (prev){ let need = hillGap(prev.M, M, prev.a, gi || prev.gi ? Math.min(kH, prev.k) : prev.k); if (!isFinite(need)) need = wide(prev.a); if (a < need) a = need; }
+    const kH = kF || (gi ? 10 + rnd()*2 : 15 + rnd()*30);
+    if (prev){ let need = hillGap(prev.M, M, prev.a, gi || prev.gi || kF ? Math.min(kH, prev.k) : prev.k); if (!isFinite(need)) need = wide(prev.a); if (a < need) a = need; }
     if (a > aOut) return null;
     const e = Math.min(0.2, 0.03*Math.sqrt(-2*Math.log(Math.max(1e-9, rnd())))), t = teqAt(a);
     const sud = kind === 'gasgiant' || kind === 'hotjupiter' ? (t < 150 ? 1 : t < 350 ? 2 : t < 900 ? 3 : t < 1400 ? 4 : 5) : null;
     plan.push({ kind, a, e, R, M, sud, teq:t }); prev = { a, M, k:kH, gi }; return a; };
   const next = a => { const g0 = hillGap(prev.M, prev.M, a, prev.k); return Math.max(isFinite(g0) ? g0 : wide(a), prev.gi ? a*Math.pow(1.8 + rnd(), 2/3) : a*(1.35 + 0.45*rnd())); };
   let a = aIn*Math.exp(rnd()*Math.log(8)), i = 0, got;
+  // v1.4.3: a set number of habitable worlds. They go in first, spread across the zone and packed as close as lasts (a little over 10
+  // mutual Hill radii) when there are many; a world or two may sit inside them, and everything else goes beyond
+  const want = o.habN > 0 && hz ? o.habN : 0, z0 = want ? Math.max(hz[0]*1.02, aIn) : 0, z1 = want ? Math.min(hz[3]*0.98, aOut) : 0;
+  if (want && z1 > z0){ const inner = Math.min(Math.max(0, nP - nG - want), Math.floor(rnd()*3)); a = Math.min(a, z0*0.5);
+    while (i < inner && a < z0*0.72){ if ((got = place(a, rockyAt(a, i))) == null) break; i++; a = next(got); }
+    const step = Math.log(z1/z0)/want, L0 = prev && prev.a > z0*0.8 ? Math.log(prev.a/z0) : 0;
+    for (let k = 0; k < want; k++){ const at = z0*Math.exp(Math.max(L0, step*(k + 0.2 + 0.5*rnd()))), kd = want > 3 ? 'terran' : sydPick(rnd, [['terran', 4], ['ocean', 2.5], ['superearth', 1], ['eyeball', T < 4000 ? 2 : 0]]), was = prev;
+      got = place(want > 3 && k ? Math.min(at, prev.a*1.05) : at, want > 3 && k % 3 === 2 ? 'ocean' : kd, 11); if (got == null) break; if (got > z1){ plan.pop(); prev = was; break; } i++; }
+    nP = Math.max(nP, i + nG); a = Math.max(z1*1.06, prev ? next(prev.a) : 0); }
   while (i < nP - nG && a < fl*0.85){ if ((got = place(a, rockyAt(a, i))) == null) break; i++; a = next(got); }   // rocky worlds, out to the frost line
   if (nG > 0 && i < nP){ a = Math.max(a, fl*(1 + rnd()*0.4)); for (let k = 0; k < nG && i < nP; k++){ if ((got = place(a, giantAt(a))) == null) break; i++; a = next(got); } }   // the giants
   while (i < nP){ if (a < fl) a = fl*(1 + rnd()*0.4); if ((got = place(a, outerAt())) == null) break; i++; a = next(got); }   // anything left, beyond them
@@ -13715,6 +13825,7 @@ async function sydGenerate(D){
     ${multi ? `<p class="shint">Each companion star or pair gets half as many.</p>` : ''}
     <label class="sl">Giant planets</label><select id="ygG"><option value="rare">Rare</option><option value="typical" selected>Typical</option><option value="many">Many</option></select>
     <p class="shint">Rare is close to what surveys find round Sun-like stars; Typical is closer to the Solar System.</p>
+    <label class="sl" title="Worlds of a kind that could hold life, inside the habitable zone.">Habitable worlds</label><select id="ygHab" title="Worlds of a kind that could hold life, inside the habitable zone."><option value="" selected>Any</option>${[0, 1, 2, 3, 4, 5, 6, 7, 8].map(k => `<option>${k}</option>`).join('')}</select>
     <label class="sl">Moons</label><select id="ygM"><option value="0">None</option><option value="1" selected>Few</option><option value="2">Many</option></select>
     <label class="schk2"><input type="checkbox" id="ygBelt" checked> Belts and discs</label><label class="schk2"><input type="checkbox" id="ygOort"> Oort cloud</label>
     <label class="sl">Seed</label><div class="yin"><input type="text" id="ygS" value="${seed0}"><button class="ibtn" type="button" id="ygNew">New seed</button></div>
@@ -13722,21 +13833,21 @@ async function sydGenerate(D){
     <p class="shint">Plausible, not a survey: spacing and types follow the star's brightness and frost line, the rest is chance.</p>
     ${D.mode === 'free' ? `<p class="shint">In free mode the generator still follows the star. Switch to realistic to see its checks.</p>` : ''}</div>`;
   const read = el => ({ min:Math.max(0, Math.min(20, Math.round(+el.querySelector('#ygA').value) || 0)), max:Math.max(0, Math.min(20, Math.round(+el.querySelector('#ygB').value) || 0)),
-    moons:+el.querySelector('#ygM').value, belts:el.querySelector('#ygBelt').checked, oort:el.querySelector('#ygOort').checked, giants:el.querySelector('#ygG').value,
+    moons:+el.querySelector('#ygM').value, belts:el.querySelector('#ygBelt').checked, oort:el.querySelector('#ygOort').checked, giants:el.querySelector('#ygG').value, hab:el.querySelector('#ygHab').value === '' ? null : +el.querySelector('#ygHab').value,
     all:(el.querySelector('input[name=ygH]:checked') || { value:'all' }).value === 'all',
     seed:Math.abs(Math.round(+el.querySelector('#ygS').value)) || 1, replace:(el.querySelector('input[name=ygR]:checked') || {}).value === 'replace' });
   const res = await scenModal({ title:'Generate system', html, buttons:[['go', 'Generate', true], ['cancel', 'Cancel']], read,
     onOpen:el => { el.querySelector('#ygNew').onclick = () => { el.querySelector('#ygS').value = Math.floor(Math.random()*90000) + 10000; }; } });
   if (res.id !== 'go') return; const o = res.v; if (o.max < o.min){ const t = o.max; o.max = o.min; o.min = t; }
   if (o.replace && nb){ const r = await scenModal({ title:'Generate system', html:`<p>Replace the ${nb} bodies in ${esc(D.name)} with a generated system? You can undo this.</p>`, buttons:[['go', 'Replace everything', true], ['cancel', 'Cancel']] }); if (r !== 'go') return; }
-  let n = 0; SYD.genSeed = o.seed;
+  let n = 0; SYD.genSeed = o.seed; o.tally = { hab:0 };
   sydEdit(X => { n = sydGenInto(X, st.uuid, o); });
-  SYD.msg = `Generated ${n} bodies. Same seed, same system.`; sydRenderDock(); }
+  SYD.msg = `Generated ${n} bodies. ` + (o.hab > 0 && o.tally.hab < o.hab ? `Room for ${o.tally.hab} of the ${o.hab} habitable worlds you asked for. ` : '') + `Same seed, same system.`; sydRenderDock(); }
 // every place in the system (o.all, the default), or the given star's own zone only
 function sydGenInto(X, stU, o){
   if (o.replace){ const keep = new Set(X.bodies.filter(x => sydCat(x) === 'star').map(x => x.uuid)); X.bodies = X.bodies.filter(x => keep.has(x.uuid)); }
   const st = stU ? sydBodyOf(X, stU) : null, hosts = o.all === false ? (st ? sydGenHosts(X, o, st) : []) : sydGenHosts(X, o, null);
-  let n = 0; hosts.forEach((H, k) => { n += sydGenHost(X, H, Object.assign({}, o, { seed:o.seed + k*7919, min:k ? Math.round(o.min/2) : o.min, max:k ? Math.round(o.max/2) : o.max, oort:o.oort && k === 0 })); });
+  let n = 0, left = o.hab; hosts.forEach((H, k) => { const t0 = o.tally ? o.tally.hab : 0; if (o.hab != null && !o.tally) o.tally = { hab:0 }; if (o.hab != null) left = Math.max(0, o.hab - (o.tally ? o.tally.hab : 0)); n += sydGenHost(X, H, Object.assign({}, o, { habN:o.hab == null ? null : left, seed:o.seed + k*7919, min:k ? Math.round(o.min/2) : o.min, max:k ? Math.round(o.max/2) : o.max, oort:o.oort && k === 0 })); });
   return n; }
 function sydGenHost(X, H, o){
   const G = sydGenPlan(X, H, o), rnd = G.rnd, Ms = G.Ms, added = [], Lst = Math.max(1e-6, H.L), noPairs = !sydGroups(X).list.length;
@@ -13745,7 +13856,12 @@ function sydGenHost(X, H, o){
   const clash = c => ex.some(x => { const a = +x.place.a, m = +x.phys.M || 1, RH = Math.cbrt((m + c.M)/(3*Ms*SYD_MSUN))*(a + c.a)/2; return Math.abs(a - c.a) < 8*RH || (c.a*(1 + c.e) > a*(1 - (+x.place.e || 0)) && c.a*(1 - c.e) < a*(1 + (+x.place.e || 0))); })
     || belts.some(x => c.a > +x.phys.r0*0.9 && c.a < +x.phys.r1*1.1);
   const par = H.parent;
-  const put = (kind, parent, f) => { const b = sydNewBody(X, kind, parent); f(b); if (!parent && H.around) b.place.around = H.around; X.bodies.push(b); added.push(b); return b; };
+  // v1.4.3: day length, tilt and the seeds of rings and belts come from the seed too, on a stream of their own so an old seed still
+  // gives the planets it always gave
+  const r2 = sydRng(o.seed*31 + 7);
+  const put = (kind, parent, f) => { const b = sydNewBody(X, kind, parent), kc = sydCat(b), u1 = r2(), u2 = r2(), u3 = r2(); b.look.seed = Math.floor(u3*9000) + 1000;
+    if (kc === 'planet'){ b.phys.rot = +(SYD_GASK.has(kind) ? 9 + u1*5 : kind === 'icegiant' || kind === 'minineptune' ? 14 + u1*6 : 18 + u1*24).toFixed(1); b.phys.tilt = Math.round(u2*28); }
+    f(b); if (o.tally && SYD_HZW.has(kind)) o.tally.hab++; if (!parent && H.around) b.place.around = H.around; X.bodies.push(b); added.push(b); return b; };
   const deg = () => Math.round(rnd()*360);
   const planets = [];
   for (const c of G.plan){ if (clash(c)) continue;
@@ -13798,13 +13914,13 @@ async function sydHouExport(what){ const D = sydHouSys(); if (!D) return; const 
   SCEN.importMsg = what === 'hbod' ? `Exported ${d.bodies.length.toLocaleString('en-GB')} bodies to ${esc(scenFileName(p))}` : `Exported ${(rows.length - 1).toLocaleString('en-GB')} rows to ${esc(scenFileName(p))}`; renderScenPanel(); }
 
 // ---------- single-system files ----------
-const SYD_SYSFMT = 'daybreak-system', SYD_SYSSCHEMA = 1;
+const SYD_SYSFMT = 'daybreak-system', SYD_SYSSCHEMA = 2;
 async function sydSaveSystem(D){ if (!D || !SCEN.doc) return; const doc = SCEN.doc;
-  const text = JSON.stringify({ format:SYD_SYSFMT, schema:SYD_SYSSCHEMA, mapVersion:SCEN_APP, licence:doc.licence || 'CC BY-SA 4.0', author:D.author || doc.author || '', scenario:doc.name || '', saved:scenNow(), system:D }, null, 1);
+  const text = JSON.stringify({ format:SYD_SYSFMT, schema:sydDesign4(D) ? 2 : 1, mapVersion:SCEN_APP, licence:doc.licence || 'CC BY-SA 4.0', author:D.author || doc.author || '', scenario:doc.name || '', saved:scenNow(), system:D }, null, 1);
   const name = scenSafeName(D.name) + '.daybreak-system.json'; let p = null;
   if (!SFS.desktop){ SFS.download(name, text, 'application/json'); p = name; }
-  else { const dir = await SFS.ensureFolder(); if (!dir) return; try { p = await SFS.T().dialog.save({ defaultPath:await SFS.join(dir, name), filters:[{ name:'Daybreak system', extensions:['json'] }] }); } catch(e){ p = null; }
-    if (!p) return; if (!/\.json$/i.test(p)) p += '.json'; try { await SFS.write(p, text); } catch(e){ await scenError(`Couldn't save to ${esc(p)}: ${esc(e)}.`); return; } }
+  else { const dir = await SFS.ensureFolder(); if (!dir) return; p = await sfsPick(await SFS.join(dir, name), SYD_SYSFMT, 'Daybreak system');   // v1.4.3: never over a scenario
+    if (!p) return; try { await SFS.write(p, text); } catch(e){ await scenError(`Couldn't save to ${esc(p)}: ${esc(e)}.`); return; } }
   await scenModal({ title:'Scenario', html:`<p>Saved ${esc(D.name)} to ${esc(scenFileName(p))}.</p>` }); }
 function sydCloneDesign(S){ const D = JSON.parse(JSON.stringify(S)), map = new Map(); D.uuid = scenUUID();
   for (const b of D.bodies) map.set(b.uuid, scenUUID());
@@ -13831,6 +13947,259 @@ async function sydImportSystem(o){
   showObject(o, true);
   await scenModal({ title:'Scenario', html:`<p>Imported ${D.bodies.length} bodies from ${esc(nm)}.</p>` }); }
 
+// ---------- v1.4.3: feedback round ----------
+// Hologram and solid finishes, wrecks, glassed worlds, cities, orbital rings and cables that keep a minimum width on
+// screen, planets and moons that share a centre, tidal locks and synchronous orbits, the system bar, the contents list and
+// the camera lock.
+{ const o = SYD_KINDS.oring; delete SYD_KINDS.oring; SYD_KINDS.oring = o; }   // listed natural, artificial, orbital
+const SYD_HOLO = '#7fe3ff', SYD_SOLID = '#c9ced4';
+const SYD_OWNMODEL = new Set(['ark', 'city']);   // these keep their own look, so no finish to choose
+const sydFin = b => (b.look && b.look.fin) || 'holo';
+// the colour an artificial body is drawn in: the one picked, or the finish's own until one is
+function sydArtCol(b){ const c = String((b.look && b.look.c1) || ''), d = c.toLowerCase(); if (b.over && b.over.c1 && c) return c;
+  if (SYD_KINDS[b.kind].c1) return c || SYD_KINDS[b.kind].c1; return !d || d === SYD_SOLID || d === SYD_HOLO ? (sydFin(b) === 'holo' ? SYD_HOLO : SYD_SOLID) : c; }
+const sydWrecked = b => !!(b && b.phys && b.phys.destroyed && ['art', 'halo'].includes(sydCat(b)));
+const sydKindTxt = b => sydK(b).n + (sydWrecked(b) ? ', destroyed' : '');
+const sydPxK = () => 2*Math.tan(sysCam.fov*D2R/2)/Math.max(1, innerHeight);   // AU per screen pixel, per AU of distance
+
+// the hologram finish for any shape: a bright rim, a faint fill, a slow scan line. Edges are drawn by sydEdges.
+function sydHoloMat(col, gain){
+  return new THREE.ShaderMaterial({ uniforms:{ uC:{ value:new THREE.Color(col) }, uG:{ value:gain || 1 } }, transparent:true, blending:THREE.AdditiveBlending, depthWrite:false, side:THREE.DoubleSide,
+    vertexShader:'varying vec3 vN; varying vec3 vP; void main(){ vN = normalize(normalMatrix*normal); vec4 mv = modelViewMatrix*vec4(position, 1.0); vP = mv.xyz; gl_Position = projectionMatrix*mv; }',
+    fragmentShader:`uniform vec3 uC; uniform float uG; varying vec3 vN; varying vec3 vP;
+      void main(){ float f = pow(1.0 - abs(dot(normalize(vN), normalize(-vP))), 1.7); float sc = 0.86 + 0.14*sin(gl_FragCoord.y*1.4); gl_FragColor = vec4(uC*(0.085 + 0.42*f)*sc*uG, 1.0); }` }); }
+// the edges of a shape as thin lines. Worked out at unit size, because three.js rounds corners to 1e-4 and these are drawn in AU
+function sydEdges(geo, S, col, op){ const k = 1/S, u = geo.clone().scale(k, k, k), e = new THREE.EdgesGeometry(u, 19); u.dispose();
+  const L = new THREE.LineSegments(e, new THREE.LineBasicMaterial({ color:new THREE.Color(col).lerp(new THREE.Color(0xffffff), 0.25), transparent:true, opacity:op || 0.6, blending:THREE.AdditiveBlending, depthWrite:false }));
+  L.scale.setScalar(S); L.frustumCulled = false; return L; }
+// a tube along a line that never gets thinner than a set number of pixels: orbital rings and elevator cables, both
+// thousands of kilometres long and a few wide
+function sydTube(paths, T, minPx, col, holo, o){
+  const pos = [], nor = [], tan = [], idx = [], NS = 8;
+  for (const P of paths){ const n = P.p.length, base = pos.length/3;
+    for (let i = 0; i < n; i++) for (let j = 0; j < NS; j++){ const a = j/NS*2*Math.PI, c = Math.cos(a), s = Math.sin(a), A = P.a[i], B = P.b[i]; pos.push(P.p[i].x, P.p[i].y, P.p[i].z); nor.push(A.x*c + B.x*s, A.y*c + B.y*s, A.z*c + B.z*s); tan.push(i/Math.max(1, n - 1)*(P.rep || 1)); }
+    for (let i = 0; i < n - 1; i++) for (let j = 0; j < NS; j++){ const a = base + i*NS + j, b = base + i*NS + (j + 1) % NS, c = a + NS, d = b + NS; idx.push(a, c, b, b, c, d); } }
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(nor, 3)); g.setAttribute('aT', new THREE.Float32BufferAttribute(tan, 1)); g.setIndex(idx);
+  const u = { uC:{ value:new THREE.Color(col) }, uT:{ value:T }, uMin:{ value:minPx }, uPx:{ value:1e-3 }, uL:{ value:new THREE.Vector3(1, 0, 0) }, uH:{ value:holo ? 1 : 0 } };
+  const m = new THREE.Mesh(g, new THREE.ShaderMaterial({ uniforms:u, transparent:!!holo, blending:holo ? THREE.AdditiveBlending : THREE.NormalBlending, depthWrite:!holo, side:THREE.DoubleSide,
+    vertexShader:`attribute float aT; uniform float uT, uMin, uPx; varying vec3 vN; varying vec3 vW; varying vec3 vP; varying float vT;
+      void main(){ vT = aT; vN = normalize(normalMatrix*normal); vW = normalize(mat3(modelMatrix)*normal); vec4 c = modelViewMatrix*vec4(position, 1.0); float t = max(uT, 0.5*uMin*uPx*max(0.0, -c.z)); c.xyz += vN*t; vP = c.xyz; gl_Position = projectionMatrix*c; }`,
+    fragmentShader:`uniform vec3 uC, uL; uniform float uH; varying vec3 vN; varying vec3 vW; varying vec3 vP; varying float vT;
+      void main(){ float f = 1.0 - abs(dot(normalize(vN), normalize(-vP))), seam = smoothstep(0.0, 0.04, abs(fract(vT) - 0.5)); vec3 c = uH > 0.5 ? uC*(0.38 + 0.5*f)*(0.7 + 0.3*seam) : uC*(0.10 + 0.9*max(0.0, dot(normalize(vW), normalize(uL))))*(0.8 + 0.2*seam); gl_FragColor = vec4(c, 1.0); }` }));
+  m.frustumCulled = false; m.onBeforeRender = () => { u.uPx.value = sydPxK(); }; if (o && !holo) o.lightU = u.uL; return m; }
+function sydRingPath(R, a0, a1){ const n = Math.max(8, Math.round(256*(a1 - a0)/(2*Math.PI))), p = [], a = [], b = []; for (let i = 0; i <= n; i++){ const t = a0 + (a1 - a0)*i/n, c = Math.cos(t), s = Math.sin(t); p.push(new THREE.Vector3(R*c, 0, R*s)); a.push(new THREE.Vector3(c, 0, s)); b.push(_Y); } return { p, a, b, rep:Math.max(1, Math.round(48*(a1 - a0)/(2*Math.PI))) }; }
+const sydLinePath = (p0, p1, dir) => { const A = Math.abs(dir.y) > 0.9 ? new THREE.Vector3(1, 0, 0) : _Y, B = new THREE.Vector3().crossVectors(dir, A).normalize(), A2 = new THREE.Vector3().crossVectors(B, dir).normalize(); return { p:[p0, p1], a:[A2, A2], b:[B, B] }; };
+// a straight run between two heights, its points crowded round the places the camera goes, since the width is worked out at each point
+function sydRunPath(y0, y1, at, S){ const Y = new Set([y0, y1]); for (const c of at) for (let k = 0; k < 40; k++){ const d = S*0.5*Math.pow(1.6, k); if (d > y1 - y0) break; for (const y of [c - d, c, c + d]) if (y > y0 && y < y1) Y.add(y); }
+  const p = [...Y].sort((a, b) => a - b).map(y => new THREE.Vector3(0, y, 0)), X = new THREE.Vector3(1, 0, 0), Z = new THREE.Vector3(0, 0, 1); return { p, a:p.map(() => X), b:p.map(() => Z) }; }
+// a dot that stays the same size on screen
+function sydDot(col, px, op){ const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute([0, 0, 0], 3));
+  const p = new THREE.Points(g, new THREE.PointsMaterial({ size:px*Math.min(2, renderer.getPixelRatio()), sizeAttenuation:false, map:TEX_STAR, color:new THREE.Color(col), transparent:true, opacity:op || 1, blending:THREE.AdditiveBlending, depthWrite:false })); p.frustumCulled = false; p.renderOrder = 6; return p; }
+
+// ---------- models: the orbital ring, the space elevator, cities ----------
+function sydORing(o, S, col, holo, seed){
+  const g = new THREE.Group(), R = ((o.parent ? o.parent.R : 6371) + (+o.def.place.h || 0))/AU_KM, pr = (o.parent ? o.parent.R : 6371)/AU_KM, T = Math.max(S/2, 0.5/AU_KM), dead = sydWrecked(o.def), arcs = [];
+  if (dead){ const r = sydRng(seed); let a = r()*6.28; const end = a + 2*Math.PI; while (a < end - 0.05){ const w = 0.12 + r()*0.75; arcs.push(sydRingPath(R*(0.985 + r()*0.03), a, Math.min(end - 0.03, a + w))); a += w + 0.06 + r()*0.4; } }
+  else arcs.push(sydRingPath(R, 0, 2*Math.PI));
+  g.add(sydTube(arcs, T, 2.6, col, holo, o));
+  if (!dead){ g.add(sydTube([sydRingPath(R + T*3.2, 0, 2*Math.PI)], T*0.35, 0.8, col, holo, null));
+    const nS = Math.max(S*4, R*0.014), mat = holo ? sydHoloMat(col) : new THREE.MeshLambertMaterial({ color:col, emissive:new THREE.Color(col).multiplyScalar(0.12) }), geo = new THREE.BoxGeometry(nS*0.7, nS*0.7, nS*1.8), eg = holo ? sydEdges(geo, nS, col) : null, th = [];
+    for (let i = 0; i < 8; i++){ const t = i/8*2*Math.PI, m = new THREE.Mesh(geo, mat); m.position.set(R*Math.cos(t), 0, R*Math.sin(t)); m.rotation.y = -t; m.frustumCulled = false; if (eg) m.add(i ? eg.clone() : eg); g.add(m);
+      if (i % 2 === 0){ const d = new THREE.Vector3(Math.cos(t), 0, Math.sin(t)); th.push(sydLinePath(d.clone().multiplyScalar(R), d.clone().multiplyScalar(pr), d)); } }
+    g.add(sydTube(th, T*0.12, 0.8, col, holo, null)); }   // tethers down to the surface
+  return g; }
+// where a space elevator's station hangs: synchronous height, or the counterweight's when the world has no such height below it
+const sydElevAt = (pd, h) => { const sy = pd ? sydSyncAlt(pd) : null; return sy != null && sy > 0 && sy < h ? sy : h; };
+function sydElevModel(o, S, col, holo){
+  const g = new THREE.Group(), pd = o.parent && o.parent.def, hk = Math.max(1, +o.def.place.h || 1), st = sydElevAt(pd, hk), sch = sydSchem(), kS = sch && o.parent ? (o.parent.Rs || 0)/Math.max(1e-12, o.parent.R/AU_KM) : 1, R = (o.parent ? o.parent.R : 6371)*kS/AU_KM;
+  const up = (hk - st)*kS/AU_KM, dn = st*kS/AU_KM, dead = sydWrecked(o.def), parts = [];
+  g.add(sydTube(dead ? [sydRunPath(-dn - R, -dn*0.62, [-dn, -dn*0.62], S)] : [sydRunPath(-dn - R, up, [0, -dn, up], S)], S/22, 1.8, col, holo, o));   // from the world's centre, out through the station
+  const grp = y => { const q = new THREE.Group(); q.position.y = y; g.add(q); parts.push(q); return q; };
+  const mat = holo ? sydHoloMat(col) : new THREE.MeshLambertMaterial({ color:col, emissive:new THREE.Color(col).multiplyScalar(0.12) });
+  const add = (q, geo, f) => { const x = new THREE.Mesh(geo, mat); x.frustumCulled = false; if (f) f(x); if (holo) x.add(sydEdges(geo, S, col)); q.add(x); };
+  const s0 = grp(0); add(s0, new THREE.CylinderGeometry(S*1.0, S*1.0, S*0.45, 6)); add(s0, new THREE.CylinderGeometry(S*0.35, S*0.35, S*1.9, 12)); add(s0, new THREE.TorusGeometry(S*1.8, S*0.11, 6, 48), x => x.rotation.x = Math.PI/2);
+  for (let i = 0; i < 3; i++) add(s0, new THREE.BoxGeometry(S*3.6, S*0.08, S*0.12), x => x.rotation.y = i*Math.PI/3);
+  s0.add(sydDot(col, 7, 0.9));
+  if (up > 0 && !dead){ const c = grp(up); add(c, new THREE.IcosahedronGeometry(S*1.1, 0)); c.add(sydDot(col, 5, 0.7)); }
+  const a = grp(-dn); add(a, new THREE.CylinderGeometry(S*0.8, S*1.5, S*0.7, 6), x => x.position.y = S*0.35);
+  g.userData.parts = parts; return g; }
+// a city: a pin on the surface with a dot that can be seen from orbit, hidden behind the world when it turns away
+function sydCityModel(o, S, col){ const g = new THREE.Group(), q = new THREE.Group(), y = S*0.9;
+  q.add(sydTube([sydRunPath(0, y, [0, y], S*0.1)], S*0.006, 1.1, col, true, null));
+  const r = new THREE.Mesh(new THREE.RingGeometry(S*0.44, S*0.5, 48), new THREE.MeshBasicMaterial({ color:col, transparent:true, opacity:0.75, side:THREE.DoubleSide, depthWrite:false, blending:THREE.AdditiveBlending })); r.rotation.x = -Math.PI/2; r.position.y = S*0.06; r.frustumCulled = false; q.add(r);
+  const d = sydDot(col, 9, 1); d.position.y = y; q.add(d); g.add(q); return g; }
+
+// ---------- wrecks ----------
+// A destroyed station keeps its place and its orbit. What is drawn is the model it was, holed and knocked apart, with loose
+// pieces and a cloud of debris round it, so the site can be found again.
+function sydWreckMat(o, S, seed, col, holo){
+  const u = { uC:{ value:new THREE.Color(col) }, uK:{ value:1/S }, uS:{ value:seed % 97 }, uL:{ value:new THREE.Vector3(1, 0, 0) }, uH:{ value:holo ? 1 : 0 } }; if (!holo) o.lightU = u.uL;
+  return new THREE.ShaderMaterial({ uniforms:u, side:THREE.DoubleSide, transparent:!!holo, depthWrite:!holo, blending:holo ? THREE.AdditiveBlending : THREE.NormalBlending,
+    vertexShader:'uniform float uK; varying vec3 vO; varying vec3 vN; varying vec3 vW; varying vec3 vP; void main(){ vO = position*uK; vN = normalize(normalMatrix*normal); vW = normalize(mat3(modelMatrix)*normal); vec4 mv = modelViewMatrix*vec4(position, 1.0); vP = mv.xyz; gl_Position = projectionMatrix*mv; }',
+    fragmentShader:`uniform vec3 uC, uL; uniform float uS, uH; varying vec3 vO; varying vec3 vN; varying vec3 vW; varying vec3 vP; ${SYD_NOISE}
+      void main(){ float n = sydF(vO*5.0 + uS); if (n < 0.44) discard; float edge = 1.0 - smoothstep(0.44, 0.475, n), char1 = smoothstep(0.44, 0.62, n);
+        float f = pow(1.0 - abs(dot(normalize(vN), normalize(-vP))), 1.7); vec3 c = uH > 0.5 ? uC*(0.07 + 0.36*f)*(0.5 + 0.5*char1) : uC*(0.15 + 0.85*char1)*(0.08 + 0.92*max(0.0, dot(normalize(gl_FrontFacing ? vW : -vW), normalize(uL))));
+        gl_FragColor = vec4(c + (uH > 0.5 ? uC*0.55 : vec3(1.0, 0.42, 0.12)*0.5)*edge, 1.0); }` }); }
+// S: the size the cloud is scaled to. ringR: spread along an orbital ring rather than round a point
+function sydDebris(S, seed, col, ringR, holo, o){
+  const g = new THREE.Group(), r = sydRng(seed + 11), gs = () => (r() + r() + r() + r() - 2)/1.1547, base = new THREE.Color(col).lerp(new THREE.Color('#c9b48f'), holo ? 0.25 : 0.65);
+  const at = k => { if (!ringR) return new THREE.Vector3(gs()*S*0.75*k, gs()*S*0.34*k, gs()*S*0.75*k); const t = r()*2*Math.PI, d = ringR + gs()*S*k; return new THREE.Vector3(d*Math.cos(t), gs()*S*0.6*k, d*Math.sin(t)); };
+  // loose pieces, one geometry
+  { const pos = [], nor = [], N = ringR ? 260 : 90, m = new THREE.Matrix4(), e = new THREE.Euler(); for (let i = 0; i < N; i++){ const s = S*(ringR ? 0.10 : 0.02)*Math.pow(r(), 2.2) + S*0.006, q = i % 3 ? new THREE.TetrahedronGeometry(s) : new THREE.BoxGeometry(s*2.4, s*0.4, s).toNonIndexed(); const p = at(1);
+      m.makeRotationFromEuler(e.set(r()*6.28, r()*6.28, r()*6.28)); m.setPosition(p); q.applyMatrix4(m); q.computeVertexNormals(); pos.push(...q.attributes.position.array); nor.push(...q.attributes.normal.array); q.dispose(); }
+    const G = new THREE.BufferGeometry(); G.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); G.setAttribute('normal', new THREE.Float32BufferAttribute(nor, 3));
+    const M = new THREE.Mesh(G, holo ? sydHoloMat(col, 1.6) : new THREE.MeshLambertMaterial({ color:new THREE.Color(col).multiplyScalar(0.6), emissive:0x0c0a08, side:THREE.DoubleSide })); M.frustumCulled = false; g.add(M); }
+  // the cloud: big soft puffs and small bright glints. Seen from far off it draws in to one faint patch, not a white blob
+  const n1 = ringR ? 260 : 80, n2 = ringR ? 2600 : 1100, n = n1 + n2, P = new Float32Array(n*3), Z = new Float32Array(n), A = new Float32Array(n), C = new Float32Array(n*3);
+  for (let i = 0; i < n; i++){ const big = i < n1, p = at(big ? 1.0 : 1.35), k = 0.55 + 0.45*r(); P.set([p.x, p.y, p.z], i*3); Z[i] = big ? S*(0.35 + 0.65*r()) : S*0.012*(0.4 + r()); A[i] = big ? 0.055 : 0.75; const w = big ? 0 : 0.35*r(); C.set([base.r*k + w, base.g*k + w, base.b*k + w], i*3); }
+  const G = new THREE.BufferGeometry(); G.setAttribute('position', new THREE.BufferAttribute(P, 3)); G.setAttribute('aZ', new THREE.BufferAttribute(Z, 1)); G.setAttribute('aA', new THREE.BufferAttribute(A, 1)); G.setAttribute('aC', new THREE.BufferAttribute(C, 3));
+  const u = { uPx:{ value:1e-3 }, uS:{ value:S }, uR:{ value:Math.min(2, renderer.getPixelRatio()) } };
+  const pts = new THREE.Points(G, new THREE.ShaderMaterial({ uniforms:u, transparent:true, depthWrite:false, blending:THREE.AdditiveBlending,
+    vertexShader:`attribute float aZ, aA; attribute vec3 aC; uniform float uPx, uS, uR; varying vec3 vC; void main(){ vec4 mv = modelViewMatrix*vec4(position, 1.0); float k = 1.0/(uPx*max(1e-20, -mv.z)); float px = aZ*k, all = uS*k;
+      gl_PointSize = clamp(px, 1.6, 320.0)*uR; float thin = clamp(px/1.6, 0.35, 1.0); vC = aC*aA*thin*clamp(all/60.0, 0.03, 1.0); gl_Position = projectionMatrix*mv; }`,
+    fragmentShader:'varying vec3 vC; void main(){ float r = length(gl_PointCoord - 0.5)*2.0; if (r > 1.0) discard; float a = 1.0 - r; gl_FragColor = vec4(vC*a*a, 1.0); }' }));
+  pts.frustumCulled = false; pts.renderOrder = 5; pts.onBeforeRender = () => { u.uPx.value = sydPxK(); }; g.add(pts); return g; }
+function sydWreck(o, g, S){
+  const b = o.def, col = sydArtCol(b), holo = sydFin(b) === 'holo', seed = +b.look.seed || 1, r = sydRng(seed), M = sydWreckMat(o, S, seed, col, holo);
+  if (b.kind === 'oring'){ g.add(sydDebris(Math.max(S*6, ((o.parent ? o.parent.R : 6371)/AU_KM)*0.02), seed, col, ((o.parent ? o.parent.R : 6371) + (+b.place.h || 0))/AU_KM, holo, o)); return g; }
+  const kill = [], hit = []; (g.userData.parts ? g.userData.parts[0] : g).traverse(n => { if (n.isSprite || n.isLineSegments || n.isPoints) kill.push(n); else if (n.isMesh && n.geometry && !(n.material && n.material.uniforms && n.material.uniforms.uMin)) hit.push(n); });
+  for (const n of kill){ if (n.parent) n.parent.remove(n); if (n.isLineSegments) n.geometry.dispose(); }
+  hit.forEach((n, i) => { if (n.material !== M && n.material && n.material.dispose && !n.material.userData.shared) n.material.dispose(); n.material = M; if (i && r() < 0.28){ n.visible = false; return; }
+    const d = i ? S*0.22 : S*0.05; n.position.x += (r() - 0.5)*d; n.position.y += (r() - 0.5)*d; n.position.z += (r() - 0.5)*d; n.rotation.x += (r() - 0.5)*(i ? 0.8 : 0.3); n.rotation.z += (r() - 0.5)*(i ? 0.8 : 0.3); });
+  (g.userData.parts ? g.userData.parts[0] : g).add(sydDebris(b.kind === 'elevator' ? S*4 : S, seed, col, 0, holo, o)); return g; }
+
+// ---------- derived values: locked days, synchronous orbits, elevators, discs ----------
+function sydDiscAuto(p){ const pR = Math.max(1e-6, +p.phys.R || 6371), m = sydK(p).bh ? (+p.phys.M || 0)/SYD_MSUN : 0, isco = m > 0 ? sydBhIsco(m, +p.phys.spin || 0) : pR*1.5; return [+Math.max(isco, pR*1.05).toPrecision(4), +(Math.max(isco, pR)*40).toPrecision(4)]; }
+const sydElevAuto = p => { const sy = p ? sydSyncAlt(p) : null; return sy != null && sy > 0 ? Math.round(2.5*(sy + (+p.phys.R || 6371)) - (+p.phys.R || 6371)) : null; };
+const sydSharedKid = (D, b) => D.bodies.find(x => x.parent === b.uuid && x.place.shared && x.place.mode === 'orbit') || null;
+const sydCanShare = (D, b) => { const p = sydParentOf(D, b); return !!p && ['planet', 'moon'].includes(sydCat(b)) && ['planet', 'moon'].includes(sydCat(p)); };
+const sydCanSync = (D, b) => { const p = sydParentOf(D, b); if (sydCat(b) !== 'art' || b.place.mode !== 'orbit' || !p || !['planet', 'moon'].includes(sydCat(p))) return null; const sy = sydSyncAlt(p); return sy != null && sy > 0 ? sy : null; };
+// designs from before 1.4.3: which figures were typed by hand and which were only the starting values
+function sydFix143(D){ for (const b of D.bodies){ const o = b.over = b.over || {}, p = sydParentOf(D, b), P = b.phys = b.phys || {};
+    if (sydCat(b) === 'disc' && p && !P.dv){ P.dv = 1; const [ri, ro] = sydDiscAuto(p), near = (x, y) => Math.abs(x/y - 1) < 0.03; if (+P.rout > (+p.phys.R || 0)*1.2 && !(near(+P.rin, ri) && near(+P.rout, ro))) o.rin = o.rout = true; }
+    if (b.kind === 'elevator' && p && !P.dv){ P.dv = 1; const h = sydElevAuto(p); if (h == null || Math.abs((+b.place.h || 0)/h - 1) > 0.01) o.h = true; }
+    if (sydCat(b) === 'moon' && P.locked === undefined && !(Math.abs(+P.rot) > 0) && b.place && b.place.mode === 'orbit') P.locked = true; } }
+function sydDerive143(D){ sydFix143(D);
+  for (const b of D.bodies){ if (b.place.shared && !(b.place.mode === 'orbit' && sydCanShare(D, b))) delete b.place.shared; }
+  for (const b of sydOrder(D)){ const o = b.over, P = b.phys, p = sydParentOf(D, b), pl = b.place;
+    if (P.locked && !o.rot){ const k = sydSharedKid(D, b), T = k && +k.place.P > 0 ? +k.place.P : pl.mode === 'orbit' && +pl.P > 0 ? +pl.P : 0; if (T > 0) P.rot = +(T*24).toPrecision(8); }
+    if (b.kind === 'elevator' && !o.h){ const h = sydElevAuto(p); if (h != null) pl.h = h; }
+    if (sydCat(b) === 'disc' && p){ const [ri, ro] = sydDiscAuto(p); if (!o.rin) P.rin = ri; if (!o.rout) P.rout = ro; }
+    if (pl.sync){ const sy = sydCanSync(D, b); if (sy != null){ pl.a = +((sy + (+p.phys.R || 0))/AU_KM).toPrecision(10); pl.e = 0; pl.i = 0; pl.node = 0; pl.argp = 0; pl.retro = false; pl.P = Math.abs(+p.phys.rot)/24; } else if (pl.mode !== 'orbit') delete pl.sync; } } }
+// the switches in the inspector that carry more than their own value
+function sydSwitch143(X, x, path, v){ x.over = x.over || {};
+  if (path === 'phys.locked'){ if (v) delete x.over.rot; }
+  if (path === 'place.sync'){ if (v) delete x.over.P; else delete x.place.sync; } }
+function sydNum143(X, x, path, v){ x.over = x.over || {}; const f = path.split('.').pop(), put = () => { if (v == null) delete x.over[f]; else x.over[f] = true; };
+  if (path === 'phys.rot'){ put(); if (v != null) x.phys.locked = false; else if (sydCat(x) === 'moon') x.phys.locked = true; }
+  if (sydCat(x) === 'disc' && (f === 'rin' || f === 'rout')) put(); if (x.kind === 'elevator' && f === 'h') put();
+  if (path.startsWith('place.') && ['a', 'e', 'i', 'P'].includes(f)) delete x.place.sync; if (f === 'bands') x.phys.bands = Math.max(1, Math.min(24, Math.round(+v) || 1)); if (f === 'glow') x.phys.glow = Math.max(0, Math.min(1, +v || 0)); }
+const sydBlankOK = (b, f) => f === 'rot' && sydCat(b) !== 'star' || (sydCat(b) === 'disc' && (f === 'rin' || f === 'rout')) || (b.kind === 'elevator' && f === 'h');
+// a new kind that needs a different sort of body: a natural or artificial ring into an orbital one and back, or a station into a city
+function sydKind143(X, x, v){ const K = SYD_KINDS[v], K0 = SYD_KINDS[x.kind]; if (!K || !K0) return false;
+  if (K.g === 'rings' && K0.g === 'rings'){ if (K.cat === K0.cat){ x.kind = v; x.look.fore = v === 'fring'; if (!(x.over && x.over.c1)) x.look.c1 = K.c1; if (v === 'fring'){ x.phys.bands = x.phys.bands || 1; x.phys.op = 0.85; } return true; }
+    const n = sydNewBody(X, v, x.parent); x.kind = v; x.place = n.place; x.phys = n.phys; x.look = n.look; x.over = {}; x.units = {}; return true; }
+  if (K.cat === 'art' && K0.cat === 'art' && !!K.attach !== !!K0.attach){ const n = sydNewBody(X, v, x.parent); x.place = n.place; if (!(x.over && x.over.S)) x.phys.S = n.phys.S; }
+  if (K.city && !(x.over && x.over.c1)) x.look.c1 = K.c1; return false; }
+function sydPreset143(x, v){ const L = x.look; if (v === 'glassed' && L.preset !== 'glassed'){ L.pre = [L.c1, L.c2]; L.c1 = SYD_KINDS.glassed.c1; L.c2 = SYD_KINDS.glassed.c2; if (x.phys.glow == null) x.phys.glow = 1; } else if (v !== 'glassed' && L.preset === 'glassed' && L.pre){ L.c1 = L.pre[0]; L.c2 = L.pre[1]; delete L.pre; } }
+
+// files with anything new in them are schema 4, so 1.4.2 and earlier ask for an update instead of drawing them wrong
+function sydNeeds4(doc){ return (doc.customStars || []).some(s => s.exotic) || (doc.systems || []).some(sydDesign4); }
+const sydDesign4 = D => (D.bodies || []).some(b => b.kind === 'glassed' || b.kind === 'city' || (b.look && b.look.preset === 'glassed') || (b.place && (b.place.shared || b.place.sync)) || (b.phys && b.phys.destroyed && b.kind !== 'halo'));
+
+// ---------- a planet and a moon sharing a centre ----------
+// The orbit is still the distance between the two. Each goes round the point between them that their masses set, and it is
+// that point that follows the larger body's own orbit; smaller moons further out go round the point too.
+function sydSharedBuild(s){ for (const o of s.bodies){ if (!o.def.place.shared || !o.parent) continue; const p = o.parent, m = sydMassOf(o.def), M = sydMassOf(p.def); p._sh = o; p._shF = m > 0 && M > 0 ? m/(M + m) : 0; o._shK = p; }
+  for (const o of s.bodies){ const p = o.parent; if (p && p._sh && p._sh !== o && o.def.place.mode === 'orbit' && +o.def.place.a > +p._sh.def.place.a) o._ppC = true;
+    if (o._shK && o.line){ const f = o._shK._shF; o.line.scale.setScalar(1 - f); const L = new THREE.Line(o.line.geometry, o.line.material.clone()); L.scale.setScalar(-f); L.frustumCulled = false; s.group.add(L); o._shL = L; } } }
+function sydSharedPre(s, o, jd){ const k = o._sh, pl = k.def.place, e = sydOrbXYZ(pl, sydMeanAt(pl, jd)), v = sydW(k.frame, e[0], e[1], e[2]); if (sydSchem()) v.multiplyScalar(k.schemF);
+  (o._shC || (o._shC = new THREE.Vector3())).copy(o.posAU); o.posAU.addScaledVector(v, -o._shF); }
+const _lkv = new THREE.Vector3();
+// a locked body turns so that the same face (longitude 0) points at what it goes round
+function sydLockSpin(o, pp){ const t = o._sh ? o._shC : pp; _lkv.copy(t).sub(o.posAU); if (_lkv.lengthSq() < 1e-30) return o.spin; _lkv.applyQuaternion(_sq.copy(o.tiltQ).invert()); return Math.atan2(-_lkv.z, _lkv.x); }
+function sydStep143(s){ for (const o of s.bodies){ if (o._shL){ o._shL.position.copy(o._shK._shC || o._shK.posAU); if (o.line){ o._shL.visible = o.line.visible; o._shL.material.opacity = o.line.material.opacity; } }
+    if (o.farGlow){ const d = sysCam.position.distanceTo(o.posAU), k = d*sydPxK()*26; o.farGlow.visible = !o.hidden; o.farGlow.scale.set(k, k, 1); o.farGlow.material.opacity = 0.9*smooth(0.5, 3, k/Math.max(1e-12, o.discR || o.Rs)); } } }
+
+// ---------- the inspector's new fields ----------
+const sydChk = (attr, lab, on, tip, dis) => `<label class="schk2"${tip ? ` title="${esc(tip)}"` : ''}><input type="checkbox" ${attr}${on ? ' checked' : ''}${dis ? ' disabled' : ''}> ${lab}</label>`;
+function sydPlace143(D, b){ let h = ''; const p = sydParentOf(D, b);
+  if (sydCat(b) === 'art' && b.place.mode === 'orbit' && p && ['planet', 'moon'].includes(sydCat(p))){ const sy = sydCanSync(D, b), nm = p.name || sydK(p).n;
+    h += sydChk('data-yc="place.sync"', 'Synchronous orbit', !!b.place.sync, `Stays over the same spot: one orbit takes one of ${nm}'s days.`, sy == null) + (sy == null ? `<p class="shint">${esc(nm)} needs a day length and a mass first.</p>` : ''); }
+  return h; }
+function sydPhys143(D, b){ const c = sydCat(b); let h = '';
+  if (c === 'art' && b.kind !== 'city' || c === 'halo') h += sydChk('data-yc="phys.destroyed"', 'Destroyed', !!b.phys.destroyed, 'Leaves a wreck here: broken pieces and a cloud of debris, on the same orbit.');
+  if (b.kind === 'fring') h += `<label class="sl" title="How many separate bands the ring has.">Bands</label><div class="yin"><input type="text" data-yf="phys.bands" data-dim="" value="${b.phys.bands == null ? 7 : +b.phys.bands}" title="How many separate bands the ring has."></div>`;
+  return h; }
+function sydDayTxt(h, locked){ const a = Math.abs(+h); if (!(a > 0)) return null; return (a < 96 ? sydFmt(+a.toPrecision(4)) + ' hours' : sydFmt(+(a/24).toPrecision(4)) + ' days') + (+h < 0 ? ', backwards' : '') + (locked ? ', tidally locked' : ''); }
+
+// ---------- the camera lock ----------
+function camLockable(o){ return !!o && sysActive && !!activeSys && o.sys === activeSys && !!o.posAU; }
+function camLock(o){ LOCK = camLockable(o) ? o : null; if (LOCK){ fly = null; pivot = null; follow = null; controls.target.copy(lposOf(LOCK)); controls.update(); } sydBar(); }
+const _lkd = new THREE.Vector3();
+function stepLock(){ if (!LOCK) return; if (!camLockable(LOCK)){ LOCK = null; return; } if (fly) return; pivot = null; _lkd.copy(lposOf(LOCK)).sub(controls.target); controls.target.add(_lkd); camera.position.add(_lkd); }
+
+// the system's camera is set before its bodies move, so a followed body used to be drawn one frame ahead of the view: nothing at real
+// time, right off the screen at a thousand days a second. Once the camera has moved with the body, the view is set again from there.
+function camCatchUp(){ sysCam.position.copy(SHIFT).sub(activeSys.anchor).add(camera.position).multiplyScalar(AU_PER_LY); sysCam.updateMatrixWorld(); camera.updateMatrixWorld(); syncGcam(); sydLensStep(); }
+
+// how close the camera can come. It was 190 km for everything, which left a 2 km station a few pixels wide; now it follows the size of
+// the body that is locked, followed or selected. Anything larger, and an empty view, keeps the 190 km it had.
+function camSizeKm(o){ const R = (o.Rs || 0)*AU_KM; return o.kind === 'dbody' && o.def.kind === 'oring' && o.parent ? ((o.parent.Rs || 0)*AU_KM)*(1 + (+o.def.place.h || 0)/Math.max(1, o.parent.R)) : Math.max(R, 0.005); }
+function stepFloor(){ const M = 2e-11, o = LOCK || follow || selected; let f = M;
+  if (sysActive && activeSys && o && o.sys === activeSys && !o.star && !o.belt && !(o.def && o.def.kind === 'oring')){ const km = o.kind === 'dbody' ? camSizeKm(o) : o.R; if (km > 0) f = Math.min(M, Math.max(0.012, km*1.3)/LY_KM); }
+  controls.minDistance = Math.min(f < M ? f : M, f < M ? M : Math.min(M, Math.max(1e-15, camera.position.distanceTo(controls.target)))); }
+
+// ---------- the system bar and the contents list ----------
+var SBAR = { key:'', cont:false, hid:false, browse:false, sys:null };
+function sydBar(){ const el = document.getElementById('sbar'); if (!el) return; const on = sysActive && activeSys; el.classList.toggle('on', !!on); if (!on) return;
+  const C = SYD.clock, r = SYD_RATES[C.idx], sel = LOCK || (camLockable(selected) ? selected : null); let h = '';
+  if (!SYD.open){ h += SYD_FREEZE.on ? `<span class="crd">Frozen in Settings</span>` : `<button class="ibtn" data-sb="${C.paused ? 'play' : 'pause'}">${C.paused ? 'Play' : 'Pause'}</button><button class="ibtn" data-sb="slow">Slower</button><button class="ibtn" data-sb="fast">Faster</button><span class="crd">${r ? r.toLocaleString('en-GB') + ' days per second' : 'Real time'}</span><button class="ibtn" data-sb="now" title="Back to today's date">Now</button>`;
+    if ((activeSys.bodies || []).length) h += `<button class="ibtn${SBAR.cont ? ' on' : ''}" data-sb="cont">Contents</button>`; }
+  h += `<button class="ibtn${LOCK ? ' on' : ''}" data-sb="lock"${sel ? '' : ' disabled'} title="Keep the camera on this body, however fast it moves, until you unlock it.">${LOCK ? 'Unlock ' + esc(LOCK.name) : 'Lock camera'}</button>`;
+  el.innerHTML = h; }
+document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-sb]'); if (!b) return; const a = b.dataset.sb, C = SYD.clock;
+  if (a === 'pause') sydClockSet(null, true); else if (a === 'play') sydClockSet(null, false); else if (a === 'slow') sydClockSet(C.idx - 1, null); else if (a === 'fast') sydClockSet(C.idx + 1, null); else if (a === 'now') sydClockReset();
+  else if (a === 'cont'){ SBAR.hid = SBAR.cont; sysContents(!SBAR.cont); } else if (a === 'lock') camLock(LOCK ? null : selected);
+  else if (a === 'go'){ const o = activeSys && activeSys.bodies.find(x => x.id === b.dataset.id); if (o){ showObject(o); flyToObject(o); if (LOCK) LOCK = o; } } });
+function sysContents(open){ const el = document.getElementById('sysc'); if (!el) return; open = !!open && sysActive && !!activeSys && !!(activeSys.bodies || []).length && !SYD.open;
+  if (open && !SBAR.cont){ SBAR.browse = !panel.classList.contains('hidden'); tidyLeft('sysc'); panel.classList.add('hidden'); if ($('#filters').classList.contains('open')) setFilters(false); }
+  SBAR.cont = open; el.classList.toggle('open', open); if (open) sysContRender(); syncGutters(); sydBar(); }
+function sysContRows(s){ if (s.design){ const by = new Map(s.bodies.map(o => [o.def.uuid, o])); return sydOrder(s.design).filter(b => !b.hidden && by.has(b.uuid)).map(b => [by.get(b.uuid), sydDepth(s.design, b), sydKindTxt(b)]); }
+  const out = [], T = o => o.star ? 'Star' : o.belt ? 'Belt' : o.moon ? (o.def.minor ? 'Moonlet' : 'Moon') : o.def.dwarf ? 'Dwarf planet' : 'Planet'; for (const o of s.bodies){ if (o.moon) continue; out.push([o, o.star ? 0 : 1, T(o)]); for (const m of s.bodies) if (m.moon && m.parent === o) out.push([m, 2, T(m)]); } return out; }
+function sysContRender(){ const s = activeSys, el = document.getElementById('syscBody'); if (!s || !el) return; const R = sysContRows(s), nm = (s.def && s.def.group) || s.name; SBAR.sys = s;
+  $('#syscTitle').textContent = nm + ' contents'; $('#syscSub').textContent = `${R.length} bodies. Click one to fly to it.`;
+  el.innerHTML = R.map(([o, d, t]) => `<div class="yrow${selected === o ? ' on' : ''}" style="padding-left:${6 + d*14}px"><button class="ynm" data-sb="go" data-id="${o.id}"><span>${esc(o.name)}</span><span class="t">${esc(t)}</span></button></div>`).join(''); }
+$('#syscClose').onclick = () => { SBAR.hid = true; sysContents(false); };
+// every frame: the bar, the list and the settings tab follow the state of the map; nothing is redrawn unless something changed
+function stepSysUI(){
+  const C = SYD.clock, k = [sysActive, activeSys && activeSys.id, C.idx, C.paused, SYD_FREEZE.on, LOCK && LOCK.id, selected && selected.id, SYD.open, SBAR.cont, activeSys && activeSys.design && activeSys.json && activeSys.json.length].join('|');
+  if (k !== SBAR.key){ const was = SBAR.at, now = sysActive && activeSys ? activeSys.uuid || activeSys.id : null; SBAR.key = k; SBAR.at = now;
+    if (now !== was){ if (!now){ if (SBAR.cont){ sysContents(false); if (SBAR.browse && !document.querySelector('#slip.open, #scen.open, #filters.open')){ panel.classList.remove('hidden'); syncGutters(); } } SBAR.hid = false; }
+      else if (!SBAR.hid && !SYD.open && !SYD.pending && innerWidth >= MOBILE && !document.querySelector('#slip.open, #scen.open, #filters.open')) sysContents(true); }
+    else if (now && SBAR.syd && !SYD.open && !SBAR.hid && innerWidth >= MOBILE && !document.querySelector('#slip.open, #scen.open, #filters.open')) sysContents(true);   // back from the designer
+    SBAR.syd = SYD.open; if (SBAR.cont && (!sysActive || SYD.open)) sysContents(false);
+    if (SBAR.cont && activeSys) sysContRender(); sydBar(); }
+  const L = document.getElementById('layers'), dock = L.classList.contains('open') && innerWidth >= MOBILE && (SYD.open || !info.classList.contains('hidden'));
+  if (document.body.classList.contains('setdock') !== dock) document.body.classList.toggle('setdock', dock);
+  if (dock){ const t = SYD.open ? 'Body' : 'Details', b = document.querySelector('#setTabs [data-rt=body]'); if (b && b.textContent !== t) b.textContent = t; } }
+document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-rt]'); if (!b) return; $('#layers').classList.toggle('open', b.dataset.rt === 'set'); });
+
+// ---------- files: a system never replaces a scenario, nor a scenario a system ----------
+async function sfsClash(p, want){ if (!(await SFS.exists(p))) return false; try { const f = JSON.parse(await SFS.read(p)); return !!f && (f.format === SCEN_FORMAT || f.format === SYD_SYSFMT) && f.format !== want; } catch(e){ return false; } }
+async function sfsClashSay(p, want){ const sys = want === SYD_SYSFMT; await scenModal({ title:sys ? 'That file is a scenario' : 'That file is a system',
+  html:`<p>${esc(scenFileName(p))} is a ${sys ? 'scenario' : 'system'}. Saving a ${sys ? 'system' : 'scenario'} over it would wipe the ${sys ? 'scenario' : 'system'}. Pick another name.</p>` }); }
+async function sfsPick(def, want, label){ for (;;){ let p = null; try { p = await SFS.T().dialog.save({ defaultPath:def, filters:[{ name:label, extensions:['json'] }] }); } catch(e){ p = null; } if (!p) return null; if (!/\.json$/i.test(p)) p += '.json';
+    if (!(await sfsClash(p, want))) return p; await sfsClashSay(p, want); } }
+
+// ---------- depth: near and far drawn apart ----------
+// Close to a 10 km station the near plane sits a kilometre or two away, and one depth buffer cannot also tell which of two parts of
+// something two million km off is in front, so Nuduron's arms broke up. The far part is drawn first, then the near part over it.
+{ const base = sysPass.render.bind(sysPass);
+  sysPass.render = (r, w, rd, dt, m) => { const n = sysCam.near, f = sysCam.far; if (!(n < 1e-5)) return base(r, w, rd, dt, m); const cuts = [n]; while (cuts[cuts.length - 1] < 1e-5) cuts.push(cuts[cuts.length - 1]*1000);   // 189 km out that is two parts; 20 m from a satellite, five
+    for (let i = cuts.length - 1; i >= 0; i--){ sysCam.near = cuts[i]; sysCam.far = i === cuts.length - 1 ? f : cuts[i + 1]*1.0002; sysCam.updateProjectionMatrix(); base(r, w, rd, dt, m); }
+    sysCam.near = n; sysCam.far = f; sysCam.updateProjectionMatrix(); }; }
+
 scenStartup();
 
 buildRefPlane(); buildGalPlane(); applyRefLabels();
@@ -13847,7 +14216,9 @@ window.DAYBREAK_MAP = { GAIA_SHELL, setGaiaShell, CLS, CLSF, applyClassFilter, c
 Object.assign(window.DAYBREAK_MAP, { SYD, sydRebuild, sydFromBuiltin, sydDerive, sydStarProps, sydMassFromR, sydHZ, sydFrost, sydChecks, sydReadouts, sydOpen, sydClose, sydStart,
   sydExportRows, SYD_COLS, SYD_KINDS, stepDesign, sysJD, sydClockSet, sydClockReset, sydCands, sydNewBody, sydDesignOf, sydHostObj, sydEdit, sydSelect, sydSpec, sydPeriod, sydHill, sydTeq });   // v1.3.0
 Object.assign(window.DAYBREAK_MAP, { sydBhR, sydBhPh, sydBhIsco, sydHwS, sydHwP, sydPairs, sydLagMu, sydGenInto, sydGenPlan, sydGenHosts, sydGiantMassFromR, sydGiantRFromM, sydRFromMass, sydPlanetMassR, sydOClusters, SYD_SOLM, sydHouData, sydCloneDesign, sydSchemaOf, SYD_LENS, sydLensStep, get sysCam(){ return sysCam; }, sydStepOrder, sydLightFor, stepSystem, sydMoonMatch, sydBuild, get J2000(){ return J2000; }, get EZ(){ return EZ; }, THREE, sydGroups, sydWarnList, sydSyncAlt });   // v1.4.0, v1.4.1
-Object.defineProperty(window.DAYBREAK_MAP, 'follow', { get:() => follow });   // v1.4.1: for the tests (Object.assign would copy the value once)
+Object.defineProperty(window.DAYBREAK_MAP, 'follow', { get:() => follow });
+Object.defineProperty(window.DAYBREAK_MAP, 'lock', { get:() => LOCK });
+Object.assign(window.DAYBREAK_MAP, { SBAR, camLock, sysContents, sydArtCol, sydFin, sydElevAuto, sydDiscAuto, sfsClash, sydDayTxt, sydMassOf, lposOf, scenMissed });   // v1.4.3   // v1.4.1: for the tests (Object.assign would copy the value once)
 function route(){ const m = location.hash.match(/#\/obj\/([a-z0-9-]+)/); if (m){ const o=objById(m[1]); if (o){ showObject(o); return true; } } return false; }
 showCatalogue();
 if (!route()){ camera.position.copy(home.pos).multiplyScalar(1.6); flyTo(home.target, home.pos, 3200); }
