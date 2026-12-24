@@ -1,6 +1,6 @@
 # Daybreak Star Map
 
-Version 1.4.4.
+Version 1.4.5.
 
 A GPU-accelerated 3D star map of the Project Daybreak universe, laid over the real Milky Way: the Human Sphere and the Covenant Sphere, their slipspace routes and a route calculator with the revised CODEN drive figures, the Halo Array and the Ark, and a field of 5,589,167 catalogue stars, each with a spectral and evolution class, with the nebulae, clusters and Local Group galaxies around them. Built by Faber and Tacitus.
 
@@ -8,7 +8,9 @@ Scenarios. The map can hold a scenario: a separate file of factions, designated 
 
 System designer. Any star can be given a system of its own: stars, planets, moons, belts, comets, Oort clouds, stations and megastructures, placed by realistic orbits or anywhere you like. Designs save in the scenario file, and the built-in systems can be copied and reverted.
 
-Version 1.4.4 fixes the system generator: rocky worlds spread out towards the frost line instead of crowding the star, asteroid belts sit in a band inside the first giant instead of filling the whole gap and no longer land on planets already there, and giants round faint red dwarfs are light enough to space out properly. Saved systems don't change, but a seed from an earlier version now gives a different system.
+Version 1.4.5 lets new stars be placed in other galaxies and at any height above or below the plane, by typing, by slider or by clicking the map. Line installations (called Line stations before) can stand on a world's surface as well as orbit it, cities can be marked as destroyed and leave a ruin on the ground, attached stations stand upright, and orbital rings no longer ask for a latitude and longitude they never used.
+
+Version 1.4.4 fixed the system generator: rocky worlds spread out towards the frost line instead of crowding the star, asteroid belts sit in a band inside the first giant instead of filling the whole gap and no longer land on planets already there, and giants round faint red dwarfs are light enough to space out properly. Saved systems don't change, but a seed from an earlier version now gives a different system.
 
 Version 1.4.3 answers a round of feedback on the system designer: time controls, a contents list and a camera lock in every system, settings as a tab beside the editor, hologram stations, wrecks, cities, glassed worlds, a rebuilt space elevator and orbital ring, planets and moons that share a centre, synchronous orbits, tidally locked moons, a set number of habitable worlds in the generator, black holes and neutron stars as new stars, a camera that comes right up to small stations, and scenarios that open far faster.
 

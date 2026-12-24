@@ -79,6 +79,8 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-ui);font
 
 #xhair{position:absolute;width:40px;height:40px;margin:-20px 0 0 -20px;pointer-events:none;opacity:.85;filter:drop-shadow(0 0 4px rgba(99,240,255,.5))}
 #xhair svg{display:block;width:40px;height:40px;fill:none;stroke:var(--accent);stroke-width:1.4}
+#nfmark{position:absolute;left:0;top:0;width:24px;height:24px;margin:-12px 0 0 -12px;pointer-events:none}
+#nfmark svg{display:block;width:24px;height:24px;fill:none}
 #xhair circle{stroke-dasharray:10 8.075}
 .ui{position:fixed;z-index:5}
 #top{top:0;left:0;right:0;height:52px;display:flex;align-items:center;gap:12px;padding:0 14px;background:linear-gradient(180deg,rgba(5,7,9,.94),rgba(5,7,9,.82));border-bottom:1px solid var(--line);backdrop-filter:blur(10px)}
@@ -362,7 +364,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-ui);font
 </style>
 
 <canvas id="gl"></canvas>
-<div id="labels"><div id="xhair" hidden><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="11.5"/><path d="M20 3v6M20 31v6M3 20h6M31 20h6"/></svg></div></div>
+<div id="labels"><div id="nfmark" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2L22 12L12 22L2 12Z" stroke="#0a0c10" stroke-width="4.5"/><path d="M12 2L22 12L12 22L2 12Z" stroke="#ffa030" stroke-width="2"/></svg></div><div id="xhair" hidden><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="11.5"/><path d="M20 3v6M20 31v6M3 20h6M31 20h6"/></svg></div></div>
 
 <div id="top" class="ui">
   <div class="brand">Daybreak Star Map <small>Human Sphere · Covenant Sphere</small></div>
@@ -794,7 +796,7 @@ body.setdock #sydi,body.setdock #info{visibility:hidden}
 <!-- d20: the About sheet -->
 <div class="ov" id="ovAbout" hidden>
  <div class="sheet narrow" role="dialog" aria-modal="true" aria-labelledby="aboutH">
-  <div class="sh"><div><h2 id="aboutH">About this map</h2><p>Version 1.4.4. What it is, and where everything came from</p></div>
+  <div class="sh"><div><h2 id="aboutH">About this map</h2><p>Version 1.4.5. What it is, and where everything came from</p></div>
    <button class="x" id="aboutX" aria-label="Close">&times;</button></div>
   <div class="sb">
 
@@ -906,7 +908,7 @@ body.setdock #sydi,body.setdock #info{visibility:hidden}
    <p>A scenario is a separate file that sits on top of the map and never changes it. Open the scenario panel with the button at the top, start a new one, and anything you add goes into that file: factions, designations and new stars. Close it and the map is exactly as it shipped.</p>
    <p>Factions come first. Give one a name, a short code and a colour. The Human Sphere and the Covenant are already there as chart factions, read-only, so you can filter and export them alongside your own.</p>
    <p>To designate a star, select it and press Designate in its panel. A Daybreak system keeps its chart name and gains a faction and a status. A catalogue star can take a name of its own as well, and keeps every designation it already had. The status is one of surveyed, claimed, outpost, colony, contested or abandoned. One faction per star, for now.</p>
-   <p>New star puts a star where the catalogues have none. Type its position in galactic X, Y and Z, in l, b and distance, or in RA, Dec and distance, or click the map and set the height with the slider. It can be a black hole, a neutron star, a pulsar or a magnetar as well as an ordinary star. It gets a DBK number, takes its colour from the class you give it, and is drawn with a ring so nobody mistakes it for a real star. If you place it on top of a real one, the map asks whether you meant that star.</p>
+   <p>New star puts a star where the catalogues have none. Type its position in galactic X, Y and Z, in l, b and distance, or in RA, Dec and distance, or click the map: the star lands at the height you're looking at, and you can type another or use the slider. That works in Andromeda and the other galaxies too, out to 10 million light years. It can be a black hole, a neutron star, a pulsar or a magnetar as well as an ordinary star. It gets a DBK number, takes its colour from the class you give it, and is drawn with a ring so nobody mistakes it for a real star. If you place it on top of a real one, the map asks whether you meant that star.</p>
    <p>Notes can be laid out. A line starting ## is a section heading and ### a sub-heading for a world or a station; a line starting - is a bullet, a blank line starts a new paragraph and **text** is bold. The toolbar over the box adds these for you, with preset sections (Overview, Worlds, History, Population, Government, Military, Economy, Forerunner sites, Human sites, Covenant sites, Points of interest), and Preview shows how the panel will read.</p>
    <p>Save writes the scenario to your save folder, which you choose the first time. Undo and redo cover every edit, and a recovery copy is kept while you work, so a crash costs you a minute at most. Export writes the systems you choose to a CSV, every catalogue designation, class, distance from Sol and height above the plane included, or a points file for Houdini.</p>
    <p>If you want your work in Daybreak, send me the scenario file.</p>
@@ -927,8 +929,8 @@ body.setdock #sydi,body.setdock #info{visibility:hidden}
    <p>Accepting a warning. Some systems break the rules on purpose. Accept greys a warning out and saves that with the system; Restore brings it back.</p>
    <p>A planet and a large moon can share a centre, as Pluto and Charon do. Pick it under Placement on the moon, and both go round the point their masses set.</p>
    <p>Moons are tidally locked unless you say otherwise, so a day lasts one orbit and the same side always faces the planet. The tick box is there for planets too.</p>
-   <p>Stations. Synchronous orbit keeps one over the same spot on the world below. Finish switches a model between a hologram and a solid one. Destroyed leaves a wreck where the station was, on the same orbit, so salvagers can find it, and the list marks it as destroyed. A space elevator hangs its station at synchronous height on its own, and moves it if the day length changes.</p>
-   <p>A city marks a place on a world's surface by latitude and longitude and turns with it. Glassed is a planet type, and a look any rocky world can take; Glow runs from fresh from the bombardment to long cooled.</p>
+   <p>Stations. Synchronous orbit keeps one over the same spot on the world below. Finish switches a model between a hologram and a solid one. Destroyed leaves a wreck where the station was, on the same orbit, so salvagers can find it, and the list marks it as destroyed. A Line installation can also stand on a world: pick On the surface under Placement, then set its latitude and longitude. An orbital ring always goes round the equator, so only its height is set. A space elevator hangs its station at synchronous height on its own, and moves it if the day length changes.</p>
+   <p>A city marks a place on a world's surface by latitude and longitude and turns with it. A destroyed one leaves a ruin on the ground, with a fainter marker so you can still find it from orbit. Glassed is a planet type, and a look any rocky world can take; Glow runs from fresh from the bombardment to long cooled.</p>
    <p>While the designer is open, clicks only pick bodies in the system you are editing. Search still finds anything.</p>
    <p>Black holes, pulsars and magnetars are in Add with the stars, and the galaxy map marks a system built round one. Dyson swarms, shells and rings are under Megastructures, and the Forerunner group has Halos, Lesser Rings, shield worlds, portals and the rest, sized from the Daybreak wiki where it gives a size and marked as constructed where it doesn't. If your scenario needs an Ark or a Dyson sphere like the one under Onyx, they're there too.</p>
    <p>Export can write a system for Houdini, and <span class="kbd">Save system as</span> writes one system to its own file, so you can send a single system without the whole scenario.</p>
@@ -10839,7 +10841,7 @@ if (sol) slipSet('From', sol);
 // remembered in localStorage 'daybreak.savedir'; a recovery copy in the app's local data folder); in a plain browser
 // files download and upload instead, and the recovery copy and the last scenario live in localStorage.
 var SCEN = null;
-const SCEN_SCHEMA = 4, SCEN_APP = '1.4.4', SCEN_FORMAT = 'daybreak-scenario';
+const SCEN_SCHEMA = 4, SCEN_APP = '1.4.5', SCEN_FORMAT = 'daybreak-scenario';
 const SCEN_STATUS = [
   ['surveyed', 'Surveyed', 'Visited and charted. Nobody holds it.'],
   ['claimed', 'Claimed', 'Claimed by the faction, with no one living there.'],
@@ -10890,7 +10892,7 @@ function scenParseRA(s){ s = String(s || '').trim(); if (!s) return NaN;
 function scenParseDec(s){ s = String(s || '').trim(); if (!s) return NaN; const neg = /^-|^−/.test(s);
   if (/[°d′'″":]/.test(s) || /^[+\-−]?\d+(\.\d+)?\s+\d/.test(s)){ const p = s.replace(/^[+\-−]/, '').replace(/[°d′'″":]/g, ' ').trim().split(/\s+/).map(Number); if (p.some(isNaN)) return NaN; const v = (p[0]||0) + (p[1]||0)/60 + (p[2]||0)/3600; return neg ? -v : v; }
   return Number(s.replace('−', '-')); }
-const scenNum = v => { const n = Number(String(v).replace('−', '-').trim()); return String(v).trim() === '' ? NaN : n; };
+const scenNum = v => { let s = String(v).replace('−', '-').trim(); if (/^[-+]?\d{1,3}(,\d{3})+(\.\d*)?$/.test(s)) s = s.replace(/,/g, ''); return s === '' ? NaN : Number(s); };   // v1.4.5: 939,000 as well as 939000
 const scenFix = (v, n) => (Math.round(v*Math.pow(10, n))/Math.pow(10, n)).toString();
 const scenLy = v => (Math.abs(v) < 10 ? v.toFixed(2) : Math.abs(v) < 1000 ? v.toFixed(1) : Math.round(v).toLocaleString('en-GB')) + ' ly';
 function scenFileName(p){ return String(p || '').split(/[\\/]/).pop(); }
@@ -11264,22 +11266,27 @@ function scenPaint(){
     if (o.scenVis) dia.push([o.pos, s, o.scenVis === 2]); });
   fill(SCEN.ring, ring); fill(SCEN.dia, dia);
 }
+const _nfv = new THREE.Vector3();
 function stepScen(){
   if (!SCEN || !SCEN.ready || !SCEN.ring) return;
   const on = SCEN.on && !sysActive;
   for (const p of [SCEN.ring, SCEN.dia, SCEN.pts]) if (p && p.visible !== on) p.visible = on;
-  const pv = on && !!SCEN.nf && SCEN.open; for (const p of [SCEN.prev, SCEN.prevLine]) if (p && p.visible !== pv) p.visible = pv;
+  const pv = on && !!SCEN.nf && SCEN.open; for (const p of [SCEN.prevLine]) if (p && p.visible !== pv) p.visible = pv;
+  const mk = document.getElementById('nfmark'); if (!mk) return; let ok = pv && !!SCEN.prevW;   // v1.4.5
+  if (ok){ const v = _nfv.copy(SCEN.prevW).sub(SHIFT).project(camera); ok = v.z < 1 && Math.abs(v.x) < 1.05 && Math.abs(v.y) < 1.05; if (ok) mk.style.transform = `translate(${((v.x + 1)/2*innerWidth).toFixed(1)}px,${((1 - v.y)/2*innerHeight).toFixed(1)}px)`; }
+  if (mk.hidden === ok) mk.hidden = !ok;
 }
 // the placement preview: a diamond at the position in the New star form and a line down to the galactic plane
 function scenPreview(pos){
-  if (!SCEN.prev){ SCEN.prev = scenMarkerPts(scenTex('dia'), 22);
-    SCEN.prevLine = new THREE.LineSegments(new THREE.BufferGeometry(), new THREE.LineDashedMaterial({ color:0xffffff, dashSize:4, gapSize:3, transparent:true, opacity:0.7, depthTest:false, depthWrite:false }));
+  if (!SCEN.prev){ SCEN.prev = scenMarkerPts(scenTex('dia'), 22); SCEN.prev.visible = false;
+    SCEN.prevLine = new THREE.LineSegments(new THREE.BufferGeometry(), new THREE.LineDashedMaterial({ color:0xffa030, dashSize:4, gapSize:3, transparent:true, opacity:1, depthTest:false, depthWrite:false }));
     SCEN.prevLine.frustumCulled = false; SCEN.prevLine.renderOrder = 9; scene.add(SCEN.prevLine); }
+  SCEN.prevW = pos ? scenWorldOf(pos[0], pos[1], pos[2]) : null;
   if (!pos){ SCEN.prev.geometry.setAttribute('position', new THREE.BufferAttribute(new Float32Array(0), 3)); SCEN.prevLine.geometry.setAttribute('position', new THREE.BufferAttribute(new Float32Array(0), 3)); return; }
-  const w = scenWorldOf(pos[0], pos[1], pos[2]);
+  const w = scenWorldOf(pos[0], pos[1], pos[2]), gx = scenGalaxyAt(w), y0 = gx ? gx.pos.y : 0, ds = Math.max(4, Math.abs(w.y - y0)/150); SCEN.prevLine.material.dashSize = ds; SCEN.prevLine.material.gapSize = ds*0.75;
   SCEN.prev.geometry.setAttribute('position', new THREE.BufferAttribute(new Float32Array([w.x, w.y, w.z]), 3));
   SCEN.prev.geometry.setAttribute('color', new THREE.BufferAttribute(new Float32Array([1, 1, 1]), 3));
-  SCEN.prevLine.geometry.setAttribute('position', new THREE.BufferAttribute(new Float32Array([w.x, w.y, w.z, w.x, 0, w.z]), 3));
+  SCEN.prevLine.geometry.setAttribute('position', new THREE.BufferAttribute(new Float32Array([w.x, w.y, w.z, w.x, y0, w.z]), 3));
   SCEN.prevLine.computeLineDistances(); SCEN.prev.geometry.computeBoundingSphere(); SCEN.prevLine.geometry.computeBoundingSphere();
 }
 // nearest catalogue point to a world position; with a class test, the nearest F, G or K main-sequence star
@@ -11348,14 +11355,26 @@ function scenFacFormHtml(){ const F = SCEN.facForm;
     ${F.err ? `<p class="serr">${esc(F.err)}</p>` : ''}
     <div class="sbtns2"><button class="btn pr" data-sc="facsave">Save faction</button><button class="btn" data-sc="faccancel">Cancel</button>${F.id ? `<button class="btn ghost" data-sc="facdel">Delete faction</button>` : ''}</div></div>`; }
 // ---- New star form ----
+// v1.4.5: a new star can go anywhere the map reaches. The limit was 200,000 ly from Sol, which shut out Andromeda and most of the satellites
+const SCEN_MAXD = 1e7, SCEN_FAR = 'That is more than 10 million ly from Sol, further out than the map goes.';
+// the galaxy a position is in, the Milky Way aside (null): the nearest by its own size, out to half as far again as its edge
+function scenGalaxyAt(w){ let best = null, bq = 1.5; for (const o of objects){ if (o.kind !== 'gal' || !(o.R > 0)) continue; const q = o.pos.distanceTo(w)/o.R; if (q < bq){ bq = q; best = o; } } return best; }
+// what the height slider covers: 1,000 ly either side of the plane, or of wherever the star is once it is past that; in another galaxy, the whole of it
+function scenZSpan(nf){ const z = scenNum(nf.mapZ), x = scenNum(nf.x), y = scenNum(nf.y), z0 = isFinite(z) ? z : 0;
+  let g = null, s = 1000, bq = 1.5; const half = o => Math.max(100, Math.round(o.R*1.5));   // a box round each galaxy, not a ball, so the slider's own ends stay inside it
+  if (isFinite(x) && isFinite(y)){ const w = scenWorldOf(x, y, z0); for (const o of objects){ if (o.kind !== 'gal' || !(o.R > 0) || Math.abs(o.pos.y - z0) > half(o) + 1) continue; const q = Math.hypot(o.pos.x - w.x, o.pos.z - w.z)/o.R; if (q < bq){ bq = q; g = o; s = half(o); } } }
+  const c = g ? Math.round(g.pos.y) : 0, b = Math.abs(z0 - c) <= s + 1 ? c : Math.round(z0);
+  return { min:b - s, max:b + s, step:Math.max(1, Math.round(s/1000)), z:z0 }; }
+function scenZSync(){ const t = document.getElementById('scenMapS'), nf = SCEN.nf; if (!t || !nf) return; const s = scenZSpan(nf); t.min = s.min; t.max = s.max; t.step = s.step; t.value = s.z; }
+function scenZShow(){ const i = document.getElementById('scenMapZ'); if (i && document.activeElement !== i) i.value = SCEN.nf.mapZ; }
 function scenNfBlank(){ const t = controls.target.clone().add(SHIFT), g = scenGalOf(t);
   return { uuid:null, point:false, name:'', faction:'', status:'', founded:'', notes:'', fictional:true, spec:5, lum:1, absMag:'4.8', magTouched:false,
-    place:'xyz', x:scenFix(g[0], 1), y:scenFix(g[1], 1), z:scenFix(g[2], 1), l:'', b:'', d:'', ra:'', dec:'', dr:'', mapZ:Math.round(g[2]), err:'' }; }
+    place:'xyz', x:scenFix(g[0], 1), y:scenFix(g[1], 1), z:scenFix(g[2], 1), l:'', b:'', d:'', ra:'', dec:'', dr:'', mapZ:Math.round(g[2]), zSet:false, err:'' }; }
 function scenNfFrom(s){ const nf = scenNfBlank(); Object.assign(nf, { uuid:s.uuid, point:!!s.point, name:s.name || '', faction:s.faction || '', status:s.status || '', founded:s.founded || '', notes:s.notes || '', fictional:s.fictional !== false,
-  spec:s.exotic ? 'x:' + s.exotic : s.spec || 5, lum:s.lum || 1, absMag:String(isFinite(s.absMag) ? s.absMag : scenDefaultAbsMag(s.spec, s.lum)), magTouched:true, x:scenFix(s.pos[0], 2), y:scenFix(s.pos[1], 2), z:scenFix(s.pos[2], 2), mapZ:Math.round(s.pos[2]) }); return nf; }
+  spec:s.exotic ? 'x:' + s.exotic : s.spec || 5, lum:s.lum || 1, absMag:String(isFinite(s.absMag) ? s.absMag : scenDefaultAbsMag(s.spec, s.lum)), magTouched:true, x:scenFix(s.pos[0], 2), y:scenFix(s.pos[1], 2), z:scenFix(s.pos[2], 2), mapZ:+scenFix(s.pos[2], 2), zSet:true }); return nf; }
 // the position the form currently describes, from whichever tab is active
 function scenNfPos(nf){
-  if (nf.place === 'xyz' || nf.place === 'map'){ const v = [scenNum(nf.x), scenNum(nf.y), nf.place === 'map' ? +nf.mapZ : scenNum(nf.z)]; return v.every(isFinite) ? v : null; }
+  if (nf.place === 'xyz' || nf.place === 'map'){ const v = [scenNum(nf.x), scenNum(nf.y), nf.place === 'map' ? scenNum(nf.mapZ) : scenNum(nf.z)]; return v.every(isFinite) ? v : null; }
   if (nf.place === 'lbd'){ const l = scenNum(nf.l), b = scenNum(nf.b), d = scenNum(nf.d); return [l, b, d].every(isFinite) && d >= 0 && Math.abs(b) <= 90 ? scenXYZofLB(l, b, d) : null; }
   if (nf.place === 'radec'){ const a = scenParseRA(nf.ra), de = scenParseDec(nf.dec), d = scenNum(nf.dr); if (![a, de, d].every(isFinite) || d < 0 || Math.abs(de) > 90) return null;
     const [l, b] = eqToGal(a, de); return scenXYZofLB(l, b, d); }
@@ -11363,16 +11382,16 @@ function scenNfPos(nf){
 }
 // switching tabs carries the position across
 function scenNfSync(nf, pos){ if (!pos) return; const [X, Y, Z] = pos, [l, b, d] = scenLB(X, Y, Z), [a, de] = scenGalToEq(l, b);
-  nf.x = scenFix(X, 2); nf.y = scenFix(Y, 2); nf.z = scenFix(Z, 2); nf.mapZ = Math.round(Z); nf.l = scenFix(l, 4); nf.b = scenFix(b, 4); nf.d = scenFix(d, 2); nf.ra = scenFix(a, 5); nf.dec = scenFix(de, 5); nf.dr = scenFix(d, 2); }
+  nf.x = scenFix(X, 2); nf.y = scenFix(Y, 2); nf.z = scenFix(Z, 2); nf.mapZ = +scenFix(Z, 2); const nd = Math.max(4, Math.min(9, Math.ceil(Math.log10(Math.max(1, d))) + 1)); nf.l = scenFix(l, nd); nf.b = scenFix(b, nd); nf.d = scenFix(d, 2); nf.ra = scenFix(a, Math.max(5, nd)); nf.dec = scenFix(de, Math.max(5, nd)); nf.dr = scenFix(d, 2); }
 function scenNfHtml(){ const nf = SCEN.nf, P = nf.place, tab = (k, t) => `<button class="${P === k ? 'on' : ''}" data-sc="nftab" data-tab="${k}">${t}</button>`;
   const fld = (k, lab, ph) => `<label class="sl">${lab}</label><input type="text" data-nf="${k}" value="${esc(nf[k])}"${ph ? ` placeholder="${esc(ph)}"` : ''}>`;
   let pl = '';
   if (P === 'xyz') pl = fld('x', 'X (towards the core), ly') + fld('y', 'Y (towards galactic rotation), ly') + fld('z', 'Z (above the plane), ly') + `<p class="shint">The map's chart coordinates use the same X and Y, so a position read off a chart goes straight in.</p>`;
   if (P === 'lbd') pl = fld('l', 'Longitude l (°)') + fld('b', 'Latitude b (°)') + fld('d', 'Distance (ly)');
   if (P === 'radec') pl = fld('ra', 'RA (° or h m s)', '83.82 or 5 35 17') + fld('dec', 'Dec (° or ° ′ ″)', '-5.39 or -5 23 28') + fld('dr', 'Distance (ly)');
-  if (P === 'map') pl = `<p class="shint">Click the map to set the position on the plane. The Z slider sets the height; the drop line shows where it meets the plane.</p>`
-    + `<label class="sl">Height above the plane <span id="scenMapZv">${nf.mapZ}</span> ly</label><input type="range" data-nf="mapZ" min="-1000" max="1000" step="1" value="${nf.mapZ}">`
-    + `<button class="ibtn" data-sc="placehere" title="Use the point the view is centred on">Place here</button>`;
+  if (P === 'map'){ const s = scenZSpan(nf); pl = `<p class="shint">Click the map to set the position. The star lands at the height you're looking at; change it here, by typing or with the slider, and later clicks keep it. The drop line runs to the plane, or in another galaxy to the height of its centre.</p>`
+    + `<label class="sl" for="scenMapZ">Height above the plane (ly)</label><input type="text" data-nf="mapZ" id="scenMapZ" value="${esc(nf.mapZ)}" title="Measured from the Milky Way's plane. Negative is below."><input type="range" data-nf="mapS" id="scenMapS" min="${s.min}" max="${s.max}" step="${s.step}" value="${s.z}" aria-label="Height above the plane">`
+    + `<button class="ibtn" data-sc="placehere" title="Use the point the view is centred on, height included">Place here</button>`; }
   return `<div class="sform sbox"><div class="sfh">${nf.uuid ? 'Edit ' + esc((SCEN.doc.customStars.find(s => s.uuid === nf.uuid) || {}).dbk || '') : 'New star'}</div>
     ${fld('name', 'Name')}
     <label class="sl">Kind</label><div class="stabs"><button class="${nf.point ? '' : 'on'}" data-sc="nfkind" data-k="star">Star</button><button class="${nf.point ? 'on' : ''}" data-sc="nfkind" data-k="point">Empty point</button></div>${nf.point ? '<p class="shint">For a system with no catalogue star: a rogue planet, a lone station, a black hole later on.</p>' : ''}
@@ -11393,11 +11412,12 @@ function scenNfHtml(){ const nf = SCEN.nf, P = nf.place, tab = (k, t) => `<butto
     ${nf.err ? `<p class="serr">${esc(nf.err)}</p>` : ''}
     <div class="sbtns2"><button class="btn pr" data-sc="nfsave">${nf.uuid ? 'Save changes' : 'Add star'}</button><button class="btn" data-sc="nfcancel">Cancel</button>${nf.uuid ? `<button class="btn ghost" data-sc="nfdel">Delete star</button>` : ''}</div></div>`; }
 function scenNfUpdate(){
-  const nf = SCEN.nf; if (!nf) return; const pos = scenNfPos(nf); SCEN.placing = nf.place === 'map' && SCEN.open;
+  const nf = SCEN.nf; if (!nf) return; const pos = scenNfPos(nf); clearTimeout(SCEN.nearT); SCEN.placing = nf.place === 'map' && SCEN.open;
   scenPreview(pos); const rd = document.getElementById('scenRead'), nr = document.getElementById('scenNear'); if (!rd) return;
   if (!pos){ rd.textContent = 'Enter a position.'; if (nr) nr.innerHTML = ''; return; }
-  const d = Math.hypot(pos[0], pos[1], pos[2]), z = pos[2];
-  const base = `${scenLy(d)} from Sol · ${scenLy(Math.abs(z))} ${z >= 0 ? 'above' : 'below'} the plane`;
+  const d = Math.hypot(pos[0], pos[1], pos[2]), z = pos[2], wp = scenWorldOf(pos[0], pos[1], pos[2]), gx = scenGalaxyAt(wp);
+  if (d > SCEN_MAXD){ rd.textContent = SCEN_FAR; if (nr) nr.innerHTML = ''; return; }
+  const base = `${scenLy(d)} from Sol · ${scenLy(Math.abs(z))} ${z >= 0 ? 'above' : 'below'} the plane` + (gx ? ` · ${scenLy(gx.pos.distanceTo(wp))} from the centre of ${gx.name}` : '');
   rd.textContent = base + ' · nearest catalogue star …';
   clearTimeout(SCEN.nearT); SCEN.nearT = setTimeout(() => {
     const w = scenWorldOf(pos[0], pos[1], pos[2]), n = scenNearest(w, 200, false); SCEN.near = n;
@@ -11410,13 +11430,18 @@ function scenPlaceClick(e){
   const nf = SCEN.nf; if (!nf) return;
   const r = canvas.getBoundingClientRect(), v = new THREE.Vector2((e.clientX - r.left)/r.width*2 - 1, -(e.clientY - r.top)/r.height*2 + 1);
   const rc = new THREE.Raycaster(); rc.setFromCamera(v, camera); const o = rc.ray.origin.clone().add(SHIFT), dir = rc.ray.direction;
-  if (Math.abs(dir.y) < 1e-6) return; const t = -o.y/dir.y; if (t <= 0) return; const p = o.add(dir.multiplyScalar(t)), g = scenGalOf(p);
-  nf.x = scenFix(g[0], 1); nf.y = scenFix(g[1], 1); SCEN.keepNear = false; scenNfUpdate();
+  // v1.4.5: the click lands on the level the star is at, not on the Milky Way's plane. Until a height is set that is the level of the view's
+  // centre, and it is again if the view has since moved right away from the height set (from Sol to Andromeda, say)
+  const vy = controls.target.y + SHIFT.y, rng = camera.position.distanceTo(controls.target), z0 = scenNum(nf.mapZ), keep = nf.zSet && isFinite(z0) && Math.abs(z0 - vy) <= rng*2, z = keep ? z0 : vy;
+  // where the line of sight can't reach the height set (it is above the camera, say), the click gives X and Y at the view's own level and the height stays
+  const far = Math.max(rng*200, 2000), hit = y => { const t = Math.abs(dir.y) < 1e-6 ? -1 : (y - o.y)/dir.y; return t > 0 && t < far ? scenGalOf(o.clone().addScaledVector(dir, t)) : null; }, g = hit(z) || (keep ? hit(vy) : null);
+  if (!g || Math.hypot(g[0], g[1], z) > SCEN_MAXD){ const rd = document.getElementById('scenRead'); clearTimeout(SCEN.nearT); if (rd) rd.textContent = 'That click misses the level the star goes on. Look at the spot from further above or below and click again.'; return; }
+  nf.x = scenFix(g[0], 1); nf.y = scenFix(g[1], 1); if (!keep) nf.mapZ = +scenFix(z, Math.abs(z) < 10000 ? 1 : 0); nf.zSet = true; SCEN.keepNear = false; scenZShow(); scenZSync(); scenNfUpdate();
 }
 function scenNfSave(){
   const nf = SCEN.nf, pos = scenNfPos(nf);
   if (!nf.name.trim()){ nf.err = 'A new star needs a name.'; renderScenPanel(); return; }
-  if (!pos || Math.hypot(...pos) > 200000){ nf.err = 'Enter a position.'; renderScenPanel(); return; }
+  if (!pos || Math.hypot(...pos) > SCEN_MAXD){ nf.err = pos ? SCEN_FAR : 'Enter a position.'; renderScenPanel(); return; }
   const M = scenNum(nf.absMag), rec = { point:!!nf.point, name:nf.name.trim(), faction:nf.faction || null, status:nf.status || null, founded:nf.founded.trim(), notes:nf.notes.trim(), fictional:!!nf.fictional,
     spec:scenExoOf(nf.spec) ? 0 : +nf.spec, lum:scenExoOf(nf.spec) ? 0 : +nf.lum, exotic:nf.point ? undefined : scenExoOf(nf.spec) || undefined, absMag:isFinite(M) ? M : scenDefaultAbsMag(+nf.spec, +nf.lum, scenExoOf(nf.spec)), pos:pos.map(v => Math.round(v*1000)/1000) };
   const uuid = nf.uuid; SCEN.nf = null; SCEN.placing = false; SCEN.snapMsg = ''; scenPreview(null);
@@ -11460,7 +11485,7 @@ $('#scenBody').addEventListener('click', async e => {
   if (a === 'nfnew'){ SCEN.nf = scenNfBlank(); SCEN.keepNear = false; SCEN.snapMsg = ''; return renderScenPanel(); }
   if (a === 'nfkind'){ SCEN.nf.point = b.dataset.k === 'point'; return renderScenPanel(); }
   if (a === 'nftab'){ const nf = SCEN.nf; scenNfSync(nf, scenNfPos(nf)); nf.place = b.dataset.tab; return renderScenPanel(); }
-  if (a === 'placehere'){ const g = scenGalOf(controls.target.clone().add(SHIFT)); SCEN.nf.x = scenFix(g[0], 1); SCEN.nf.y = scenFix(g[1], 1); return scenNfUpdate(); }
+  if (a === 'placehere'){ const g = scenGalOf(controls.target.clone().add(SHIFT)); const nf = SCEN.nf; nf.x = scenFix(g[0], 1); nf.y = scenFix(g[1], 1); nf.mapZ = +scenFix(g[2], 1); nf.zSet = true; SCEN.keepNear = false; scenZShow(); scenZSync(); return scenNfUpdate(); }
   if (a === 'nfsave') return scenNfSave(); if (a === 'nfcancel'){ SCEN.nf = null; SCEN.placing = false; SCEN.snapMsg = ''; scenPreview(null); return renderScenPanel(); }
   if (a === 'nfdel') return scenNfDelete(SCEN.nf.uuid);
   if (a === 'nearkeep'){ SCEN.keepNear = true; const n = document.getElementById('scenNear'); if (n) n.innerHTML = ''; return; }
@@ -11475,15 +11500,15 @@ $('#scenBody').addEventListener('input', e => {
   const t = e.target, val = t.type === 'checkbox' ? t.checked : t.value;
   if (t.dataset.ff && SCEN.facForm){ SCEN.facForm[t.dataset.ff] = val; return; }
   if (t.dataset.nf && SCEN.nf){ const nf = SCEN.nf, k = t.dataset.nf; nf[k] = val; nf.err = '';
-    if (k === 'mapZ'){ const z = document.getElementById('scenMapZv'); if (z) z.textContent = val; }
+    if (k === 'mapS'){ nf.mapZ = +val; nf.zSet = true; const z = document.getElementById('scenMapZ'); if (z) z.value = val; } if (k === 'mapZ'){ nf.zSet = true; scenZSync(); }
     if (k === 'spec'){ const lb = document.getElementById('scenLumBox'); if (lb) lb.style.display = scenExoOf(nf.spec) ? 'none' : ''; }
     if ((k === 'spec' || k === 'lum') && !nf.magTouched){ nf.absMag = String(scenDefaultAbsMag(+nf.spec, +nf.lum, scenExoOf(nf.spec))); const m = $('#scenBody [data-nf="absMag"]'); if (m) m.value = nf.absMag; }
     if (k === 'absMag') nf.magTouched = true;
-    if (['x','y','z','l','b','d','ra','dec','dr','mapZ'].includes(k)){ SCEN.keepNear = false; scenNfUpdate(); } }
+    if (['x','y','z','l','b','d','ra','dec','dr','mapZ','mapS'].includes(k)){ SCEN.keepNear = false; scenNfUpdate(); } }
 });
 $('#scenBody').addEventListener('change', e => {
   const t = e.target;
-  if (t.dataset.sc === 'show'){ SCEN.on = t.checked; return; }
+  if (t.dataset.sc === 'show'){ SCEN.on = t.checked; return; } if (t.dataset.nf === 'mapS'){ scenZSync(); return; }
   if (t.dataset.dd && SCEN.doc){ const k = t.dataset.dd, v = k === 'name' ? (t.value.trim() || 'Untitled scenario') : t.value.trim(); if ((SCEN.doc[k] || '') === v) return; scenEdit(doc => { doc[k] = v; }); if (k === 'author') lsSet('daybreak.author', v); }
 });
 $('#scenClose').onclick = () => setScen(false);
@@ -12323,6 +12348,8 @@ function sydDispose(s){
   if (s.shell){ scene.remove(s.shell); s.shell.geometry.dispose(); s.shell.material.dispose(); }
 }
 const SYD_UNIT = new THREE.SphereGeometry(1, 64, 40); SYD_UNIT.userData.shared = true;
+// v1.4.5: a rounder globe for a world with something standing on it, within 250 m of true at Earth's size (the usual one is up to 12 km out)
+let SYD_FINE = null; const sydFineGlobe = () => { if (!SYD_FINE){ SYD_FINE = new THREE.SphereGeometry(1, 512, 256); SYD_FINE.userData.shared = true; } return SYD_FINE; };
 function sydBuild(D){
   sydMassFix(D);   // v1.4.2: designs saved before 1.4.2
   sydDerive143(D);
@@ -12370,7 +12397,7 @@ function sydBuild(D){
     const el = document.createElement('div'); el.className = 'lab dbody'; el.innerHTML = esc(o.name) + (sub ? `<span class="sub">${esc(sub)}</span>` : ''); el.style.display = 'none'; labelRoot.appendChild(el);
     const L = { o, el, cls:'dbody', vis:0 }; labelled.push(L); s.labels.push(L); }
   LORD.n = -1; sydSharedBuild(s);
-  sydShell(s); sydPostBuild(s);
+  sydShell(s); sydPostBuild(s); for (const o of s.bodies) if (sydGround(o.def) && o.parent && o.parent.mesh && o.parent.mesh.geometry === SYD_UNIT) o.parent.mesh.geometry = sydFineGlobe();
   stepDesign(s, sysJD(), 0);
   return s;
 }
@@ -12620,7 +12647,7 @@ function sydMakeVisual(s, o){
   } else if (c === 'belt'){ const p = sydBelt(s, o); s.group.add(p); o.pts = p;
   } else if (c === 'art'){ const g = sydArtModel(o); if (sydWrecked(b)) sydWreck(o, g, Math.max(0.001, +b.phys.S || 1)/AU_KM);
     if (sydSchem() && b.kind !== 'oring') for (const q of g.userData.parts || [g]) q.scale.setScalar(Math.max(1, (o.parent ? (o.parent.Rs || 0.05)*0.25 : 0.03)/Math.max(1e-12, (+b.phys.S || 1)/AU_KM)));
-    if (b.kind === 'elevator' || sydK(b).attachUp) o.attach = g;
+    if (b.kind === 'elevator' || sydK(b).attachUp || (b.place.mode === 'attached' && b.kind !== 'oring')) o.attach = g;   // v1.4.5: anything attached stands upright
     if (b.kind === 'oring'){ s.group.add(g); o.ringFollow = g; } else o.grp.add(g);
   } else if (c === 'halo' && o.parent){
     const P = b.phys, rg = P.destroyed ? haloRingModel(10000, 318, { segments:36, gap:0.22, missing:[2,3,4,9,10,15,16,17,18,24,25,29,30,31], debris:1400 }) : haloRingModel(10000, 318, {});
@@ -12715,7 +12742,7 @@ function stepSyd(){
 const sydLabelShow = o => sysActive && o.sys === activeSys && !o.hidden && (() => { const d = camD(o.pos), dAU = d*AU_PER_LY;
   if (d < o.R/LY_KM*3) return false; if (o.star) return dAU > 0.02*10 || o.sys.bodies.length === 1;
   if (o.belt){ const r1 = +o.def.phys.r1 || 1, f = !o.parent || o.parent.cat === 'star' ? 1 : (o.parent.Rs || 0.05)/Math.max(1e-12, o.parent.R/AU_KM); return dAU < r1*f*(sydSchem() ? 6 : 25); }
-  if (o.def.kind === 'city' && o.attachDir && o.parent){ _sv.copy(sysCam.position).sub(o.posAU); if (_sv.dot(o.attachDir) < 0 || dAU > o.parent.Rs*60) return false; }   // v1.4.3: not through the world
+  if (sydGround(o.def) && o.attachDir && o.parent){ _sv.copy(sysCam.position).sub(o.posAU); if (_sv.dot(o.attachDir) < 0 || dAU > o.parent.Rs*60) return false; }   // v1.4.3: not through the world
   if (o.parent && o.parent.cat !== 'star'){ const far = Math.max(...o.parent.kids.map(k => k.posAU.distanceTo(o.parent.posAU))); return dAU < far*40; }
   return dAU < Math.max(20, o.posAU.length()*45); })();
 
@@ -12910,8 +12937,8 @@ function sydRenderInsp(){
       + `<label class="schk2" title="Orbits the wrong way round."><input type="checkbox" data-yc="place.retro"${pl.retro ? ' checked' : ''}> Retrograde</label>`
       + sydNum(b, 'place.P', 'Period', 'Worked out from the masses. Type a value to fix it.', { comp:'From the masses' }); }
   if (pl.mode === 'free') h += sydNum(b, 'place.x', 'X') + sydNum(b, 'place.y', 'Y') + sydNum(b, 'place.z', 'Z') + `<p class="shint">Fixed in place. No orbit, no physics.</p>`;
-  if (pl.mode === 'attached') h += sydNum(b, 'place.lat', 'Latitude', null, { dim:null, suffix:'°' }) + sydNum(b, 'place.lon', 'Longitude', null, { dim:null, suffix:'°' }) + sydNum(b, 'place.h', b.kind === 'elevator' ? 'Counterweight height' : 'Height', null, { dim:null, suffix:'km', comp:b.kind === 'elevator' ? 'From the day length' : null })
-    + (b.kind === 'elevator' ? `<p class="shint">The station hangs at synchronous height on its own, and moves if the day length changes.</p>` : `<p class="shint">Moves with the body: for elevators, orbital rings, cities and surface stations.</p>`);
+  if (pl.mode === 'attached') h += (b.kind === 'oring' ? '' : sydNum(b, 'place.lat', 'Latitude', null, { dim:null, suffix:'°' }) + sydNum(b, 'place.lon', 'Longitude', null, { dim:null, suffix:'°' })) + sydNum(b, 'place.h', b.kind === 'elevator' ? 'Counterweight height' : 'Height', null, { dim:null, suffix:'km', comp:b.kind === 'elevator' ? 'From the day length' : null })
+    + (b.kind === 'elevator' ? `<p class="shint">The station hangs at synchronous height on its own, and moves if the day length changes.</p>` : b.kind === 'oring' ? `<p class="shint">Goes right round the equator and turns with the world, so only its height is set.</p>` : `<p class="shint">${sydGround(b) ? 'Stands on the ground and turns with the world.' : 'Turns with the world, over the same spot.'}</p>`);
   h += `</div>`;
   // physical
   h += `<div class="grp">Physical</div><div class="sform">`;
@@ -13095,7 +13122,10 @@ document.addEventListener('change', e => {
         if (v === 'orbit' && !(+x.place.a > 0)) Object.assign(x.place, { a:1, e:0, i:0, node:0, argp:0, phase:0 });
         if (v === 'free' && x.place.x == null){ const o = SYD.sys.bodies.find(q => q.def.uuid === x.uuid), p = o && o.parent ? o.parent.posAU : new THREE.Vector3(), d = o ? o.posAU.clone().sub(p) : new THREE.Vector3(1, 0, 0), F = o ? o.frame : FLAT_BASIS;
           Object.assign(x.place, { x:+d.dot(F.X).toPrecision(6), y:+d.dot(F.Y).toPrecision(6), z:+d.dot(F.Z).toPrecision(6) }); }
-        if (v === 'attached'){ x.place.lat = x.place.lat || 0; x.place.lon = x.place.lon || 0; x.place.h = x.place.h || 1000; if (!x.parent){ const c = X.bodies.find(q => sydIsCentre(q)); x.parent = c ? c.uuid : null; } } return; }
+        if (v === 'attached' && x.kind === 'linestation'){ const ok = q => q && ['planet', 'moon'].includes(sydCat(q)) && !sydK(q).giant, p = sydBodyOf(X, x.parent), w = ok(p) ? p : X.bodies.find(q => ok(q) && p && q.parent === p.uuid) || X.bodies.find(ok);
+          if (!w){ x.place.mode = 'orbit'; SYD.err = 'Add a rocky planet or a moon for it to stand on first.'; return; } x.parent = w.uuid; if (x.place.lat == null) x.place.lat = 15; if (x.place.lon == null) x.place.lon = 0; if (x.place.h == null) x.place.h = 0; return; }
+        if (v === 'attached' && sydK(x).attachUp && x.place.h == null) x.place.h = 0;
+        if (v === 'attached'){ x.place.lat = x.place.lat || 0; x.place.lon = x.place.lon || 0; x.place.h = x.place.h == null ? 1000 : x.place.h; if (!x.parent){ const c = X.bodies.find(q => sydIsCentre(q)); x.parent = c ? c.uuid : null; } } return; }
       if (sydSelB(X, x, path, v)) return;
       const ks = path.split('.'); x[ks[0]][ks[1]] = /^(phys\.sud)$/.test(path) ? +v : v;
       if (path === 'phys.sud'){ delete x.over.c1; delete x.over.c2; } });
@@ -13161,7 +13191,7 @@ function sydExportRows(scope){
         pl.mode === 'orbit' ? (pl.retro ? 1 : 0) : '', pl.mode === 'orbit' ? n(pl.P) : '', K.cat === 'art' ? n(P.S) : n(P.R), n(P.M), K.cat === 'star' ? n(P.teff) : '', K.cat === 'star' ? n(P.lum) : '',
         K.cat === 'star' ? P.spec || '' : '', n(P.rot), n(P.tilt), n(P.A), r.teq ? Math.round(r.teq) : '', r.hz || '', pl.mode === 'free' ? n(pl.x) : '', pl.mode === 'free' ? n(pl.y) : '', pl.mode === 'free' ? n(pl.z) : '',
         (b.look && b.look.preset) || K.look || '', b.notes || '', D.author || '',
-        ['planet', 'moon'].includes(K.cat) ? (P.locked ? 1 : 0) : '', K.cat === 'art' || K.cat === 'halo' ? (P.destroyed ? 1 : 0) : '', pl.mode === 'attached' ? n(pl.lat) : '', pl.mode === 'attached' ? n(pl.lon) : '']); } }
+        ['planet', 'moon'].includes(K.cat) ? (P.locked ? 1 : 0) : '', K.cat === 'art' || K.cat === 'halo' ? (P.destroyed ? 1 : 0) : '', pl.mode === 'attached' && b.kind !== 'oring' ? n(pl.lat) : '', pl.mode === 'attached' && b.kind !== 'oring' ? n(pl.lon) : '']); } }
   return rows; }
 const SYD_COLS = ['system','host','body','kind','parent','placement','a','a_unit','e','i_deg','node_deg','argp_deg','phase_deg','retrograde','period_days','radius_km','mass_earth','temp_k','luminosity_sun',
   'spectral_type','rotation_h','axial_tilt_deg','albedo','eq_temp_k','hz_status','free_x_au','free_y_au','free_z_au','look_preset','notes','scenario_author','tidally_locked','destroyed','surface_lat','surface_lon'];
@@ -13231,7 +13261,7 @@ Object.assign(SYD_KINDS, {
   orrery:{ g:'fore', cat:'art', n:'Orrery habitat', tip:'A large habitat on a tuned orbit, as at Nuduron.', S:2000, fore:true, cons:true, wiki:'Nuduron' },
   fring:{ g:'rings', cat:'ring', n:'Artificial rings', tip:'Thin metallic bands round any body.', c1:'#b9c4cc', fore:true, wiki:'Nuduron' },
   portal:{ g:'fore', cat:'art', n:'Slipspace portal', tip:'A 117 km portal disc on a world\'s surface.', S:117, attach:true, attachUp:true, fore:true, wiki:'Kenyan Excession' },
-  linestation:{ g:'fore', cat:'art', n:'Line station', tip:'One station of the Jat-Krula defences.', S:5, fore:true, cons:true, wiki:'Jat-Krula' },
+  linestation:{ g:'fore', cat:'art', n:'Line installation', tip:'One installation of the Jat-Krula defences, in orbit or on a world\'s surface.', S:5, fore:true, cons:true, wiki:'Jat-Krula' },
   fdebris:{ g:'fore', cat:'belt', n:'Ring debris', tip:'What is left of a destroyed ring.', r0:2, r1:4, h:0.05, es:0, is:0.5, pts:3000, c1:'#9fd8ea', fore:true, wiki:'Soell' }
 });
 SYD_KINDS.halo.g = 'fore';
@@ -13392,7 +13422,7 @@ function sydModesFor(D, b, c){
     m.push(['free', 'Free position']); return m; }
   if (c === 'halo') return b.place.mode === 'halo' ? null : [['lagrange', 'At a Lagrange point'], ['orbit', 'Orbit']];
   if (c === 'belt' && !sydK(b).cloud && !sydK(b).flare) return [['belt', 'Belt'], ['lagrange', 'At Lagrange points']];   // v1.4.1: trojan swarms
-  if (['planet', 'moon', 'comet', 'art'].includes(c)){ const m = [['orbit', 'Orbit'], ['free', 'Free position'], ['attached', 'Attached to a body'], ['lagrange', 'At a Lagrange point']];
+  if (['planet', 'moon', 'comet', 'art'].includes(c)){ const m = [['orbit', 'Orbit'], ['free', 'Free position'], ['attached', 'Attached to a body'], ['lagrange', 'At a Lagrange point']]; if (b.kind === 'linestation') m.splice(1, 0, ...m.splice(2, 1).map(x => [x[0], 'On the surface']));
     if (canCentre || b.place.mode === 'centre') m.unshift(['centre', 'At the system centre']);
     if (sydCanShare(D, b)) m.splice(m.findIndex(x => x[0] === 'orbit') + 1, 0, ['shared', 'Shares a centre with ' + nm(sydParentOf(D, b))]); return m; }   // v1.4.3
   return null; }
@@ -13604,6 +13634,14 @@ function sydArtModelB(o, g, S, mat, mat2, add){
     add(new THREE.TorusGeometry(S/2, S*0.01, 6, 96), Ln, x => { x.rotation.x = Math.PI/2; });
     for (let i = 0; i < 8; i++) add(new THREE.BoxGeometry(S*0.42, S*0.012, S*0.035), F, x => { const t = i/8*Math.PI*2; x.position.set(Math.cos(t)*S*0.68, S*0.05, Math.sin(t)*S*0.68); x.rotation.set(0, -t, 0.18); });
     return true; }
+  if (k === 'linestation' && sydGround(o.def)){ // v1.4.5: the ground version: a low stepped complex, a spire over its middle and four pylons. Our own design. The footing goes below ground
+    const oct = (r0, r1, hh, y) => add(new THREE.CylinderGeometry(S*r0, S*r1, S*hh, 8), F, x => { x.position.y = S*y; });
+    oct(0.50, 0.50, 0.16, -0.04); oct(0.31, 0.38, 0.08, 0.08); oct(0.15, 0.22, 0.10, 0.17);
+    for (let i = 0; i < 4; i++){ const t = (i + 0.5)*Math.PI/2; add(new THREE.BoxGeometry(S*0.05, S*0.34, S*0.10), F, x => { x.position.set(Math.cos(t)*S*0.42, S*0.18, Math.sin(t)*S*0.42); x.rotation.set(0, -t, 0.22); });
+      add(new THREE.BoxGeometry(S*0.30, S*0.035, S*0.07), F, x => { const u = i*Math.PI/2; x.position.set(Math.cos(u)*S*0.40, S*0.055, Math.sin(u)*S*0.40); x.rotation.y = -u; }); }
+    add(new THREE.OctahedronGeometry(S*0.5), F, x => { x.scale.set(0.13, 0.86, 0.13); x.position.y = S*0.74; x.userData.spire = true; });
+    add(new THREE.TorusGeometry(S*0.20, S*0.008, 6, 64), Ln, x => { x.rotation.x = Math.PI/2; x.position.y = S*0.31; });
+    const d = sydDot(C, 7, 0.9); d.position.y = S*1.17; g.add(d); return true; }
   if (k === 'linestation'){ add(new THREE.OctahedronGeometry(S/2), F, x => { x.scale.set(0.6, 1.6, 0.6); });
     for (let i = 0; i < 4; i++) add(new THREE.BoxGeometry(S*0.9, S*0.03, S*0.12), F, x => { x.rotation.y = i*Math.PI/4; });
     add(new THREE.TorusGeometry(S*0.42, S*0.012, 6, 64), Ln, x => { x.rotation.x = Math.PI/2; });
@@ -13978,6 +14016,8 @@ const sydFin = b => (b.look && b.look.fin) || 'holo';
 function sydArtCol(b){ const c = String((b.look && b.look.c1) || ''), d = c.toLowerCase(); if (b.over && b.over.c1 && c) return c;
   if (SYD_KINDS[b.kind].c1) return c || SYD_KINDS[b.kind].c1; return !d || d === SYD_SOLID || d === SYD_HOLO ? (sydFin(b) === 'holo' ? SYD_HOLO : SYD_SOLID) : c; }
 const sydWrecked = b => !!(b && b.phys && b.phys.destroyed && ['art', 'halo'].includes(sydCat(b)));
+// v1.4.5: standing on a world, not hung above it: cities, portals, and anything attached no higher than its own size
+const sydGround = b => !!b && !!b.place && b.place.mode === 'attached' && sydCat(b) === 'art' && b.kind !== 'oring' && b.kind !== 'elevator' && (+b.place.h || 0) <= (+b.phys.S || 1);
 const sydKindTxt = b => sydK(b).n + (sydWrecked(b) ? ', destroyed' : '');
 const sydPxK = () => 2*Math.tan(sysCam.fov*D2R/2)/Math.max(1, innerHeight);   // AU per screen pixel, per AU of distance
 
@@ -14060,17 +14100,17 @@ function sydWreckMat(o, S, seed, col, holo){
         float f = pow(1.0 - abs(dot(normalize(vN), normalize(-vP))), 1.7); vec3 c = uH > 0.5 ? uC*(0.07 + 0.36*f)*(0.5 + 0.5*char1) : uC*(0.15 + 0.85*char1)*(0.08 + 0.92*max(0.0, dot(normalize(gl_FrontFacing ? vW : -vW), normalize(uL))));
         gl_FragColor = vec4(c + (uH > 0.5 ? uC*0.55 : vec3(1.0, 0.42, 0.12)*0.5)*edge, 1.0); }` }); }
 // S: the size the cloud is scaled to. ringR: spread along an orbital ring rather than round a point
-function sydDebris(S, seed, col, ringR, holo, o){
+function sydDebris(S, seed, col, ringR, holo, o, gnd){   // gnd: spread over the ground instead of round a point
   const g = new THREE.Group(), r = sydRng(seed + 11), gs = () => (r() + r() + r() + r() - 2)/1.1547, base = new THREE.Color(col).lerp(new THREE.Color('#c9b48f'), holo ? 0.25 : 0.65);
-  const at = k => { if (!ringR) return new THREE.Vector3(gs()*S*0.75*k, gs()*S*0.34*k, gs()*S*0.75*k); const t = r()*2*Math.PI, d = ringR + gs()*S*k; return new THREE.Vector3(d*Math.cos(t), gs()*S*0.6*k, d*Math.sin(t)); };
+  const at = k => { if (gnd){ const t = r()*2*Math.PI, d = S*0.85*k*Math.pow(r(), 0.7); return new THREE.Vector3(d*Math.cos(t), 0, d*Math.sin(t)); } if (!ringR) return new THREE.Vector3(gs()*S*0.75*k, gs()*S*0.34*k, gs()*S*0.75*k); const t = r()*2*Math.PI, d = ringR + gs()*S*k; return new THREE.Vector3(d*Math.cos(t), gs()*S*0.6*k, d*Math.sin(t)); };
   // loose pieces, one geometry
   { const pos = [], nor = [], N = ringR ? 260 : 90, m = new THREE.Matrix4(), e = new THREE.Euler(); for (let i = 0; i < N; i++){ const s = S*(ringR ? 0.10 : 0.02)*Math.pow(r(), 2.2) + S*0.006, q = i % 3 ? new THREE.TetrahedronGeometry(s) : new THREE.BoxGeometry(s*2.4, s*0.4, s).toNonIndexed(); const p = at(1);
-      m.makeRotationFromEuler(e.set(r()*6.28, r()*6.28, r()*6.28)); m.setPosition(p); q.applyMatrix4(m); q.computeVertexNormals(); pos.push(...q.attributes.position.array); nor.push(...q.attributes.normal.array); q.dispose(); }
+      m.makeRotationFromEuler(e.set(r()*6.28, r()*6.28, r()*6.28)); if (gnd) p.y = s*0.35; m.setPosition(p); q.applyMatrix4(m); q.computeVertexNormals(); pos.push(...q.attributes.position.array); nor.push(...q.attributes.normal.array); q.dispose(); }
     const G = new THREE.BufferGeometry(); G.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); G.setAttribute('normal', new THREE.Float32BufferAttribute(nor, 3));
     const M = new THREE.Mesh(G, holo ? sydHoloMat(col, 1.6) : new THREE.MeshLambertMaterial({ color:new THREE.Color(col).multiplyScalar(0.6), emissive:0x0c0a08, side:THREE.DoubleSide })); M.frustumCulled = false; g.add(M); }
   // the cloud: big soft puffs and small bright glints. Seen from far off it draws in to one faint patch, not a white blob
   const n1 = ringR ? 260 : 80, n2 = ringR ? 2600 : 1100, n = n1 + n2, P = new Float32Array(n*3), Z = new Float32Array(n), A = new Float32Array(n), C = new Float32Array(n*3);
-  for (let i = 0; i < n; i++){ const big = i < n1, p = at(big ? 1.0 : 1.35), k = 0.55 + 0.45*r(); P.set([p.x, p.y, p.z], i*3); Z[i] = big ? S*(0.35 + 0.65*r()) : S*0.012*(0.4 + r()); A[i] = big ? 0.055 : 0.75; const w = big ? 0 : 0.35*r(); C.set([base.r*k + w, base.g*k + w, base.b*k + w], i*3); }
+  for (let i = 0; i < n; i++){ const big = i < n1, p = at(big ? 1.0 : 1.35), k = 0.55 + 0.45*r(); if (gnd) p.y = big ? S*0.10 : S*0.16*Math.pow(r(), 2); P.set([p.x, p.y, p.z], i*3); Z[i] = big ? S*(gnd ? 0.15 + 0.3*r() : 0.35 + 0.65*r()) : S*0.012*(0.4 + r()); A[i] = big ? 0.055 : 0.75; const w = big ? 0 : 0.35*r(); C.set([base.r*k + w, base.g*k + w, base.b*k + w], i*3); }
   const G = new THREE.BufferGeometry(); G.setAttribute('position', new THREE.BufferAttribute(P, 3)); G.setAttribute('aZ', new THREE.BufferAttribute(Z, 1)); G.setAttribute('aA', new THREE.BufferAttribute(A, 1)); G.setAttribute('aC', new THREE.BufferAttribute(C, 3));
   const u = { uPx:{ value:1e-3 }, uS:{ value:S }, uR:{ value:Math.min(2, renderer.getPixelRatio()) } };
   const pts = new THREE.Points(G, new THREE.ShaderMaterial({ uniforms:u, transparent:true, depthWrite:false, blending:THREE.AdditiveBlending,
@@ -14081,11 +14121,13 @@ function sydDebris(S, seed, col, ringR, holo, o){
 function sydWreck(o, g, S){
   const b = o.def, col = sydArtCol(b), holo = sydFin(b) === 'holo', seed = +b.look.seed || 1, r = sydRng(seed), M = sydWreckMat(o, S, seed, col, holo);
   if (b.kind === 'oring'){ g.add(sydDebris(Math.max(S*6, ((o.parent ? o.parent.R : 6371)/AU_KM)*0.02), seed, col, ((o.parent ? o.parent.R : 6371) + (+b.place.h || 0))/AU_KM, holo, o)); return g; }
-  const kill = [], hit = []; (g.userData.parts ? g.userData.parts[0] : g).traverse(n => { if (n.isSprite || n.isLineSegments || n.isPoints) kill.push(n); else if (n.isMesh && n.geometry && !(n.material && n.material.uniforms && n.material.uniforms.uMin)) hit.push(n); });
+  const gnd = sydGround(b);   // v1.4.5: a ruin keeps its marker, dimmed, so the site can still be found from orbit
+  const kill = [], hit = []; (g.userData.parts ? g.userData.parts[0] : g).traverse(n => { if (gnd && n.isPoints){ n.material.opacity *= 0.5; return; } if (gnd && b.kind === 'city' && n.isMesh && n.material.uniforms && n.material.uniforms.uMin){ n.material.uniforms.uC.value.multiplyScalar(0.45); return; } if (n.isSprite || n.isLineSegments || n.isPoints) kill.push(n); else if (n.isMesh && n.geometry && !(n.material && n.material.uniforms && n.material.uniforms.uMin)) hit.push(n); });
   for (const n of kill){ if (n.parent) n.parent.remove(n); if (n.isLineSegments) n.geometry.dispose(); }
   hit.forEach((n, i) => { if (n.material !== M && n.material && n.material.dispose && !n.material.userData.shared) n.material.dispose(); n.material = M; if (i && r() < 0.28){ n.visible = false; return; }
+    if (gnd){ const f = b.kind === 'city' ? 0 : i ? 1 : 0.3; n.position.x += (r() - 0.5)*S*0.12*f; n.position.z += (r() - 0.5)*S*0.12*f; n.position.y -= r()*S*0.03*f; n.rotation.x += (r() - 0.5)*0.35*f; n.rotation.z += (r() - 0.5)*0.35*f; if (n.userData.spire){ n.rotation.z = 1.35; n.position.set(S*0.30, S*0.07, S*0.12); } return; }
     const d = i ? S*0.22 : S*0.05; n.position.x += (r() - 0.5)*d; n.position.y += (r() - 0.5)*d; n.position.z += (r() - 0.5)*d; n.rotation.x += (r() - 0.5)*(i ? 0.8 : 0.3); n.rotation.z += (r() - 0.5)*(i ? 0.8 : 0.3); });
-  (g.userData.parts ? g.userData.parts[0] : g).add(sydDebris(b.kind === 'elevator' ? S*4 : S, seed, col, 0, holo, o)); return g; }
+  (g.userData.parts ? g.userData.parts[0] : g).add(sydDebris(b.kind === 'elevator' ? S*4 : S, seed, col, 0, holo, o, gnd)); return g; }
 
 // ---------- derived values: locked days, synchronous orbits, elevators, discs ----------
 function sydDiscAuto(p){ const pR = Math.max(1e-6, +p.phys.R || 6371), m = sydK(p).bh ? (+p.phys.M || 0)/SYD_MSUN : 0, isco = m > 0 ? sydBhIsco(m, +p.phys.spin || 0) : pR*1.5; return [+Math.max(isco, pR*1.05).toPrecision(4), +(Math.max(isco, pR)*40).toPrecision(4)]; }
@@ -14147,7 +14189,7 @@ function sydPlace143(D, b){ let h = ''; const p = sydParentOf(D, b);
     h += sydChk('data-yc="place.sync"', 'Synchronous orbit', !!b.place.sync, `Stays over the same spot: one orbit takes one of ${nm}'s days.`, sy == null) + (sy == null ? `<p class="shint">${esc(nm)} needs a day length and a mass first.</p>` : ''); }
   return h; }
 function sydPhys143(D, b){ const c = sydCat(b); let h = '';
-  if (c === 'art' && b.kind !== 'city' || c === 'halo') h += sydChk('data-yc="phys.destroyed"', 'Destroyed', !!b.phys.destroyed, 'Leaves a wreck here: broken pieces and a cloud of debris, on the same orbit.');
+  if (c === 'art' || c === 'halo') h += sydChk('data-yc="phys.destroyed"', 'Destroyed', !!b.phys.destroyed, sydGround(b) ? 'Leaves a ruin here: broken pieces and debris on the ground.' : 'Leaves a wreck here: broken pieces and a cloud of debris, on the same orbit.');
   if (b.kind === 'fring') h += `<label class="sl" title="How many separate bands the ring has.">Bands</label><div class="yin"><input type="text" data-yf="phys.bands" data-dim="" value="${b.phys.bands == null ? 7 : +b.phys.bands}" title="How many separate bands the ring has."></div>`;
   return h; }
 function sydDayTxt(h, locked){ const a = Math.abs(+h); if (!(a > 0)) return null; return (a < 96 ? sydFmt(+a.toPrecision(4)) + ' hours' : sydFmt(+(a/24).toPrecision(4)) + ' days') + (+h < 0 ? ', backwards' : '') + (locked ? ', tidally locked' : ''); }
@@ -14237,7 +14279,7 @@ Object.assign(window.DAYBREAK_MAP, { SYD, sydRebuild, sydFromBuiltin, sydDerive,
 Object.assign(window.DAYBREAK_MAP, { sydBhR, sydBhPh, sydBhIsco, sydHwS, sydHwP, sydPairs, sydLagMu, sydGenInto, sydGenPlan, sydGenHosts, sydGiantMassFromR, sydGiantRFromM, sydRFromMass, sydPlanetMassR, sydOClusters, SYD_SOLM, sydHouData, sydCloneDesign, sydSchemaOf, SYD_LENS, sydLensStep, get sysCam(){ return sysCam; }, sydStepOrder, sydLightFor, stepSystem, sydMoonMatch, sydBuild, get J2000(){ return J2000; }, get EZ(){ return EZ; }, THREE, sydGroups, sydWarnList, sydSyncAlt });   // v1.4.0, v1.4.1
 Object.defineProperty(window.DAYBREAK_MAP, 'follow', { get:() => follow });
 Object.defineProperty(window.DAYBREAK_MAP, 'lock', { get:() => LOCK });
-Object.assign(window.DAYBREAK_MAP, { SBAR, camLock, sysContents, sydArtCol, sydFin, sydElevAuto, sydDiscAuto, sfsClash, sydDayTxt, sydMassOf, lposOf, scenMissed });   // v1.4.3   // v1.4.1: for the tests (Object.assign would copy the value once)
+Object.assign(window.DAYBREAK_MAP, { SBAR, camLock, sysContents, sydArtCol, sydFin, sydElevAuto, sydDiscAuto, sfsClash, sydDayTxt, sydMassOf, lposOf, scenMissed, sydGround, scenGalaxyAt, scenNum });   // v1.4.3, v1.4.5   // v1.4.1: for the tests (Object.assign would copy the value once)
 function route(){ const m = location.hash.match(/#\/obj\/([a-z0-9-]+)/); if (m){ const o=objById(m[1]); if (o){ showObject(o); return true; } } return false; }
 showCatalogue();
 if (!route()){ camera.position.copy(home.pos).multiplyScalar(1.6); flyTo(home.target, home.pos, 3200); }
