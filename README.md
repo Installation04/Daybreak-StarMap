@@ -1,6 +1,6 @@
 # Daybreak Star Map
 
-Version 1.4.5.
+Version 1.5.0.
 
 A GPU-accelerated 3D star map of the Project Daybreak universe, laid over the real Milky Way: the Human Sphere and the Covenant Sphere, their slipspace routes and a route calculator with the revised CODEN drive figures, the Halo Array and the Ark, and a field of 5,589,167 catalogue stars, each with a spectral and evolution class, with the nebulae, clusters and Local Group galaxies around them. Built by Faber and Tacitus.
 
@@ -8,7 +8,9 @@ Scenarios. The map can hold a scenario: a separate file of factions, designated 
 
 System designer. Any star can be given a system of its own: stars, planets, moons, belts, comets, Oort clouds, stations and megastructures, placed by realistic orbits or anywhere you like. Designs save in the scenario file, and the built-in systems can be copied and reverted.
 
-Version 1.4.5 lets new stars be placed in other galaxies and at any height above or below the plane, by typing, by slider or by clicking the map. Line installations (called Line stations before) can stand on a world's surface as well as orbit it, cities can be marked as destroyed and leave a ruin on the ground, attached stations stand upright, and orbital rings no longer ask for a latitude and longitude they never used.
+Version 1.5.0 lets you draw your own slip lanes and regions in a scenario. Click stars in order to draw a lane, and each leg is checked against the drive you pick. A lane is established, proposed or lost, and any lane can count as an established route in the calculator. They're drawn dashed so they can't be mistaken for the charted routes. You can save a calculated route to the scenario and open it again later. A region is a name on the map, with a boundary if you want one. Lanes export as a CSV or as points for Houdini.
+
+Version 1.4.5 let new stars be placed in other galaxies and at any height above or below the plane, by typing, by slider or by clicking the map. Line installations (called Line stations before) can stand on a world's surface as well as orbit it, cities can be marked as destroyed and leave a ruin on the ground, attached stations stand upright, and orbital rings no longer ask for a latitude and longitude they never used.
 
 Version 1.4.4 fixed the system generator: rocky worlds spread out towards the frost line instead of crowding the star, asteroid belts sit in a band inside the first giant instead of filling the whole gap and no longer land on planets already there, and giants round faint red dwarfs are light enough to space out properly. Saved systems don't change, but a seed from an earlier version now gives a different system.
 
