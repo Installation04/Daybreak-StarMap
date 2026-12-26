@@ -482,6 +482,11 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-ui);font
     <label><input type="checkbox" data-layer="clouds" checked> Procedural star clouds</label>
     <label><input type="checkbox" data-layer="stars" checked> Star field</label>
     <label><input type="checkbox" data-layer="named" checked> Named stars</label>
+    <div class="sl sub"><label>Star look</label><select id="lookSel" title="Classic is how the stars looked up to v1.5.0. The map remembers it for next time."><option value="real">Real light</option><option value="classic">Classic</option></select></div>
+    <div class="sl sub lkr"><label>Star brightness <span id="lkEvV">0.0</span></label><input type="range" id="lkEv" min="-3" max="3" step="0.1" value="0"></div>
+    <div class="sl sub lkr"><label>Faintest stars <span id="lkLimV">mag 10.0</span></label><input type="range" id="lkLim" min="7" max="12" step="0.1" value="10"></div>
+    <div class="sl sub lkr"><label>Star glow <span id="lkGlowV">1.00</span></label><input type="range" id="lkGlow" min="0" max="2.5" step="0.05" value="1"></div>
+    <div class="sl sub lkr"><label>Star colour <span id="lkSatV">0.78</span></label><input type="range" id="lkSat" min="0" max="1" step="0.02" value="0.78"></div>
     <label class="sub"><input type="checkbox" data-layer="fieldpick" checked> Click selects catalogue stars</label>
     <label class="sub" title="The Gaia DR3 shell: every catalogued star out to 400 pc. Turning it off drops the field to the 634,031-star catalogue and is remembered, so the shell is not loaded next time; on a machine that struggles, turn this off."><input type="checkbox" data-layer="gaiashell" checked> Gaia deep field to 400 pc<span id="gaiaNote" style="margin-left:6px;color:var(--mute);font-size:11px"></span></label>
     <label><input type="checkbox" data-layer="sats" checked> Satellites and Local Group</label>
@@ -523,6 +528,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-ui);font
     <div class="sl"><label>Marker distances</label><select id="distSrc"><option value="gaia">Gaia DR3 (map catalogue)</option><option value="hyg">Hipparcos (HYG)</option></select></div>
     <label><input type="checkbox" data-layer="labels" checked> Labels</label>
     <label class="sub"><input type="checkbox" data-layer="starlabels" checked> Nearby named-star labels</label>
+    <label title="Circles the selected star and writes its details round it. Turn it off to use the small crosshair."><input type="checkbox" data-layer="sring" checked> Selection ring</label>
     <div class="sl"><label>Galaxy volume</label><select id="volq"><option value="auto">Auto</option><option value="high">High</option><option value="med">Medium</option><option value="low">Low</option><option value="off">Off</option></select></div>
     <div class="sl"><label>Frame cap</label><select id="fcap"><option value="120">120 FPS</option><option value="60">60 FPS</option></select></div>
     <div class="sl"><label>Render scale <span id="rsv">1.00</span></label><input type="range" id="rs" min="0.5" max="1.5" step="0.05" value="1"></div>
@@ -696,6 +702,22 @@ p.snote{margin:10px 0 0;font-size:11px;line-height:1.5;color:var(--mute);border-
 .sbtns2 .btn{height:30px;font-size:12px}
 .smsg{position:relative;padding:7px 26px 7px 9px;border:1px solid rgba(127,227,255,.3);border-radius:8px;background:rgba(127,227,255,.06);font-size:11.5px;line-height:1.45;color:var(--ink2)}
 .smsg .x{position:absolute;top:2px;right:2px}
+/* ---------- v1.6.0: the selection ring ---------- */
+#sring{position:absolute;left:0;top:0;width:0;height:0;z-index:6;--rc:#63f0ff}
+#sring svg{position:absolute;left:0;top:0;width:1px;height:1px;overflow:visible;fill:none}
+#sring polyline{stroke:var(--rc);stroke-opacity:.7;stroke-width:1;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset .4s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--i)*55ms)}
+.scard{position:absolute;white-space:nowrap;padding:7px 14px 8px 12px;background:linear-gradient(90deg,rgba(6,10,15,.92),rgba(6,10,15,.74));border-left:2px solid var(--rc);border-radius:0 7px 7px 0;opacity:0;transform:translateX(-10px);transition:opacity .3s linear,transform .45s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--i)*70ms + .16s);overflow:hidden}
+.scard.l{text-align:right;padding:7px 12px 8px 14px;background:linear-gradient(270deg,rgba(6,10,15,.92),rgba(6,10,15,.74));border-left:0;border-right:2px solid var(--rc);border-radius:7px 0 0 7px;transform:translateX(10px)}
+.scard .h{font:600 9.5px/14px var(--f-ui);letter-spacing:.13em;text-transform:uppercase;color:var(--rc);opacity:.85}
+.scard .m{font:600 16px/21px var(--f-disp);letter-spacing:.02em;color:#fff;overflow:hidden;text-overflow:ellipsis}
+.scard.nm .m{font-size:25px;line-height:29px;letter-spacing:.05em;text-transform:uppercase}
+.scard .s{font:400 11px/16px var(--f-mono);color:var(--ink2);overflow:hidden;text-overflow:ellipsis;white-space:pre}
+#sring .sfoot{position:absolute;left:-90px;width:180px;text-align:center;font:400 10.5px/14px var(--f-mono);color:var(--rc);opacity:0;transition:opacity .4s linear .3s;text-shadow:0 0 4px #000,0 0 8px #000}
+#sring.built .scard{opacity:1;transform:none}
+#sring.built .sfoot{opacity:.8}
+#sring.built polyline{stroke-dashoffset:0}
+.sringon.sringnm .lab.sel{visibility:hidden}
+@media (prefers-reduced-motion:reduce){#sring *{transition:none!important}}
 /* ---------- v1.5.0: slip lanes and regions ---------- */
 .lab.scenreg{font:600 11.5px var(--f-disp);letter-spacing:.14em;text-transform:uppercase;opacity:.92;padding-bottom:0;z-index:2}
 .lab.scenreg::after{display:none}
@@ -823,7 +845,7 @@ body.setdock #sydi,body.setdock #info{visibility:hidden}
 <!-- d20: the About sheet -->
 <div class="ov" id="ovAbout" hidden>
  <div class="sheet narrow" role="dialog" aria-modal="true" aria-labelledby="aboutH">
-  <div class="sh"><div><h2 id="aboutH">About this map</h2><p>Version 1.5.0. What it is, and where everything came from</p></div>
+  <div class="sh"><div><h2 id="aboutH">About this map</h2><p>Version 1.6.0. What it is, and where everything came from</p></div>
    <button class="x" id="aboutX" aria-label="Close">&times;</button></div>
   <div class="sb">
 
@@ -838,12 +860,12 @@ body.setdock #sydi,body.setdock #info{visibility:hidden}
 
    <h3>Star and deep sky data</h3>
    <p class="src"><b>Augmented Tycho-HYG (AT-HYG) v4.0</b>By David Nash (astronexus), <a href="https://codeberg.org/astronexus/athyg" target="_blank" rel="noopener noreferrer">codeberg.org/astronexus/athyg</a>, CC BY-SA 4.0. 354,212 of the 5,589,167 stars in the field, the named-star list and the HIP, HD, HR, Gliese, Bayer, Flamsteed, Tycho-2 and Gaia DR3 designations come from it. AT-HYG is itself compiled from Hipparcos and Tycho-2 (ESA), Gaia DR3, the Henry Draper catalogue, the Yale Bright Star Catalogue, the Gliese-Jahreiss catalogue and the IAU star names. The Hipparcos distance switch in Settings uses the HYG parallaxes carried in the same catalogue.</p>
-   <p class="src"><b>Gaia Catalogue of Nearby Stars (GCNS)</b>Gaia Collaboration, Smart, R. L., et al. 2021, A&amp;A, 649, A6, "Gaia Early Data Release 3: The Gaia Catalogue of Nearby Stars", via the CDS VizieR catalogue <a href="https://cdsarc.cds.unistra.fr/viz-bin/cat/J/A+A/649/A6" target="_blank" rel="noopener noreferrer">J/A+A/649/A6</a>. The 279,819 faint stars and brown dwarfs within 100 pc that AT-HYG does not carry, with their Gaia EDR3, 2MASS and CATWISE names, come from it. The 863 brown dwarfs (767 typed by SIMBAD, 96 candidates by colour and absolute magnitude) are drawn and typed as such.</p>
-   <p class="src"><b>Gaia DR3 shell</b>Gaia Collaboration, Vallenari, A., et al. 2023, A&amp;A, 674, A1, "Gaia Data Release 3: Summary of the content and survey properties", queried from the <a href="https://gea.esac.esa.int/archive/" target="_blank" rel="noopener noreferrer">ESA Gaia Archive</a>. The 4,955,136 stars between 100 and 400 pc (326 to 1,304 ly) brighter than G = 17, with parallax over error above 5, that neither AT-HYG nor GCNS carries. Each is placed by its Gaia DR3 parallax; V is derived from G and BP-RP by a fit on the stars the catalogues share; they carry their Gaia DR3 source id and no other designation.</p>
-   <p class="src"><b>Star classes</b>Every field star carries a spectral class (O to M, L, T, carbon, white-dwarf types) and an evolution class (main sequence, subgiant, giant, bright giant or supergiant, white dwarf, brown dwarf). Where AT-HYG or SIMBAD gives a type, the class is read from it (243,329 letters, 128,602 luminosity classes); white dwarfs, brown dwarfs and red giants also come from SIMBAD's object types and the GCNS white-dwarf probability. Everything else is derived from the star's colour and absolute magnitude against the map's own Hertzsprung-Russell diagram, with boundaries fitted on the typed stars. Tested on typed stars it was not fitted to, the derived class agrees with the catalogue for 91 to 94% of main-sequence stars, 78 to 82% of giants and 92 to 99% of white dwarfs, and the spectral letter is right to within one class 98 to 99% of the time. Bright giants, supergiants, subgiants and O stars are named only where a catalogue type says so; colour alone cannot tell them from giants, dwarfs and B stars.</p>
+   <p class="src"><b>Gaia Catalogue of Nearby Stars (GCNS)</b>Gaia Collaboration, Smart, R. L., et al. 2021, A&amp;A, 649, A6, "Gaia Early Data Release 3: The Gaia Catalogue of Nearby Stars", via the CDS VizieR catalogue <a href="https://cdsarc.cds.unistra.fr/viz-bin/cat/J/A+A/649/A6" target="_blank" rel="noopener noreferrer">J/A+A/649/A6</a>. The 279,819 faint stars and brown dwarfs within 100 pc that AT-HYG does not carry, with their Gaia EDR3, 2MASS and CATWISE names, come from it. The 863 brown dwarfs (767 typed by SIMBAD, 96 candidates by colour and absolute magnitude) are drawn and typed as such. This is Gaia data, licensed <a href="https://creativecommons.org/licenses/by-nc/3.0/igo/" target="_blank" rel="noopener noreferrer">CC BY-NC 3.0 IGO</a>, so it is for non-commercial use only.</p>
+   <p class="src"><b>Gaia DR3 shell</b>Gaia Collaboration, Vallenari, A., et al. 2023, A&amp;A, 674, A1, "Gaia Data Release 3: Summary of the content and survey properties", queried from the <a href="https://gea.esac.esa.int/archive/" target="_blank" rel="noopener noreferrer">ESA Gaia Archive</a>. The 4,955,136 stars between 100 and 400 pc (326 to 1,304 ly) brighter than G = 17, with parallax over error above 5, that neither AT-HYG nor GCNS carries. Each is placed by its Gaia DR3 parallax; V is derived from G and BP-RP by a fit on the stars the catalogues share; they carry their Gaia DR3 source id and no other designation. The data is licensed <a href="https://creativecommons.org/licenses/by-nc/3.0/igo/" target="_blank" rel="noopener noreferrer">CC BY-NC 3.0 IGO</a>, so it is for non-commercial use only.</p>
+   <p class="src"><b>Star classes</b>Every field star carries a spectral class (O to M, L, T, carbon, white-dwarf types) and an evolution class (main sequence, subgiant, giant, bright giant or supergiant, white dwarf, brown dwarf). Where AT-HYG or SIMBAD gives a type, the class is read from it (243,329 letters, 128,602 luminosity classes); white dwarfs, brown dwarfs and red giants also come from SIMBAD's object types and the GCNS white-dwarf probability. Everything else is derived from the star's colour and absolute magnitude against the map's own Hertzsprung-Russell diagram, with boundaries fitted on the typed stars. Tested on typed stars it was not fitted to, the derived class agrees with the catalogue for 91 to 94% of main-sequence stars, 78 to 82% of giants and 92 to 99% of white dwarfs, and the spectral letter is right to within one class 98 to 99% of the time. Bright giants, supergiants, subgiants and O stars are named only where a catalogue type says so; colour alone cannot tell them from giants, dwarfs and B stars. If a catalogue gives a star's type but not its colour, the map uses the typical colour for that type. That covers 2,469 stars, including Sirius and Vega.</p>
    <p class="src"><b>SIMBAD</b>This research has made use of the SIMBAD database, operated at CDS, Strasbourg, France (Wenger, M., et al. 2000, A&amp;AS, 143, 9). Every other identifier a star carries, its object type, and the adopted parallax that places each star within 100 pc come from a SIMBAD extract taken on 23 September 2026.</p>
    <p class="src"><b>2MASS and CATWISE</b>Names from the Two Micron All Sky Survey (Skrutskie, M. F., et al. 2006, AJ, 131, 1163) and CATWISE2020 (Marocco, F., et al. 2021, ApJS, 253, 8), as carried by GCNS.</p>
-   <p class="src"><b>Gaia</b>This work has made use of data from the European Space Agency (ESA) mission <a href="https://www.cosmos.esa.int/gaia" target="_blank" rel="noopener noreferrer">Gaia</a>, processed by the <a href="https://www.cosmos.esa.int/web/gaia/dpac/consortium" target="_blank" rel="noopener noreferrer">Gaia Data Processing and Analysis Consortium</a> (DPAC). Funding for the DPAC has been provided by national institutions, in particular the institutions participating in the Gaia Multilateral Agreement.</p>
+   <p class="src"><b>Gaia</b>Credit: ESA, Gaia DPAC. This work has made use of data from the European Space Agency (ESA) mission <a href="https://www.cosmos.esa.int/gaia" target="_blank" rel="noopener noreferrer">Gaia</a>, processed by the <a href="https://www.cosmos.esa.int/web/gaia/dpac/consortium" target="_blank" rel="noopener noreferrer">Gaia Data Processing and Analysis Consortium</a> (DPAC). Funding for the DPAC has been provided by national institutions, in particular the institutions participating in the Gaia Multilateral Agreement.</p>
    <p class="src"><b>Globular clusters</b>Harris, W. E. 1996, AJ, 112, 1487 (2010 edition), <a href="https://physics.mcmaster.ca/~harris/mwgc.dat" target="_blank" rel="noopener noreferrer">mwgc.dat</a>.</p>
    <p class="src"><b>Supernova remnants</b>Green, D. A. 2024, "A Catalogue of Galactic Supernova Remnants (2024 October version)", Cavendish Laboratory, Cambridge; Green, D. A. 2025, Journal of Astrophysics and Astronomy, 46, 14. Distances from the papers named in each remnant's panel.</p>
    <p class="src"><b>Local Group galaxies</b>McConnachie, A. W. 2012, AJ, 144, 4, "The Observed Properties of Dwarf Galaxies in and around the Local Group", with later discoveries from Wikipedia (CC BY-SA 4.0).</p>
@@ -874,8 +896,10 @@ body.setdock #sydi,body.setdock #info{visibility:hidden}
    <p class="src"><b>Holograms</b>Any body without a public texture, and every constructed system, is drawn as a hologram placeholder.</p>
    <p class="src"><b>Galaxy, nebula and cluster rendering</b>Procedural, made for this project. The Halo rings are drawn as procedural models.</p>
 
+   <p class="src"><b>Star light</b>Each star is drawn as a Gaussian core with a wing and a halo, using the profile from Moffat, A. F. J. 1969, A&amp;A, 3, 455. The code was written for this map.</p>
+
    <h3>Software</h3>
-   <p class="src"><a href="https://threejs.org/" target="_blank" rel="noopener noreferrer">three.js</a> r170 (MIT licence). Fonts: Inter (Rasmus Andersson), Chakra Petch (Cadson Demak) and IBM Plex Mono (IBM), all under the SIL Open Font Licence, bundled with the app. Desktop build: <a href="https://tauri.app/" target="_blank" rel="noopener noreferrer">Tauri</a> 2 with its opener, dialog, fs and persisted-scope plugins (MIT / Apache-2.0). Source and releases: <a href="https://github.com/Installation04/Daybreak-StarMap" target="_blank" rel="noopener noreferrer">github.com/Installation04/Daybreak-StarMap</a>. The map's own code is MIT; the Daybreak placement data is CC BY-SA 4.0.</p>
+   <p class="src"><a href="https://threejs.org/" target="_blank" rel="noopener noreferrer">three.js</a> r170 (MIT licence). Fonts: Inter (Rasmus Andersson), Chakra Petch (Cadson Demak) and IBM Plex Mono (IBM), all under the SIL Open Font Licence, bundled with the app. Desktop build: <a href="https://tauri.app/" target="_blank" rel="noopener noreferrer">Tauri</a> 2 with its opener, dialog, fs and persisted-scope plugins (MIT / Apache-2.0). Source and releases: <a href="https://github.com/Installation04/Daybreak-StarMap" target="_blank" rel="noopener noreferrer">github.com/Installation04/Daybreak-StarMap</a>. The map's own code is MIT; the Daybreak placement data is CC BY-SA 4.0. The Gaia star files are CC BY-NC 3.0 IGO. Because the app includes them, the app as a whole is for non-commercial use only. LICENSE-DATA.md lists the terms file by file.</p>
 
    <h3>Found an error?</h3>
    <p>Distances and positions in fiction are often contradictory. If you have a source that beats the one this map used, the panel names what it used, and the GitHub page takes reports.</p>
@@ -901,11 +925,16 @@ body.setdock #sydi,body.setdock #info{visibility:hidden}
 
    <h3>Moving around</h3>
    <p>Left mouse drags the view round. Scroll moves you in and out, and it zooms towards your cursor rather than the middle of the screen, so point at what you want before you scroll.</p>
-   <p>Click something to select it. You get a ring round it, its name in the top right, and a panel of everything the map knows about it. That includes the anonymous dots of the star field: click one and the panel names it by its best designation and lists every catalogue identifier it carries, from HIP and HD down to Gaia, 2MASS and the survey names. Stars beyond 100 pc that come from the Gaia DR3 shell carry their Gaia source id only, with G, colour and a V worked out from them. Settings has a switch if you would rather clicks only landed on named things, and another, "Gaia deep field to 400 pc", that drops the field back to the 634,031-star catalogue on a machine that struggles with the full 5,589,167; off is remembered between launches. The Filters panel has a Star classes tab: tick the spectral and evolution classes you want and the field and the named stars narrow to them, with Daybreak systems always shown; typing a class into search ("red dwarfs", "K giants", "white dwarf", "O stars", "main sequence") offers the same filter as the first result, and every star's panel carries a Class row saying what it is and where that came from.</p>
+   <p>Click something to select it. The panel on the right fills up with everything the map knows about it. Stars and systems get a ring as well, with the basics written round it: name, distance, brightness, type, who holds it, and its worlds or catalogue numbers.</p>
+   <p>The ring's colour tells you whose star it is. Blue is the Human Sphere, violet is the Covenant, and gold means nobody has claimed it. If you've given the star a faction in a scenario, you get that faction's colour instead.</p>
+   <p>Inside the ring, the ellipse lies flat on the galactic plane and the upright points to galactic north, which helps when you've been spinning the view and lost track of which way is up. The number underneath is the ring's real radius, if you picture it as a ball round the star.</p>
+   <p>The ring is only for the galaxy map. Go inside a star system, or pull back more than 5,000 light years, and a small crosshair marks your selection instead. If you'd rather have the crosshair everywhere, untick Selection ring in Settings.</p>
+   <p>You can click the anonymous dots of the star field too. The panel gives the dot its best designation and lists every catalogue number it has, from HIP and HD down to Gaia, 2MASS and the survey names. Stars beyond 100 pc that come from the Gaia DR3 shell only have a Gaia source id, with G, colour and a V worked out from them. If you'd rather clicks only landed on named things, there's a switch for that in Settings. Another switch, "Gaia deep field to 400 pc", cuts the full 5,589,167 stars back to the 634,031-star catalogue on a machine that struggles. Turn it off and it stays off next time.</p>
+   <p>The Filters panel has a Star classes tab. Tick the spectral and evolution classes you want, and the field and the named stars narrow to them. Daybreak systems always stay visible. You can also type a class into search ("red dwarfs", "K giants", "white dwarf", "O stars", "main sequence") and the first result offers the same filter. Every star's panel has a Class row saying what it is and where that came from.</p>
    <p>Selecting doesn't move you anywhere. It hands the camera something to pivot around, so you can circle a thing without drifting off it. When you want to go there, click it again, or press <span class="kbd">Fly to</span>.</p>
    <p>Charted systems take priority. A click near a Human Sphere or Covenant system's dot picks that system even when its name is not showing, unless a catalogue star or nebula is plainly closer to the pointer.</p>
    <p>There are plus and minus buttons in the bottom right if your trackpad is being difficult.</p>
-   <figure><img src="help/select.webp" width="1500" height="943" loading="lazy" decoding="async" alt="The Soell system selected at 43 light years range, with its object panel open on the right"><figcaption>Soell selected. The panel names the system, its catalogue star and how it was placed.</figcaption></figure>
+   <figure><img src="help/select.webp" width="1500" height="943" loading="lazy" decoding="async" alt="The Soell system selected, circled by the selection ring with its details set round it, and its object panel open on the right"><figcaption>Soell selected. The ring has the basics and the panel has the rest.</figcaption></figure>
 
    <h3>Finding things</h3>
    <p>The search box at the top reaches everything on the map, and that now includes the catalogue. Type a Daybreak system name, a world, a sector, a domain, or a designation: <span class="kbd">HD 128620</span>, <span class="kbd">hd128620</span>, <span class="kbd">HR 5459</span>, <span class="kbd">GJ 559</span>, <span class="kbd">TYC 9007-5849-1</span> and a bare Gaia source id all resolve, and from three characters on the search also reaches the whole star field, so a 2MASS name or a Wolf, Ross or LP number finds its star. Names rank above designations, so searching Soell gets you Soell rather than a star that happens to carry the number.</p>
@@ -991,7 +1020,7 @@ body.setdock #sydi,body.setdock #info{visibility:hidden}
    <p>Top of the panel is a passage from the Daybreak wiki and a link to the article. Then the figures. Anything the map constructed rather than took from Daybreak is flagged in that table, and the basis is named: the catalogue star, the 2565 chart, the 2576 chart, the heatmap fit, or by hand.</p>
    <p>Stars carry their full set of designations at the foot of the panel. Systems on the 2565 chart carry their population class and their worlds with the status the chart gives them, which is where the glassed colonies show up.</p>
    <p>Below that are the notes on where the placement came from.</p>
-   <figure class="pane"><img src="help/panel.webp" width="680" height="2676" loading="lazy" decoding="async" alt="A full object panel, showing the wiki passage, the figures, the chart data and the placement notes"><figcaption>Every panel carries its own provenance.</figcaption></figure>
+   <figure class="pane"><img src="help/panel.webp" width="680" height="3656" loading="lazy" decoding="async" alt="A full object panel, showing the wiki passage, the figures, the chart data and the placement notes"><figcaption>Every panel carries its own provenance.</figcaption></figure>
 
    <h3>Where this map is guessing</h3>
    <p>More than I would like, and it tells you every time.</p>
@@ -1007,13 +1036,14 @@ body.setdock #sydi,body.setdock #info{visibility:hidden}
    <p>Gear icon, top right.</p>
    <p>Every layer has a switch. Turning things off is the fastest fix for a view that has become unreadable, and it is almost always the constellations or the labels doing it.</p>
    <p>Two things in here are worth finding on purpose. Marker distances switches the whole map between Gaia DR3 and Hipparcos, which moves several hundred stars and is the quickest way to see how much the catalogues argue. Sector plane draws Daybreak's own geometry through Sol, with the 30 degree sector spokes and drop lines to the plane, and it makes the sector assignments legible in a way no amount of rotating does.</p>
+   <p>Star look has two choices. Real light is the default: bright stars get a hot core and a wide glow, faint ones are points, and each star has its own colour. You can adjust it with Star brightness, Faintest stars, Star glow and Star colour, which go back to normal when you close the map. Classic is how the stars looked up to version 1.5.0. If Real light slows your machine down, switch to Classic. The map remembers that one for next time.</p>
    <p>Idle orbit, which slowly circles the selected object after fifteen seconds without input, is off by default. Tick "Idle orbit when locked on" if you want it.</p>
    <p>Galaxy volume is the setting that costs real money in frame rate. Auto benchmarks your machine on load and usually picks right.</p>
-   <figure class="pane"><img src="help/settings.webp" width="540" height="2472" loading="lazy" decoding="async" alt="The settings panel, with layer switches at the top and rendering controls below"><figcaption>Layer switches at the top, rendering controls below.</figcaption></figure>
+   <figure class="pane"><img src="help/settings.webp" width="612" height="4480" loading="lazy" decoding="async" alt="The settings panel, with layer switches at the top and rendering controls below"><figcaption>Layer switches at the top, rendering controls below.</figcaption></figure>
 
    <h3>If it runs badly</h3>
    <p>The galaxy is a genuine volume being raymarched, not a photo on a plane, and that is where your frames are going.</p>
-   <p>Set Galaxy volume to Low. That alone fixes most of it. Still bad? Render scale down to 0.75. After that you are into turning layers off, and nebulae and clusters is the expensive one. There is a Copy diagnostics button under the performance overlay if you want to send me the numbers.</p>
+   <p>Set Galaxy volume to Low. That alone fixes most of it. Still bad? Set Star look to Classic, then take Render scale down to 0.75. After that you are into turning layers off, and nebulae and clusters is the expensive one. There is a Copy diagnostics button under the performance overlay if you want to send me the numbers.</p>
    <p>You need WebGL2, which every browser has had since 2021. Beyond that this wants a desktop graphics card. It will technically run on a laptop.</p>
 
    <h3>Something looks wrong</h3>
@@ -5193,6 +5223,10 @@ composer.addPass(new THREE.RenderPass(scene, gcam));
 // down from 0.6 and threshold up from 0.7, so it only catches genuinely bright stars instead of smearing every
 // clamped point into a soft disc.
 const bloom = new THREE.UnrealBloomPass(new THREE.Vector2(innerWidth, innerHeight), 0.32, 0.6, 0.86);
+// v1.6.0: uCap limits how much light a star hands the bloom. Inside a system skyPass marks the sky with an alpha of nought, and
+// uSky says how much of the bloom the sky still gets, so the planets glow as they always did and the stars behind them do not.
+const BLU = { uCap:{value:3}, uSky:{value:1} }; Object.assign(bloom.materialHighPassFilter.uniforms, BLU);
+bloom.materialHighPassFilter.fragmentShader = 'uniform float uCap, uSky;\n' + bloom.materialHighPassFilter.fragmentShader.replace('mix( outputColor, texel, alpha )', 'vec4( clamp( mix( outputColor, texel, alpha ).rgb, vec3( 0.0 ), vec3( uCap ) )*mix( uSky, 1.0, clamp( texel.a, 0.0, 1.0 ) ), 1.0 )');
 composer.addPass(bloom);   // the Sol-system pass is inserted at index 1 once built (see build)
 // v51: bloom can seed its mip chain from half the buffer instead of the buffer. Off by default: the kernel is in
 // texels, so halving the seed doubles the blur radius on screen and changes the look Ram settled in v18. It is
@@ -5200,7 +5234,13 @@ composer.addPass(bloom);   // the Sol-system pass is inserted at index 1 once bu
 const BLOOM_HALF = { on: false };
 { const orig = bloom.setSize.bind(bloom);
   bloom.setSize = (w, h) => { const k = BLOOM_HALF.on ? 0.5 : 1; orig(Math.max(2, Math.round(w*k)), Math.max(2, Math.round(h*k))); }; }
-composer.addPass(new THREE.OutputPass());
+const outPass = new THREE.OutputPass(); composer.addPass(outPass);
+const LIGHT_CURVE = `vec3 lightCurve(vec3 c){   // v1.6.0: stands in for the stock neutral curve
+  c = max(c, vec3(0.0))*toneMappingExposure; float p = max(c.r, max(c.g, c.b)); if (p <= 0.0) return c;
+  float q = p*p/(p + 0.012); c *= q/p; if (q <= 0.76) return c;
+  float n = 1.0 - 0.0576/(q - 0.52); c *= n/q; return mix(c, vec3(n), 1.0 - 1.0/(0.15*(q - n) + 1.0)); }
+`;
+outPass.material.fragmentShader = outPass.material.fragmentShader.replace('void main()', LIGHT_CURVE + 'void main()').replace('NeutralToneMapping( gl_FragColor.rgb )', 'lightCurve( gl_FragColor.rgb )');
 
 
 // ---------- textures ----------
@@ -5261,12 +5301,24 @@ const STAR = {
   cut:     0.004, // below this intensity a star is not drawn at all
 };
 
+// ---------- v1.6.0: star look ----------
+// 'real' draws every star as a camera would record it. The light received is exact, 10^(-0.4 m), and is spread over a
+// fixed point-spread function: a Gaussian core with a near wing and a wide halo, both of the Moffat (1969) form. Size is never chosen: the
+// sprite is as wide as the light stays visible, so a bright star has a hot core and a broad glow and a faint one is a
+// point. 'classic' is the v18 look, untouched. Every star material shares these uniform objects, so one write reaches
+// them all. Everything is in CSS pixels; uPix carries the render scale.
+const LOOK = { mode:'real', ev:0, lim:10, glow:1, sat:0.78,
+  EV0:9.8, KNEE:300, WING:0.05, HALO:0.05, BLOOM:0.4 };   // exposure at 0; light above KNEE is compressed; wing and halo shares at glow 1; bloom share
+try { if (localStorage.getItem('daybreak.starlook') === 'classic') LOOK.mode = 'classic'; } catch(e){}
+const LKU = { uLook:{value:LOOK.mode === 'real' ? 1 : 0}, uE0:{value:Math.pow(2, LOOK.EV0)}, uLim:{value:LOOK.lim}, uLimF:{value:3}, uSig:{value:0.75}, uWing:{value:LOOK.WING}, uHalo:{value:LOOK.HALO}, uSat:{value:LOOK.sat}, uPix:{value:1}, uKnee:{value:LOOK.KNEE}, uHere:{value:new THREE.Vector3(1e9, 1e9, 1e9)} };
+
 const pointVS = `
 attribute float size; attribute vec3 color; attribute float cls;
 uniform float uScale, uMinPx, uMaxPx, uFade, uSqrt, uK, uNearCut;
 uniform float uClsOn; uniform float uSpecOn[16]; uniform float uLumOn[8];   // d31: star-class filter (low nibble spectral, high nibble evolution)
 uniform float uStar, uMLim, uMFull, uCurve, uLift, uLiftD, uCorePx, uGrowPx, uStarMax, uCut;
-varying vec3 vColor; varying float vA; varying float vPx;
+uniform float uLook, uE0, uLim, uLimF, uSig, uWing, uHalo, uSat, uPix, uKnee, uGain; uniform vec3 uHere;   // v1.6.0
+varying vec3 vColor; varying float vA; varying float vPx; varying float vEdge;
 const float LOG10 = 0.30103;
 void main(){
   vec4 mv = modelViewMatrix * vec4(position,1.0);
@@ -5278,7 +5330,25 @@ void main(){
     if (uSpecOn[cs] < 0.5 || uLumOn[cl] < 0.5){ vColor = color; vA = 0.0; vPx = 0.0; gl_PointSize = 0.0; gl_Position = vec4(2.0, 2.0, 2.0, 1.0); return; } }
   float d = max(1e-4, -mv.z);
   float px;
-  vColor = color;
+  vColor = color; vEdge = 0.0;
+  if (uStar > 0.5 && uLook > 0.5){   // v1.6.0: real light. m is the same exact apparent magnitude as below
+    // the star whose system you are in is drawn by the system. Its dot here can only be placed to about 120 AU, so it would blaze beside the real one
+    if (distance((modelMatrix*vec4(position, 1.0)).xyz, uHere) < 0.0035){ vA = 0.0; vPx = 0.0; gl_PointSize = 0.0; gl_Position = vec4(2.0, 2.0, 2.0, 1.0); return; }
+    float q = max(size*size/d, 1e-24), m = -5.0*log2(q)*LOG10 - 7.5644;
+    float lim = uLim + uLift*log2(max(d, uLiftD)/uLiftD)*LOG10;
+    if (m >= lim){ vA = 0.0; vPx = 0.0; gl_PointSize = 0.0; gl_Position = vec4(2.0, 2.0, 2.0, 1.0); return; }
+    float E = uE0*uGain*exp2(-1.3287713*m)*smoothstep(0.0, uLimF, lim - m);
+    if (E > uKnee) E = min(6000.0, uKnee*pow(E/uKnee, 0.5));   // a star beside the camera must not white out the view
+    E *= uPix*uPix;
+    // the radius at which the light falls below 1/512 of white, for the core, the wing and the halo
+    float s = uSig*uPix, w = 2.0*uPix, h = 16.0*uPix, T = 1.0/512.0, c1 = 1.0 - uWing - uHalo;
+    float rc = s*sqrt(max(0.0, 2.0*log(E*c1/(6.2831853*s*s*T)))), rw = w*sqrt(max(0.0, pow(E*uWing*2.0/(3.14159265*w*w*T), 1.0/3.0) - 1.0)), rh = h*sqrt(max(0.0, pow(E*uHalo*2.0/(3.14159265*h*h*T), 1.0/3.0) - 1.0));
+    float R = clamp(max(rc, max(rw, rh)), 1.5*uPix, 90.0*uPix), k = 1.0 + R*R/(w*w), j = 1.0 + R*R/(h*h);
+    vEdge = R > 1.5*uPix ? c1*exp(-R*R/(2.0*s*s))/(6.2831853*s*s) + uWing*2.0/(3.14159265*w*w*k*k*k) + uHalo*2.0/(3.14159265*h*h*j*j*j) : 0.0;
+    // the colours are stored as sRGB; the light is linear, and every colour carries the same luminance
+    vec3 c = mix(vec3(1.0), pow(max(color, vec3(0.0)), vec3(2.2)), uSat); vColor = c/max(1e-4, dot(c, vec3(0.2126, 0.7152, 0.0722)));
+    vA = E; vPx = 2.0*R; gl_PointSize = vPx; gl_Position = projectionMatrix*mv; return;
+  }
   if (uStar > 0.5){
     // v18: apparent magnitude, exact. Brightness carries the distance falloff; size only creeps up with it,
     // which is what a point source does on any real sensor.
@@ -5299,11 +5369,17 @@ void main(){
   gl_Position = vA < uCut ? vec4(2.0,2.0,2.0,1.0) : projectionMatrix * mv;
 }`;
 const pointFS = `
-uniform sampler2D uTex; uniform float uOpacity, uRound, uStar, uCoreSig, uHaloSig, uHaloAmp;
-varying vec3 vColor; varying float vA; varying float vPx;
+uniform sampler2D uTex; uniform float uOpacity, uRound, uStar, uCoreSig, uHaloSig, uHaloAmp, uLook, uSig, uWing, uHalo, uPix;
+varying vec3 vColor; varying float vA; varying float vPx; varying float vEdge;
 void main(){
   float a;
   float r = length(gl_PointCoord - vec2(0.5));
+  if (uStar > 0.5 && uLook > 0.5){   // v1.6.0
+    if (r > 0.5) discard;
+    float p = r*vPx, s = uSig*uPix, w = 2.0*uPix, h = 16.0*uPix, k = 1.0 + p*p/(w*w), j = 1.0 + p*p/(h*h);
+    float f = (1.0 - uWing - uHalo)*exp(-p*p/(2.0*s*s))/(6.2831853*s*s) + uWing*2.0/(3.14159265*w*w*k*k*k) + uHalo*2.0/(3.14159265*h*h*j*j*j);
+    gl_FragColor = vec4(vColor*(vA*uOpacity*max(0.0, f - vEdge)), 1.0); return;   // additive blending multiplies by alpha, so the light goes out once
+  }
   if (uStar > 0.5){
     // v18: the profile is measured in pixels rather than in quad coordinates. A tight core expressed in quad
     // coordinates collapses on a two-pixel point, because the nearest fragment centre already sits at r = 0.7
@@ -5329,7 +5405,7 @@ function makePoints(pos, col, size, opts){
       // v18: the star law. Every value comes from STAR, so the tuning block is the only place these are set.
       uStar:{value:opts.star?1:0}, uMLim:{value:STAR.mLim}, uMFull:{value:STAR.mFull}, uCurve:{value:STAR.curve},
       uLift:{value:STAR.lift}, uLiftD:{value:STAR.liftD}, uCorePx:{value:STAR.corePx}, uGrowPx:{value:STAR.growPx},
-      uStarMax:{value:STAR.maxPx}, uCoreSig:{value:STAR.coreSig}, uHaloSig:{value:STAR.haloSig}, uHaloAmp:{value:STAR.haloAmp}, uCut:{value:STAR.cut} },
+      uStarMax:{value:STAR.maxPx}, uCoreSig:{value:STAR.coreSig}, uHaloSig:{value:STAR.haloSig}, uHaloAmp:{value:STAR.haloAmp}, uCut:{value:STAR.cut}, ...LKU, ...(opts.light ? {} : { uLook:{value:0} }), uGain:{value:opts.gain == null ? 1 : opts.gain} },
     transparent:true, depthWrite:false, depthTest:false, blending: opts.blend || THREE.AdditiveBlending });
   const p = new THREE.Points(g, m); p.frustumCulled = false; p.renderOrder = opts.order||0; pointMats.push(m);
   return p;
@@ -5587,9 +5663,9 @@ class VolumePass extends THREE.ShaderPass {
     this.res = 0.5; this.w = 2; this.h = 2;
     this.rt = new THREE.WebGLRenderTarget(2, 2, { type: THREE.HalfFloatType, minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter, depthBuffer: false, stencilBuffer: false });
     this.comp = new THREE.ShaderPass({
-      uniforms: { tDiffuse:{value:null}, tVol:{value:null} },
+      uniforms: { tDiffuse:{value:null}, tVol:{value:null}, uSoft:{value:0} },
       vertexShader: 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }',
-      fragmentShader: 'uniform sampler2D tDiffuse, tVol; varying vec2 vUv; void main(){ vec3 s = texture2D(tDiffuse, vUv).rgb; vec4 v = texture2D(tVol, vUv); gl_FragColor = vec4(v.rgb + s*v.a, 1.0); }' });
+      fragmentShader: 'uniform sampler2D tDiffuse, tVol; uniform float uSoft; varying vec2 vUv; void main(){ vec3 s = texture2D(tDiffuse, vUv).rgb; vec4 v = texture2D(tVol, vUv); float l = dot(v.rgb, vec3(0.2126, 0.7152, 0.0722)); v.rgb = mix(v.rgb, l*vec3(1.05, 0.99, 0.93), uSoft*smoothstep(0.12, 0.6, l)); gl_FragColor = vec4(v.rgb + s*v.a, 1.0); }' });
     this.comp.uniforms.tVol.value = this.rt.texture;
   }
   setSize(w, h){ this.w = w; this.h = h; this.rt.setSize(Math.max(2, Math.round(w*this.res)), Math.max(2, Math.round(h*this.res))); }
@@ -5822,7 +5898,7 @@ function buildNamedStars(){
       type: halo ? 'Star system · Project Daybreak' : kind===2 ? 'Star' : 'Star · catalogue designation',
       desig: (halo ? 'Daybreak system' : 'Star') + (alt && !alt.startsWith('[') ? ' · '+alt : '') + (hip ? ' · HIP '+hip : ' · no HIP'), pos:p, kind:'star', idx:i, proper: kind===2, mag, dSol:d, query: alt && alt.startsWith('[') ? alt : '' });
   }
-  const p = makePoints(pos, col, sz, {tex:TEX_STAR, opacity:STAR.gain, order:4, star:true}); scene.add(p); layers.named.push(p); namedPts = p;
+  const p = makePoints(pos, col, sz, {tex:TEX_STAR, opacity:STAR.gain, order:4, star:true, light:true, gain:0.5}); scene.add(p); layers.named.push(p); namedPts = p;   // v1.6.0: gain, because the star field draws the same star underneath
   return objs;
 }
 
@@ -6415,7 +6491,7 @@ async function loadRealStars(){
     sz[i] = Math.min(60, Math.pow(10, -0.1*M));
     const hip = dv.getUint32(o+20,true); if (hip){ HIP_POS.set(hip, i); HIP_OF[i] = hip; }
   }
-  const p = makePoints(pos, col, sz, {tex:TEX_STAR, opacity:STAR.gain, order:2, star:true}); scene.add(p); layers.stars.push(p);
+  const p = makePoints(pos, col, sz, {tex:TEX_STAR, opacity:STAR.gain, order:2, star:true, light:true}); scene.add(p); layers.stars.push(p);
   p.userData.pos = pos; p.userData.M = Mv; p.userData.src = srcv; realStarsLoaded = true; realStarCount = N;
   GAIA_SHELL.loaded = NS > 0; GAIA_SHELL.total = N; return p;
 }
@@ -6438,6 +6514,10 @@ function gaiaFind(idStr){
   return -1;
 }
 // ---------- d31: star classes ----------
+// v1.6.0: every star file holds one source, so it has one set of terms (LICENSE-DATA.md). stars.wasm, starids.wasm and starcls.wasm are the
+// AT-HYG stars, stars2, starids2 and starcls2 the Gaia Catalogue of Nearby Stars, gaia to gaia10 and starcls3 the Gaia DR3 shell. The order is
+// unchanged, so a point keeps its number.
+const STARCLS_FILES = ['starcls.wasm', 'starcls2.wasm', 'starcls3.wasm'];
 // starcls.wasm: two bytes per field point in field order. Byte 0: spectral class in the low nibble (0 unknown, 1 O, 2 B, 3 A, 4 F,
 // 5 G, 6 K, 7 M, 8 L, 9 T, 10 Y, 11 carbon C/S, 12 white-dwarf type D) and evolution class in the high nibble (0 unknown, 1 main
 // sequence, 2 subgiant, 3 giant, 4 bright giant or supergiant, 5 white dwarf, 6 brown dwarf). Byte 1: where each came from
@@ -6451,9 +6531,9 @@ const CLS_SRC = ['', 'from the catalogue spectral type', 'from SIMBAD / GCNS', '
 const CLSF = { on:false, spec:new Set(), lum:new Set() };   // the classes switched OFF
 async function loadStarClasses(){
   try {
-    const r = await fetch('starcls.wasm'); if (!r.ok) throw new Error('HTTP ' + r.status);
-    const u = new Uint8Array(await r.arrayBuffer()), N = realStarCount;
-    if (u.length < N*2) throw new Error('starcls.wasm has ' + (u.length/2) + ' records for ' + N + ' stars');
+    const N = realStarCount, u = new Uint8Array(N*2); let got = 0;
+    for (const f of STARCLS_FILES){ if (got >= N*2) break; const r = await fetch(f); if (!r.ok) throw new Error(f + ' HTTP ' + r.status); const b = new Uint8Array(await r.arrayBuffer()); u.set(b.subarray(0, N*2 - got), got); got += Math.min(b.length, N*2 - got); }
+    if (got < N*2) throw new Error('the star classes have ' + (got/2) + ' records for ' + N + ' stars');
     const a = new Uint8Array(N), s = new Uint8Array(N); for (let i=0;i<N;i++){ a[i] = u[i*2]; s[i] = u[i*2+1]; }
     CLS.a = a; CLS.s = s;
     if (realPts){ realPts.geometry.setAttribute('cls', new THREE.BufferAttribute(a, 1)); realPts.material.needsUpdate = true; }
@@ -6818,7 +6898,7 @@ function planeFor(id){
 // of the globe shows through the near side the way a projected hologram does.
 function holoMat(col, opts){
   const o = opts||{};
-  return new THREE.ShaderMaterial({
+  return new THREE.ShaderMaterial({ name:'holo',
     uniforms:{ uColor:{value:new THREE.Color(col||0x7fe3ff)}, uNU:{value:o.nu||24}, uNV:{value:o.nv||12}, uGrid:{value:o.grid==null?0.55:o.grid}, uGain:{value:o.gain||1}, uRim:{value:o.rim||2.4},
                uFill:{value:o.fill==null?0.055:o.fill}, uRimK:{value:o.rimK==null?0.62:o.rimK}, uEq:{value:o.eq==null?0.16:o.eq},
                uLit:{value:o.lit?1:0}, uLitPos:{value:new THREE.Vector3()}, uLitK:{value:o.litK==null?0.55:o.litK} },
@@ -6842,7 +6922,7 @@ function holoMat(col, opts){
 }
 // flat annulus for a ringed planet or a belt seen close up: concentric hologram bands
 function holoRingMat(col){
-  return new THREE.ShaderMaterial({
+  return new THREE.ShaderMaterial({ name:'holo',
     uniforms:{ uColor:{value:new THREE.Color(col||0x7fe3ff)} },
     vertexShader:'varying vec2 vUv; void main(){ vUv=uv; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0); }',
     fragmentShader:`uniform vec3 uColor; varying vec2 vUv;
@@ -7597,6 +7677,18 @@ function updateConHiding(sys){
     o.hideLabel = hide;
   }
 }
+// v1.6.0: holograms are see-through, and the brighter sky behind them peppered them with stars. Each one gets a veil, the same
+// shape drawn before anything else in the system, which dims the sky there and nothing more. It fades with the hologram.
+const VEIL = { sys:null, n:0 };
+function veilStep(){
+  if (!skyPass.enabled || (VEIL.sys === activeSys && ++VEIL.n < 30)) return; VEIL.sys = activeSys; VEIL.n = 0; const L = [];
+  activeSys.group.traverse(m => { if (m.isMesh && m.material && m.material.name === 'holo' && !m.userData.veil) L.push(m); });
+  for (const m of L){ const u = { uV:{ value:0.35 } }, v = m.userData.veil = new THREE.Mesh(m.geometry, new THREE.ShaderMaterial({ uniforms:u, blending:THREE.MultiplyBlending, depthWrite:false, side:THREE.DoubleSide,
+      vertexShader:'void main(){ gl_Position = projectionMatrix*modelViewMatrix*vec4(position, 1.0); }', fragmentShader:'uniform float uV; void main(){ gl_FragColor = vec4(vec3(uV), 1.0); }' }));
+    v.frustumCulled = m.frustumCulled; v.renderOrder = -1000; v.raycast = () => {};
+    v.onBeforeRender = () => { const M = m.material, g = M.name !== 'holo' ? 0 : M.uniforms.uGain ? M.uniforms.uGain.value : M.uniforms.uG ? M.uniforms.uG.value : 1; u.uV.value = skyPass.enabled ? 1 - 0.65*Math.min(1, Math.max(0, g)) : 1; v.material.uniformsNeedUpdate = true; };
+    m.add(v); }
+}
 function renderSystems(){
   // pick the nearest anchor and switch the scene to it
   let best = null, bd = Infinity;
@@ -7617,7 +7709,7 @@ function renderSystems(){
         if (follow) follow.lastL = null;
         SHIFT.copy(ns); syncGcam(); } }
   }
-  sysActive = on; sysPass.enabled = on; if (!on) return;
+  sysActive = on; sysPass.enabled = on; if (skyPass.enabled !== (on && LOOK.mode === 'real')) lookApply(); if (on) LKU.uHere.value.copy(activeSys.anchor); else LKU.uHere.value.set(1e9, 1e9, 1e9); if (!on) return; veilStep();
   // v46: SHIFT - anchor is exactly zero inside a system, so this is the local camera, exact
   sysCam.position.copy(SHIFT).sub(activeSys.anchor).add(camera.position).multiplyScalar(AU_PER_LY); sysCam.quaternion.copy(camera.quaternion);
   sysCam.fov = camera.fov; sysCam.aspect = camera.aspect;
@@ -7911,6 +8003,18 @@ buildDeepSky(); buildLocalGroup(satObjs); buildHaloRings(); buildArk(); buildSys
 // v19: the volume composites over the star field, and the system scene sits in front of it. Putting the
 // volume after sysPass instead would hang galactic dust in front of the planets.
 composer.insertPass(volPass, 1); composer.insertPass(hudPass, 2); composer.insertPass(sysPass, 3);
+// v1.6.0: the star light's tone curve is for the sky. Planets, stations and the rest of a system were made for the film
+// curve and look washed out without it, so inside a system the picture goes out through the film curve, and this pass
+// first turns the sky behind it into whatever the film curve will turn back into the star light's result.
+const skyPass = new THREE.ShaderPass({ uniforms:{ tDiffuse:{value:null}, toneMappingExposure:{value:1} }, vertexShader:'varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix*modelViewMatrix*vec4(position, 1.0); }',
+  fragmentShader:`uniform sampler2D tDiffuse; uniform float toneMappingExposure; varying vec2 vUv;
+    ` + LIGHT_CURVE + `
+    void main(){ vec3 y = clamp(lightCurve(texture2D(tDiffuse, vUv).rgb), 0.0, 0.99);
+      y = mat3(0.643038, 0.059269, 0.005962, 0.311187, 0.931436, 0.063929, 0.045775, 0.009295, 0.930118)*y;   // the film curve's steps, undone in reverse
+      vec3 a = 1.0 - 0.983729*y, b = 0.0245786 - 0.4329510*y; y = (-b + sqrt(max(b*b + 4.0*a*(0.000090537 + 0.238081*y), 0.0)))/(2.0*a);
+      y = mat3(1.764741, -0.147028, -0.036337, -0.675778, 1.160252, -0.162436, -0.088963, -0.013224, 1.198773)*y;
+      gl_FragColor = vec4(y*0.6/toneMappingExposure, 0.0); }` });   // below zero is allowed: it is how the film curve gets a pure colour
+skyPass.enabled = false; composer.insertPass(skyPass, 3);
 // v51: GPU time per pass through EXT_disjoint_timer_query_webgl2 (Chrome and Edge expose it; Firefox does not,
 // and then only the CPU numbers are reported). Each pass's render is wrapped in a query; results come back a few
 // frames later and are folded into an exponential average. The unmasked renderer string is the single most useful
@@ -8295,7 +8399,7 @@ function buildCovTerritory(){
   T.fill = new THREE.Mesh(gF, new THREE.MeshBasicMaterial({ color:T.col, transparent:true, opacity:T.fillOp, side:THREE.DoubleSide, depthWrite:false, blending:THREE.AdditiveBlending }));
   T.line = new THREE.LineSegments(gL, new THREE.LineBasicMaterial({ color:T.col, transparent:true, opacity:T.lineOp, depthTest:false, depthWrite:false, blending:THREE.AdditiveBlending }));
   T.fill.renderOrder = 2; T.line.renderOrder = 3; T.fill.frustumCulled = T.line.frustumCulled = false;
-  T.group.add(T.fill); T.group.add(T.line);
+  T.group.add(T.fill); T.group.add(T.line); covTerrTint();   // v1.6.0
   const t1 = performance.now(); drapeCovTerritory();
   T.stats = { R, grid:nx + ' x ' + ny, cell:C, systems:cs.length/2, skipped, human:hs.length/2, verts:T.gxy.length/2, tris:fillI.length/3, segs:lineI.length/2,
     traceMs:Math.round(t1 - t0), drapeMs:Math.round(performance.now() - t1) };
@@ -9483,6 +9587,7 @@ $('#btnLayers').onclick = () => {
 };
 document.querySelectorAll('#layers input[type=checkbox]').forEach(cb => cb.addEventListener('change', () => {
   const L = cb.dataset.layer; if (L==='labels'){ labelRoot.style.display = cb.checked?'':'none'; return; }
+  if (L==='sring'){ SRING.on = cb.checked; return; }   // v1.6.0
   if (L==='starlabels'){ SLAB.on = cb.checked; SLAB.t = 0; return; }
   if (L==='fieldpick'){ FIELDPICK.on = cb.checked; return; }
   if (L==='gaiashell'){ setGaiaShell(cb.checked); return; }
@@ -9607,14 +9712,33 @@ $('#perfCopy').addEventListener('click', async () => {
     for (const m of pointMats) m.uniforms.uLift.value = STAR.lift;
     $('#liftv').textContent = STAR.lift.toFixed(2); }); }
 $('#idler').addEventListener('input', e => { IDLE.rate = +e.target.value; $('#idlev').textContent = IDLE.rate.toFixed(2); lastInput = performance.now(); });
-$('#exp').addEventListener('input', e => { renderer.toneMappingExposure = +e.target.value; $('#expv').textContent = (+e.target.value).toFixed(2); });
-$('#bloom').addEventListener('input', e => { bloom.strength = +e.target.value; $('#bloomv').textContent = (+e.target.value).toFixed(2); });
+$('#exp').addEventListener('input', e => { renderer.toneMappingExposure = skyPass.uniforms.toneMappingExposure.value = +e.target.value; $('#expv').textContent = (+e.target.value).toFixed(2); });
+$('#bloom').addEventListener('input', e => { LOOK.bloom = +e.target.value; lookApply(); $('#bloomv').textContent = (+e.target.value).toFixed(2); });
+// v1.6.0: the star look. Real light keeps its brightness in the numbers, and draws each star's glow itself, so the bloom is
+// turned down, and the tone curve is one that keeps colour. Classic puts both back as they were.
+function lookApply(){
+  const real = LOOK.mode === 'real', b = LOOK.bloom == null ? 0.32 : LOOK.bloom, film = !real || sysActive;   // inside a system the old curve and bloom come back, for its bodies
+  skyPass.enabled = real && sysActive;
+  LKU.uLook.value = real ? 1 : 0; LKU.uE0.value = Math.pow(2, LOOK.EV0 + LOOK.ev); LKU.uLim.value = LOOK.lim; LKU.uWing.value = LOOK.WING*LOOK.glow; LKU.uHalo.value = LOOK.HALO*LOOK.glow; LKU.uSat.value = LOOK.sat; LKU.uPix.value = RS.scale;
+  covTerrTint();
+  volPass.comp.uniforms.uSoft.value = real ? 0.75 : 0; scene.background.setHex(real ? 0x020306 : 0x03050a);
+  bloom.strength = film ? b : b*LOOK.BLOOM; bloom.threshold = film ? 0.86 : 0.9; BLU.uCap.value = film ? 1e4 : 3; BLU.uSky.value = real && sysActive ? 0.1 : 1;
+  renderer.toneMapping = film ? THREE.ACESFilmicToneMapping : THREE.NeutralToneMapping;
+  document.querySelectorAll('.lkr').forEach(e => { e.style.display = real ? '' : 'none'; });
+}
+// the old curve darkened the Covenant violet; the new one does not, so the fill is turned down to where it used to end up
+function covTerrTint(){ const T = COV_TERR; if (!T || !T.fill) return; if (LOOK.mode === 'real') T.fill.material.color.setRGB(0.29, 0.18, 0.70); else T.fill.material.color.setHex(T.col); }
+{ const S = $('#lookSel'); S.value = LOOK.mode; S.addEventListener('change', () => { LOOK.mode = S.value; try { if (S.value === 'classic') localStorage.setItem('daybreak.starlook', 'classic'); else localStorage.removeItem('daybreak.starlook'); } catch(e){} lookApply(); });
+  for (const [id, k, f] of [['lkEv', 'ev', v => (v > 0 ? '+' : '') + v.toFixed(1)], ['lkLim', 'lim', v => 'mag ' + v.toFixed(1)], ['lkGlow', 'glow', v => v.toFixed(2)], ['lkSat', 'sat', v => v.toFixed(2)]])
+    $('#' + id).addEventListener('input', e => { LOOK[k] = +e.target.value; $('#' + id + 'V').textContent = f(LOOK[k]); lookApply(); });
+  lookApply(); }
 function resetMap(){
   FILT.hum.ghost = true; FILT.cov.ghost = true; FILT.fac.ghost = true; clearFilters(); FTREE.q = ''; $('#fq').value = ''; FTREE.open.clear(); filterTabTo('hum');
   document.querySelectorAll('#layers input[type=checkbox]').forEach(cb => {
     if (cb.checked !== cb.defaultChecked){ cb.checked = cb.defaultChecked; cb.dispatchEvent(new Event('change')); }
   });
   { const v = $('#volq'); if (v.value !== 'auto'){ v.value = 'auto'; v.dispatchEvent(new Event('change')); } }
+  { const v = $('#lookSel'); if (v.value !== 'real'){ v.value = 'real'; v.dispatchEvent(new Event('change')); } }   // v1.6.0
   { const v = $('#fcap'); if (v.value !== '120'){ v.value = '120'; v.dispatchEvent(new Event('change')); } }
   { const v = $('#planeSel'); if (v.value !== 'gal'){ v.value = 'gal'; v.dispatchEvent(new Event('change')); } }
   { const v = $('#distSrc'); if (v.value !== 'gaia'){ v.value = 'gaia'; v.dispatchEvent(new Event('change')); } }
@@ -9723,7 +9847,7 @@ const isCharted = o => o.halo || o.kind === 'cov' || o.kind === 'scen' || o.kind
 // or behind the camera, so it never floats over empty sky with nothing under it.
 const xhair = $('#xhair');
 function stepXhair(){
-  if (!selected){ xhair.hidden = true; return; }
+  if (!selected || SRING.shown){ xhair.hidden = true; return; }
   const v = screenOf(selected);
   if (v.z > 1 || v.x < -1.05 || v.x > 1.05 || v.y < -1.05 || v.y > 1.05){ xhair.hidden = true; return; }
   xhair.hidden = false;
@@ -9737,7 +9861,7 @@ function niceScale(){
   SCALE_LY = per100; SCALE_K = 2*Math.tan(camera.fov/2*D2R)/innerHeight*100;
   { const t = fmtLy(nice), w = (100*nice/per100).toFixed(1)+'px'; if (RO.sc !== t){ RO.sc = t; RO.eSc.textContent = t; } if (RO.bar !== w){ RO.bar = w; RO.eBar.style.width = w; } }
 }
-function resize(){ renderer.setPixelRatio(RS.scale); composer.setPixelRatio(RS.scale); renderer.setSize(innerWidth, innerHeight, false); composer.setSize(innerWidth, innerHeight); camera.aspect=innerWidth/innerHeight; camera.updateProjectionMatrix(); syncGcam(); }
+function resize(){ LKU.uPix.value = RS.scale; renderer.setPixelRatio(RS.scale); composer.setPixelRatio(RS.scale); renderer.setSize(innerWidth, innerHeight, false); composer.setSize(innerWidth, innerHeight); camera.aspect=innerWidth/innerHeight; camera.updateProjectionMatrix(); syncGcam(); }
 addEventListener('resize', resize);
 // v10: promote the nearest network shield worlds to real markers. The full set stays one Points draw call at every zoom; only SW_LOD of
 // them ever become geometry, so the cost does not scale with 673. The nearest-set is recomputed on a slow cadence rather than every frame,
@@ -9841,7 +9965,7 @@ function frame(now){
   if ((follow || LOCK) && !fly && sysActive && activeSys) camCatchUp();   // v1.4.3
   const solD = camD(SUN);
   stepSectorPlane(solD); stepRefPlane(solD); stepGalPlane(solD);
-  LGRID.clear();
+  LGRID.clear(); stepRing(now, dt);   // v1.6.0: before the labels, so they keep clear of its cards
   for (const L of labelOrder()){
     const o=L.o; let show = true;
     if (L.cls==='star') show = !sysActive && solD < 2500 && (!CLSF.on || clsShowNamed(o));
@@ -10895,7 +11019,7 @@ if (sol) slipSet('From', sol);
 // remembered in localStorage 'daybreak.savedir'; a recovery copy in the app's local data folder); in a plain browser
 // files download and upload instead, and the recovery copy and the last scenario live in localStorage.
 var SCEN = null;
-const SCEN_SCHEMA = 5, SCEN_APP = '1.5.0', SCEN_FORMAT = 'daybreak-scenario';
+const SCEN_SCHEMA = 5, SCEN_APP = '1.6.0', SCEN_FORMAT = 'daybreak-scenario';
 const SCEN_STATUS = [
   ['surveyed', 'Surveyed', 'Visited and charted. Nobody holds it.'],
   ['claimed', 'Claimed', 'Claimed by the faction, with no one living there.'],
@@ -11305,7 +11429,7 @@ function scenBuildMarkers(){
   if (n){ const pos = new Float32Array(n*3), col = new Float32Array(n*3), sz = new Float32Array(n);
     SCEN.objs.forEach((o, i) => { const s = o.scen, c = SCEN_SPEC_RGB[s.spec] || [1, 1, 1], M = isFinite(s.absMag) ? s.absMag : scenDefaultAbsMag(s.spec, s.lum);
       pos[i*3] = o.pos.x; pos[i*3+1] = o.pos.y; pos[i*3+2] = o.pos.z; col[i*3] = c[0]; col[i*3+1] = c[1]; col[i*3+2] = c[2]; sz[i] = s.point ? 0 : Math.min(60, Math.pow(10, -0.1*M)); });
-    SCEN.pts = makePoints(pos, col, sz, { tex:TEX_STAR, opacity:STAR.gain, order:4, star:true }); SCEN.pts.userData.base = sz.slice(); scene.add(SCEN.pts); }
+    SCEN.pts = makePoints(pos, col, sz, { tex:TEX_STAR, opacity:STAR.gain, order:4, star:true, light:true }); SCEN.pts.userData.base = sz.slice(); scene.add(SCEN.pts); }
 }
 function scenHexRGB(h){ const m = /^#?([0-9a-f]{6})$/i.exec(h || ''); if (!m) return [0.81, 0.84, 0.88]; const v = parseInt(m[1], 16); return [(v >> 16 & 255)/255, (v >> 8 & 255)/255, (v & 255)/255]; }
 function scenPaint(){
@@ -14084,7 +14208,7 @@ const sydPxK = () => 2*Math.tan(sysCam.fov*D2R/2)/Math.max(1, innerHeight);   //
 
 // the hologram finish for any shape: a bright rim, a faint fill, a slow scan line. Edges are drawn by sydEdges.
 function sydHoloMat(col, gain){
-  return new THREE.ShaderMaterial({ uniforms:{ uC:{ value:new THREE.Color(col) }, uG:{ value:gain || 1 } }, transparent:true, blending:THREE.AdditiveBlending, depthWrite:false, side:THREE.DoubleSide,
+  return new THREE.ShaderMaterial({ name:'holo', uniforms:{ uC:{ value:new THREE.Color(col) }, uG:{ value:gain || 1 } }, transparent:true, blending:THREE.AdditiveBlending, depthWrite:false, side:THREE.DoubleSide,
     vertexShader:'varying vec3 vN; varying vec3 vP; void main(){ vN = normalize(normalMatrix*normal); vec4 mv = modelViewMatrix*vec4(position, 1.0); vP = mv.xyz; gl_Position = projectionMatrix*mv; }',
     fragmentShader:`uniform vec3 uC; uniform float uG; varying vec3 vN; varying vec3 vP;
       void main(){ float f = pow(1.0 - abs(dot(normalize(vN), normalize(-vP))), 1.7); float sc = 0.86 + 0.14*sin(gl_FragCoord.y*1.4); gl_FragColor = vec4(uC*(0.085 + 0.42*f)*sc*uG, 1.0); }` }); }
@@ -14754,6 +14878,131 @@ async function laneExport(what, keys){
   SCEN.importMsg = `Exported ${rows.length.toLocaleString('en-GB')} rows to ${esc(scenFileName(p))}`; renderScenPanel();
 }
 
+// ---------- v1.6.0: the selection ring ----------
+// The selected star is circled, with what the map knows about it set round the ring. The ring is one screen-space quad in
+// the head-up scene, so it takes the map's glow; the ellipse and the upright inside it are real 3D lines, the galactic
+// plane and galactic north through the star, on a sphere whose outline is the ring. So the ring has a true radius in light
+// years, written at its foot. The cards are ordinary page elements that ride with it and let the pointer through.
+const SRING = { on:true, o:null, k:0, R:0, W:0, lay:'', key:'', shown:false, cards:[], col:new THREE.Color(), sc:'' };
+const SRING_COL = { human:'#63f0ff', cov:'#c79bff', star:'#ffd9a0', scen:'#ffb04d' };
+{
+  const m = new THREE.ShaderMaterial({ transparent:true, depthTest:false, depthWrite:false, blending:THREE.AdditiveBlending,
+    uniforms:{ uC:{value:new THREE.Vector2()}, uS:{value:new THREE.Vector2()}, uR:{value:100}, uH:{value:150}, uK:{value:0}, uT:{value:0}, uP:{value:1}, uCol:{value:new THREE.Color()} },
+    vertexShader:`uniform vec2 uC, uS; uniform float uH; varying vec2 vP; void main(){ vP = position.xy*uH; gl_Position = vec4(uC + position.xy*uS, 0.0, 1.0); }`,
+    fragmentShader:`uniform float uR, uH, uK, uT, uP; uniform vec3 uCol; varying vec2 vP;
+      float band(float x, float w){ return exp(-x*x/(w*w)); }
+      float arc(float a, float c, float h, float s){ float d = abs(mod(a - c + 3.14159265, 6.2831853) - 3.14159265); return 1.0 - smoothstep(h - s, h + s, d); }
+      void main(){
+        float r = length(vP); if (r < uR*0.5 || r > uH) discard;
+        float a = atan(vP.y, vP.x), g = (a + 3.14159265)/6.2831853, seen = 1.0 - smoothstep(uK*1.06 - 0.06, uK*1.06, abs(fract(g + 0.25)*2.0 - 1.0));
+        float dr = r - uR;
+        // the bright line, with two slow highlights running round it, and its glow falling mostly inwards
+        float hi = 0.5 + 0.9*pow(0.5 + 0.5*cos(a - uT*0.35), 6.0) + 0.6*pow(0.5 + 0.5*cos(a + 2.1 + uT*0.22), 10.0);
+        vec3 c = mix(uCol, vec3(1.0), 0.45*clamp(hi - 0.7, 0.0, 1.0))*band(dr, 1.05*uP)*hi*1.5;
+        c += uCol*hi*(dr < 0.0 ? 0.13*exp(dr/(uR*0.085))*smoothstep(uR*0.5, uR*0.72, r) : 0.11*exp(-dr/(uR*0.04)))*(1.0 - smoothstep(uH - 26.0, uH, r));
+        // graduations: every 5 degrees inside the line, longer every 30
+        float deg = a*57.29578, t5 = abs(fract(deg/5.0 + 0.5) - 0.5)*5.0*0.0174533*r, t30 = abs(fract(deg/30.0 + 0.5) - 0.5)*30.0*0.0174533*r;
+        c += uCol*0.34*band(t5, 0.7*uP)*step(uR - 9.0, r)*step(r, uR - 4.0) + uCol*0.8*band(t30, 0.8*uP)*step(uR - 14.0, r)*step(r, uR - 4.0);
+        // the outer brackets, facing the cards
+        float o = arc(a, 0.0, 0.30, 0.004) + arc(a, 3.14159265, 0.30, 0.004) + arc(a, 0.80, 0.16, 0.004) + arc(a, -0.80, 0.16, 0.004) + arc(a, 2.3416, 0.16, 0.004) + arc(a, -2.3416, 0.16, 0.004);
+        c += uCol*0.75*band(r - uR - 9.0, 0.95*uP)*o;
+        gl_FragColor = vec4(c*seen, 1.0); }` });
+  const q = SRING.quad = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), m); q.frustumCulled = false; q.renderOrder = 40; q.visible = false; hudScene.add(q);
+  const P = [], N = 128, at = t => [Math.cos(t), 0, Math.sin(t)];
+  for (let i = 0; i < N; i++) P.push(...at(i/N*2*Math.PI), ...at((i + 1)/N*2*Math.PI));
+  for (let i = 0; i < 12; i++){ const [x, , z] = at(i/12*2*Math.PI), k = i % 3 ? 0.95 : 0.88; P.push(x, 0, z, x*k, 0, z*k); }
+  P.push(0, 0.1, 0, 0, 1, 0,  0, -0.1, 0, 0, -1, 0,  -0.025, 0.93, 0, 0, 1, 0,  0.025, 0.93, 0, 0, 1, 0);   // galactic north carries the arrow
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(new Float32Array(P), 3));
+  SRING.ball = new THREE.LineSegments(g, new THREE.LineBasicMaterial({ transparent:true, opacity:0, depthTest:false, depthWrite:false, blending:THREE.AdditiveBlending }));
+  SRING.ball.frustumCulled = false; SRING.ball.renderOrder = 39; SRING.ball.visible = false; hudScene.add(SRING.ball);
+  const el = SRING.el = document.createElement('div'); el.id = 'sring'; el.hidden = true; labelRoot.appendChild(el);
+  SRING.svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); el.appendChild(SRING.svg);
+  SRING.foot = document.createElement('div'); SRING.foot.className = 'sfoot'; el.appendChild(SRING.foot);
+}
+const SRING_FAR = 5000;   // light years from the camera; further out the ring would circle half the galaxy, so the crosshair takes over
+const sringKind = o => o && (o.kind === 'star' || o.kind === 'sol' || o.kind === 'cov' || o.kind === 'field' || o.kind === 'scen');
+const sringField = o => o.kind === 'field' ? o.fidx : o.kind === 'cov' ? (o.cov && o.cov.fidx != null ? o.cov.fidx : -1) : o.hip && HIP_POS.has(o.hip) ? HIP_POS.get(o.hip) : -1;
+// the six cards: [heading, main line, small lines]. An empty card is left out.
+function sringData(o){
+  const fi = realStarsLoaded ? sringField(o) : -1, r = fi >= 0 ? starIdRec(fi) : null, M = fi >= 0 ? realPts.userData.M[fi] : null;
+  const dS = o.pos.distanceTo(SUN), sol = o.kind === 'sol', own = o.kind === 'scen' ? sringRec(o) : null, ct = fi >= 0 ? clsText(fi) : null, cap = s => s ? s.charAt(0).toUpperCase() + s.slice(1) : '';
+  const v = o.pos.clone().sub(SUN), gl = ((Math.atan2(-v.z, v.x)/D2R) + 360) % 360, gb = Math.asin(v.y/(v.length() || 1))/D2R;
+  const sp = sol ? 'G2V' : r && r.spect ? r.spect.replace(/\.{2,}$/, '').replace(/I(A|B|AB)\b/g, (m, x) => 'I' + x.toLowerCase()) : '', kin = t => cap(t.replace(/ \(.*/, '').replace(' main-sequence star', ' main sequence')), C = [];
+  C.push([null, scenTitle(o), [sol ? 'Home' : 'l ' + gl.toFixed(1) + '°   b ' + (gb >= 0 ? '+' : '−') + Math.abs(gb).toFixed(1) + '°']]);
+  C.push(['Distance from Sol', sol ? '0 ly' : dS < 100 ? dS.toFixed(1) + ' ly' : fmt(dS) + ' ly', sol ? [] : [(dS < 1000 ? (dS/LY_PER_PC).toFixed(1) : fmt(dS/LY_PER_PC)) + ' pc', signLy(Math.round(o.pos.y)).replace('-', '−') + ' off the plane']]);
+  { const Mv = sol ? 4.83 : own && !own.point && !own.exotic && Number.isFinite(+own.absMag) ? +own.absMag : M, L = []; let main = '';
+    if (Mv != null){ const lum = Math.pow(10, -0.4*(Mv - 4.83)), app = sol ? -26.7 : Mv + 5*Math.log10(Math.max(1e-6, dS/LY_PER_PC)) - 5, n = x => x.toFixed(2).replace('-', '−');
+      main = 'mag ' + n(app); L.push('absolute ' + n(Mv)); if (!sol) L.push((lum >= 100 ? fmt(lum) : lum >= 1 ? lum.toFixed(1) : lum >= 0.001 ? lum.toFixed(3) : lum.toExponential(1)) + ' × the Sun');
+      const ps = sp ? sydStarProps(null, sp) : null; if (ps && ps.teff) L.push('≈ ' + fmt(Math.round(ps.teff/10)*10) + ' K'); }
+    C.push(['Brightness from Sol', main, L]); }
+  C.push(['Star type', sp || (ct && ct.text !== 'not classified' ? kin(ct.text) : own ? kin(clsTextOf(own) || 'new star') : ''), sp && ct && ct.text !== 'not classified' ? [kin(ct.text)] : []]);
+  { let h = '', m = '', L = [];
+    if (sol){ h = 'Region'; m = 'SolCore'; }
+    else if (o.cov){ h = 'Covenant'; m = o.cov.domain ? o.cov.domain + ' domain' : o.cov.region; L = [o.cov.domain ? o.cov.region : '', o.cov.quartal ? o.cov.quartal + ' quartal' : '']; }
+    else if (o.db){ h = 'Human Sphere'; m = o.db.quad === 'SolCore' ? 'SolCore' : o.db.sector; L = o.db.quad === 'SolCore' ? [] : [o.db.quad, o.db.band ? o.db.band.replace(' LY', ' ly') + ' band' : '']; }
+    else if (r && r.con){ h = 'Constellation'; const k = conObjs.find(c => c.abbr === r.con); m = k ? k.name : r.con; }
+    else if (fi >= 0){ h = 'Placed by'; m = STAR_SRC_NAME[realPts.userData.src[fi]] || ''; }
+    const f = sringFac(o); if (f){ L.unshift(m ? h + ': ' + m : ''); h = 'Faction'; m = f; }
+    C.push([h, m, L.filter(Boolean).slice(0, 3)]); }
+  { const W = (o.cov ? o.cov.worlds : o.db ? o.db.worlds.filter(w => w.d === 2) : []).map(w => w.n), ids = [r && r.hip || (o.hip ? 'HIP ' + o.hip : ''), r && r.hd, r && !r.hip && r.gl, !r && GAIA_ID && fi >= fieldBase ? 'Gaia DR3 ' + GAIA_ID[fi - fieldBase] : r && !r.hip && !r.hd ? r.gaia : ''].filter(Boolean);
+    const nW = W.length > 1 && (W[0] + W[1]).length <= 18 ? 2 : 1;   // two names if they are short, else one
+    if (W.length) C.push(['Worlds', W.slice(0, nW).join(', ') + (W.length > nW ? ' + ' + (W.length - nW) : ''), ids.slice(0, 2).length ? [ids.slice(0, 2).join(' · ')] : []]);
+    else C.push(['Catalogues', ids[0] || '', ids.slice(1, 3)]); }
+  return C;
+}
+function sringFac(o){ const id = o.scenD ? o.scenD.faction : o.kind === 'scen' ? sringRec(o).faction : null; return id ? scenFacName(id) || '' : ''; }
+const sringRec = o => (SCEN && SCEN.doc && SCEN.doc.customStars.find(s => o.id === 'scen-' + s.uuid.replace(/-/g, '').slice(0, 12))) || {};
+function sringColour(o){ const id = o.scenD ? o.scenD.faction : o.kind === 'scen' ? sringRec(o).faction : null, f = id && SCEN.doc ? SCEN.doc.factions.find(x => x.id === id) : null;
+  return f && f.colour ? f.colour : o.kind === 'scen' ? SRING_COL.scen : o.cov ? SRING_COL.cov : o.halo || o.kind === 'sol' ? SRING_COL.human : SRING_COL.star; }
+// cards 0 to 2 go down the right side, 3 to 5 down the left. A side with no room for them is left empty, and the ring
+// shrinks before that happens.
+function sringLayout(){
+  const cs = getComputedStyle(document.documentElement), lw = parseFloat(cs.getPropertyValue('--lw')) || 14, rw = parseFloat(cs.getPropertyValue('--rw')) || 14;
+  const cx = innerWidth/2, fr = innerWidth - rw - cx - 12, fl = cx - lw - 12, H = innerHeight - 52, GAP = 46, CW = 186;
+  const R = SRING.R = Math.round(clamp(Math.min(fr, fl) - GAP - CW, 92, Math.min(0.25*H, 250)));
+  const side = [fr >= R + GAP + 120, fl >= R + GAP + 120], w = [Math.min(270, fr - R - GAP), Math.min(270, fl - R - GAP)];
+  SRING.svg.textContent = ''; let i = 0;
+  for (const c of SRING.cards){ const s = c.i < 3 ? 0 : 1, row = c.i % 3, sg = s ? -1 : 1;
+    c.el.style.display = side[s] ? '' : 'none'; if (!side[s]) continue;
+    c.el.style.maxWidth = w[s] + 'px'; if (!c.i){ const m = c.el.querySelector('.m'); let f = 25; m.style.fontSize = ''; while (m.scrollWidth > m.clientWidth && f > 13) m.style.fontSize = --f + 'px'; }   // a long name is set smaller, not cut
+    const h = c.el.offsetHeight, y = row === 1 ? 0 : (row ? 1 : -1)*Math.max(R*0.80, 104), x = R + GAP;
+    c.box = [sg*x, y - h/2, h, c.el.offsetWidth];
+    c.el.style[s ? 'right' : 'left'] = x + 'px'; c.el.style[s ? 'left' : 'right'] = 'auto'; c.el.style.top = (y - h/2).toFixed(1) + 'px';
+    const a = row === 1 ? 0 : (row ? 1 : -1)*0.80, r0 = R + 13, px = sg*Math.cos(a)*r0, py = Math.sin(a)*r0, l = document.createElementNS('http://www.w3.org/2000/svg', 'polyline');
+    const ex = sg*Math.max(x - 16, Math.abs(px) + 4); l.setAttribute('points', `${px.toFixed(1)},${py.toFixed(1)} ${ex.toFixed(1)},${y.toFixed(1)} ${sg*x},${y.toFixed(1)}`); l.setAttribute('pathLength', '1'); l.style.setProperty('--i', i++); SRING.svg.appendChild(l); }
+  SRING.foot.style.top = (R + 16) + 'px'; document.body.classList.toggle('sringnm', side[0]);   // with no room for the name card, the map label keeps the name
+}
+function sringFill(o){
+  for (const c of SRING.cards) c.el.remove(); SRING.cards = [];
+  sringData(o).forEach(([h, m, L], i) => { if (!m) return; const el = document.createElement('div'); el.className = 'scard' + (i > 2 ? ' l' : '') + (i ? '' : ' nm'); el.style.setProperty('--i', i % 3 + (i > 2 ? 1 : 0));
+    const add = (cl, t) => { const d = document.createElement('div'); d.className = cl; d.textContent = t; el.appendChild(d); }; if (h) add('h', h); add('m', m); for (const t of L) add('s', t);
+    SRING.el.appendChild(el); SRING.cards.push({ i, el, box:null }); });
+  SRING.col.set(sringColour(o)); SRING.el.style.setProperty('--rc', '#' + SRING.col.getHexString()); SRING.quad.material.uniforms.uCol.value.copy(SRING.col); SRING.ball.material.color.copy(SRING.col);
+}
+const sringWants = () => SRING.on && sringKind(selected) && !sysActive && camD(selected.pos) < SRING_FAR && !SYD.open && !laneForm() && !(SCEN && SCEN.placing) && layers.labelsOn !== false;
+// returns true while the ring stands in for the small crosshair
+function stepRing(now, dt){
+  const o = sringWants() ? selected : null, v = o ? screenOf(o) : null, vis = !!v && v.z <= 1 && Math.abs(v.x) < 1.6 && Math.abs(v.y) < 1.6;
+  if (vis !== SRING.shown){ SRING.shown = vis; SRING.el.hidden = !vis; SRING.quad.visible = SRING.ball.visible = vis; document.body.classList.toggle('sringon', vis); if (!vis){ SRING.o = null; SRING.k = 0; } }
+  if (!vis) return false;
+  const x = (v.x + 1)/2*innerWidth, y = (1 - v.y)/2*innerHeight, key = o.id + '|' + CLS.ready + SID.ready + '|' + scenTitle(o) + '|' + sringFac(o) + '|' + SRING_REV.n, root = document.documentElement.style, lay = innerWidth + 'x' + innerHeight + root.getPropertyValue('--lw') + root.getPropertyValue('--rw');
+  if (SRING.o !== o || SRING.key !== key){ const fresh = SRING.o !== o; SRING.o = o; SRING.key = key; sringFill(o); SRING.lay = '';
+    if (fresh){ SRING.k = 0; SRING.el.classList.remove('built'); void SRING.el.offsetWidth; } }
+  if (SRING.lay !== lay){ SRING.lay = lay; sringLayout(); }
+  if (SRING.k < 1){ SRING.k = Math.min(1, SRING.k + dt/0.7); if (SRING.k > 0.25) SRING.el.classList.add('built'); }
+  const tf = `translate(${x.toFixed(1)}px,${y.toFixed(1)}px)`; if (tf !== SRING.tf){ SRING.tf = tf; SRING.el.style.transform = tf; }
+  const e = 1 - Math.pow(1 - SRING.k, 3), R = SRING.R*(0.86 + 0.14*e), H = R + 60, u = SRING.quad.material.uniforms;
+  u.uC.value.set(v.x, v.y); u.uS.value.set(H*2/innerWidth, H*2/innerHeight); u.uR.value = R; u.uH.value = H; u.uK.value = e; u.uT.value = (now*0.001) % 6283.185; u.uP.value = Math.max(1, 1/RS.scale);
+  // the sphere whose outline, seen in perspective, is the ring
+  const s = R*2*Math.tan(camera.fov/2*D2R)/innerHeight, W = SRING.W = camD(o.pos)*s/Math.sqrt(1 + s*s);
+  SRING.ball.position.copy(o.viewPos || o.pos); SRING.ball.scale.setScalar(W); SRING.ball.material.opacity = 0.42*e;
+  const t = 'ring radius ' + fmtLy(W); if (t !== SRING.sc){ SRING.sc = t; SRING.foot.textContent = t; }
+  // map labels keep clear of the cards
+  for (const c of SRING.cards) if (c.box && c.el.style.display !== 'none'){ const [bx, by, h, w] = c.box; lgMarkBox(x + bx + Math.sign(bx)*w/2, y + by - 4, y + by + h + 4, w/2 + 8); }
+  return true;
+}
+const SRING_REV = { n:0 };   // raised by anything that changes what a card says
+
 scenStartup();
 
 buildRefPlane(); buildGalPlane(); applyRefLabels();
@@ -14773,7 +15022,8 @@ Object.assign(window.DAYBREAK_MAP, { sydBhR, sydBhPh, sydBhIsco, sydHwS, sydHwP,
 Object.defineProperty(window.DAYBREAK_MAP, 'follow', { get:() => follow });
 Object.defineProperty(window.DAYBREAK_MAP, 'lock', { get:() => LOCK });
 Object.assign(window.DAYBREAK_MAP, { SBAR, camLock, sysContents, sydArtCol, sydFin, sydElevAuto, sydDiscAuto, sfsClash, sydDayTxt, sydMassOf, lposOf, scenMissed, sydGround, scenGalaxyAt, scenNum });   // v1.4.3, v1.4.5
-Object.assign(window.DAYBREAK_MAP, { LANES, laneNode, laneObj, lanePos, laneLegs, laneNeeds, laneFit, laneNew, laneEdit, laneSave, laneClose, regionNew, regionEdit, regionSave, regionCross, regionSpot, laneExportRows, LANE_COLS, LANE_HOU, laneCheck, lanePick, laneScr, laneSig, slipLegClass, slipKey, scenExportDialog, esc });   // v1.5.0   // v1.4.1: for the tests (Object.assign would copy the value once)
+Object.assign(window.DAYBREAK_MAP, { LANES, laneNode, laneObj, lanePos, laneLegs, laneNeeds, laneFit, laneNew, laneEdit, laneSave, laneClose, regionNew, regionEdit, regionSave, regionCross, regionSpot, laneExportRows, LANE_COLS, LANE_HOU, laneCheck, lanePick, laneScr, laneSig, slipLegClass, slipKey, scenExportDialog, esc });   // v1.5.0
+Object.assign(window.DAYBREAK_MAP, { SRING, sringData, sringColour, LOOK, LKU, lookApply, bloom, renderer, get realPts(){ return realPts; }, CLS, SID, pickField });   // v1.6.0   // v1.4.1: for the tests (Object.assign would copy the value once)
 function route(){ const m = location.hash.match(/#\/obj\/([a-z0-9-]+)/); if (m){ const o=objById(m[1]); if (o){ showObject(o); return true; } } return false; }
 showCatalogue();
 if (!route()){ camera.position.copy(home.pos).multiplyScalar(1.6); flyTo(home.target, home.pos, 3200); }

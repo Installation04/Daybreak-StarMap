@@ -1,6 +1,6 @@
 # Daybreak Star Map
 
-Version 1.5.0.
+Version 1.6.0.
 
 A GPU-accelerated 3D star map of the Project Daybreak universe, laid over the real Milky Way: the Human Sphere and the Covenant Sphere, their slipspace routes and a route calculator with the revised CODEN drive figures, the Halo Array and the Ark, and a field of 5,589,167 catalogue stars, each with a spectral and evolution class, with the nebulae, clusters and Local Group galaxies around them. Built by Faber and Tacitus.
 
@@ -8,7 +8,9 @@ Scenarios. The map can hold a scenario: a separate file of factions, designated 
 
 System designer. Any star can be given a system of its own: stars, planets, moons, belts, comets, Oort clouds, stations and megastructures, placed by realistic orbits or anywhere you like. Designs save in the scenario file, and the built-in systems can be copied and reverted.
 
-Version 1.5.0 lets you draw your own slip lanes and regions in a scenario. Click stars in order to draw a lane, and each leg is checked against the drive you pick. A lane is established, proposed or lost, and any lane can count as an established route in the calculator. They're drawn dashed so they can't be mistaken for the charted routes. You can save a calculated route to the scenario and open it again later. A region is a name on the map, with a boundary if you want one. Lanes export as a CSV or as points for Houdini.
+Version 1.6.0 gives the stars a new look. How bright a star appears now depends on how much of its light would really reach you, so bright ones glow, faint ones are points, and you can see their colours. If you preferred the old look, or the new one runs slowly, pick Classic under Star look in Settings. When you click a star, a ring now circles it with its distance, brightness, type and worlds written round the outside. The licence notes have been corrected too: the Gaia star files are for non-commercial use only. Each star file now holds the stars of one catalogue, so it's easier to see which licence applies.
+
+Version 1.5.0 let you draw your own slip lanes and regions in a scenario. Click stars in order to draw a lane, and each leg is checked against the drive you pick. A lane is established, proposed or lost, and any lane can count as an established route in the calculator. They're drawn dashed so they can't be mistaken for the charted routes. You can save a calculated route to the scenario and open it again later. A region is a name on the map, with a boundary if you want one. Lanes export as a CSV or as points for Houdini.
 
 Version 1.4.5 let new stars be placed in other galaxies and at any height above or below the plane, by typing, by slider or by clicking the map. Line installations (called Line stations before) can stand on a world's surface as well as orbit it, cities can be marked as destroyed and leave a ruin on the ground, attached stations stand upright, and orbital rings no longer ask for a latitude and longitude they never used.
 
@@ -34,8 +36,9 @@ then open http://localhost:8080/. A browser will not load the map's binaries fro
 
 ## Layout
 
-    app/            the map: index.html, the star field (stars.wasm, stars2.wasm, starids.wasm, starids2.wasm,
-                    gaia.wasm to gaia10.wasm: the Gaia DR3 shell out to 400 pc, starcls.wasm: the star classes),
+    app/            the map: index.html, the star field (stars, starids and starcls.wasm: the AT-HYG stars, their
+                    identifiers and classes; stars2, starids2 and starcls2.wasm: the Gaia Catalogue of Nearby Stars;
+                    gaia.wasm to gaia10.wasm and starcls3.wasm: the Gaia DR3 shell out to 400 pc),
                     clouds.wasm, tex/, help/, fonts/
     src-tauri/      the desktop shell (Tauri 2)
     tools/          build_release.py (turns a published page into app/index.html), serve.py
@@ -53,11 +56,11 @@ Install [Rust](https://www.rust-lang.org/tools/install) and Node, then
 
 ## Sources and credits
 
-Every source is credited in the app's About sheet (the ⓘ button) and listed in [CREDITS.md](CREDITS.md). In short: lore and placements from the [Project Daybreak Wiki](https://daybreak.miraheze.org/) (CC BY-SA 4.0) and the Daybreak charts by Tacitus; stars from [AT-HYG](https://codeberg.org/astronexus/athyg) v4.0 (CC BY-SA 4.0), the Gaia Catalogue of Nearby Stars, a Gaia DR3 shell out to 400 pc (ESA Gaia Archive) and SIMBAD, with 2MASS and CATWISE names; deep-sky objects from Harris (globular clusters), Green (supernova remnants), McConnachie (Local Group) and Wikipedia; constellation figures from Stellarium; planet textures from Solar System Scope (CC BY 4.0) and NASA 3D Resources (public domain); three.js (MIT); fonts under the SIL Open Font Licence.
+Every source is credited in the app's About sheet (the ⓘ button) and listed in [CREDITS.md](CREDITS.md). In short: lore and placements from the [Project Daybreak Wiki](https://daybreak.miraheze.org/) (CC BY-SA 4.0) and the Daybreak charts by Tacitus; stars from [AT-HYG](https://codeberg.org/astronexus/athyg) v4.0 (CC BY-SA 4.0), the Gaia Catalogue of Nearby Stars, a Gaia DR3 shell out to 400 pc (ESA Gaia Archive; Gaia data CC BY-NC 3.0 IGO) and SIMBAD, with 2MASS and CATWISE names; deep-sky objects from Harris (globular clusters), Green (supernova remnants), McConnachie (Local Group) and Wikipedia; constellation figures from Stellarium; planet textures from Solar System Scope (CC BY 4.0) and NASA 3D Resources (public domain); three.js (MIT); fonts under the SIL Open Font Licence.
 
 ## Licence
 
-The map's own code (the page's scripts, the desktop shell, the tools) is released under the [MIT Licence](LICENSE). The Daybreak placement data embedded in the page (system positions, routes, regions, the Covenant feature names) and the star-field binaries derived from the catalogues are released under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), matching the wiki and the catalogues they derive from; see [LICENSE-DATA.md](LICENSE-DATA.md). Third-party data and images keep their own terms, listed in CREDITS.md.
+The map's own code (the page's scripts, the desktop shell, the tools) is released under the [MIT Licence](LICENSE). The Daybreak placement data embedded in the page (system positions, routes, regions, the Covenant feature names) and the AT-HYG star files are released under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), matching the wiki and AT-HYG. The Gaia star files are under [CC BY-NC 3.0 IGO](https://creativecommons.org/licenses/by-nc/3.0/igo/), which means non-commercial use only. The app includes them, so the same goes for the app as a whole. [LICENSE-DATA.md](LICENSE-DATA.md) lists the terms file by file. Third-party data and images keep their own terms, listed in CREDITS.md.
 
 ## Reporting an error
 
