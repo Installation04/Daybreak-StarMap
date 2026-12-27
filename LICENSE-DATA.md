@@ -1,6 +1,6 @@
 # Data licence
 
-Daybreak Star Map, version 1.6.0.
+Daybreak Star Map, version 1.6.1.
 
 The map's data comes from several sources, and each part keeps the terms of the source it came from. From version 1.6.0 each star file holds the stars of one catalogue and has the licence shown below. The exception is the SIMBAD entries in some of those files, which keep SIMBAD's terms (see further down).
 

@@ -741,6 +741,29 @@ p.snote{margin:10px 0 0;font-size:11px;line-height:1.5;color:var(--mute);border-
 .lkey span{display:flex;align-items:center;gap:6px}
 .lkey i{width:12px;height:3px;border-radius:2px;background:currentColor}
 .lleg.g,.lkey .g{color:#7be0a0}.lleg.a,.lkey .a{color:#ffc46b}.lleg.r,.lkey .r{color:#ff8f7a}
+/* v1.6.1: search boxes in the lane and region forms, folding sections, a region's systems */
+#scen .lfind .plist{position:static;margin-top:4px;box-shadow:none;max-height:210px}
+#scen .lfind .plist button.on{background:rgba(127,227,255,.16)}
+#scen .lfind .plist button:hover{background:rgba(127,227,255,.12)}
+#scen .lfind .plist .t{white-space:nowrap}
+button.sgrp{display:flex;align-items:center;gap:7px;width:100%;background:none;border-width:1px 0 0;border-radius:0;text-align:left;cursor:pointer}
+button.sgrp:hover{color:#fff}
+button.sgrp[disabled]{cursor:default}
+button.sgrp i{width:0;height:0;border:4px solid transparent;border-left:5px solid currentColor;border-right:0;transition:transform .12s;flex:none}
+button.sgrp.open i{transform:rotate(90deg)}
+.srow2.on,.sfrow.on{border-color:rgba(127,227,255,.45);background:rgba(127,227,255,.10)}
+.s3col{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.lrow .hz{flex:none;font:10.5px var(--f-mono);color:var(--mute)}
+.lbt{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0}
+.lbt .ibtn{height:28px;font-size:11.5px;padding:0 9px}
+.lbt .ibtn.on{background:rgba(127,227,255,.16);border-color:rgba(127,227,255,.45);color:#fff}
+.lwith{display:flex;align-items:center;gap:6px;font:11.5px/1.4 var(--f-ui);color:var(--ink2)}
+#scen .lwith input[type=text]{width:58px;min-height:24px;height:24px;font-size:11.5px;padding:1px 6px;flex:none}
+.rsys{display:flex;flex-direction:column;gap:1px;max-height:260px;overflow-y:auto;overscroll-behavior:contain;margin:4px 0 6px}
+.rsys div{display:flex;justify-content:space-between;gap:10px;font:12px/1.55 var(--f-ui)}
+.rsys a{color:#8fdcff;text-decoration:none;border-bottom:1px dotted rgba(143,220,255,.45)}
+.rsys a:hover{color:#fff}
+.rsys .hz{font:10.5px/1.7 var(--f-mono);color:var(--mute);white-space:nowrap}
 .sleg.mine{border-left-color:#8de9ff;border-left-style:dashed}
 .skey i.m{background:#8de9ff}
 /* ---------- v1.3.0: the system designer ---------- */
@@ -845,7 +868,7 @@ body.setdock #sydi,body.setdock #info{visibility:hidden}
 <!-- d20: the About sheet -->
 <div class="ov" id="ovAbout" hidden>
  <div class="sheet narrow" role="dialog" aria-modal="true" aria-labelledby="aboutH">
-  <div class="sh"><div><h2 id="aboutH">About this map</h2><p>Version 1.6.0. What it is, and where everything came from</p></div>
+  <div class="sh"><div><h2 id="aboutH">About this map</h2><p>Version 1.6.1. What it is, and where everything came from</p></div>
    <button class="x" id="aboutX" aria-label="Close">&times;</button></div>
   <div class="sb">
 
@@ -881,6 +904,7 @@ body.setdock #sydi,body.setdock #info{visibility:hidden}
    <p class="src"><b>Planet mass from radius</b>Chen, J. &amp; Kipping, D. 2017, ApJ, 834, 17 (the central relation only).</p>
    <p class="src"><b>Gas giant mass from radius</b>Fortney, J. J., Marley, M. S. &amp; Barnes, J. W. 2007, ApJ, 659, 1661, table 4 (4.5 Gyr, 9.5 AU, 25 Earth-mass core).</p>
    <p class="src"><b>Solar System masses</b>JPL Solar System Dynamics, planetary and satellite physical parameters; Ceres from Park, R. S., et al. 2016, Nature, 537, 515; Eris from Brown, M. E. &amp; Schaller, E. L. 2007, Science, 316, 1585; Haumea from Ragozzine, D. &amp; Brown, M. E. 2009, AJ, 137, 4766.</p>
+   <p class="src"><b>Dwarf planet axes</b>Haumea from Ortiz, J. L., et al. 2017, Nature, 550, 219. Eris from Holler, B. J., et al. 2021, arXiv:2009.13733 (Dysnomia's orbit) and Bernstein, G. M., et al. 2023, arXiv:2303.13445 (its day). Makemake is an estimate made for this map from its moon's positions in Bamberger, D. 2025, arXiv:2509.05880, and it falls in the range given by Parker, A. H., et al. 2016, arXiv:1604.07461.</p>
    <p class="src"><b>Orbit spacing</b>Chambers, J. E., Wetherill, G. W. &amp; Boss, A. P. 1996, Icarus, 119, 261.</p>
    <p class="src"><b>Stable moon orbits</b>Domingos, R. C., Winter, O. C. &amp; Yokoyama, T. 2006, MNRAS, 373, 1227.</p>
    <p class="src"><b>Frost line</b>Hayashi, C. 1981, Progress of Theoretical Physics Supplement, 70, 35.</p>
@@ -957,12 +981,14 @@ body.setdock #sydi,body.setdock #info{visibility:hidden}
    <p>Routes that leave the charts get a 45 light year stub in the right direction and a note saying where they were heading.</p>
    <h3>The route calculator</h3>
    <p>The route button plots a chain of jumps between two systems, with stops if you add them, for a chosen drive, navigation interface and slipspace weather. It reports the effective translight time, the time aboard, the jumps and the legs, and draws the chain. The CODEN drives use the map's revised figures: a speed band, a default range off the drawn routes and an extended range along them or with a smart AI.</p>
+   <p>Human navigation is civilian or military. The wiki's Slipspace page says civilian transports make do with rudimentary navigation and warships have something better, but it never says how much better. So on a CODEN drive the two give the same answer, and only a smart AI changes the range.</p>
    <p>Three switches. Uncharted stopovers lets the chain stop at real catalogue stars that no chart lists, when the charted systems are too far apart. Direct jump, off by default, plots one continuous jump per leg instead of a chain: start to destination, or start to each chosen stop and on. It ignores the drive's range and says by how much the jump overreaches, so it is a probe for operational limits still to be set, not a claim that the drive can make it; where the solver has a chain, the panel shows the two side by side. The weather setting moves the speed within the band.</p>
 
    <h3>Planning Daybreak's future</h3>
    <p>Everything above is the charts. This is the part that is yours.</p>
    <p>A scenario is a separate file that sits on top of the map and never changes it. Open the scenario panel with the button at the top, start a new one, and anything you add goes into that file: factions, designations, new stars, slip lanes, regions and systems. Close it and the map is exactly as it shipped.</p>
-   <p>Factions come first. Give one a name, a short code and a colour. The Human Sphere and the Covenant are already there as chart factions, read-only, so you can filter and export them alongside your own.</p>
+   <p>Factions come first. Give one a name, a short code and a colour. The Human Sphere and the Covenant are already there as chart factions, read-only, so you can filter and export them alongside your own. Click one of yours to edit it where it sits in the list.</p>
+   <p>Click a heading in the panel to fold that list away. The map remembers which ones you've shut.</p>
    <p>To designate a star, select it and press Designate in its panel. A Daybreak system keeps its chart name and gains a faction and a status. A catalogue star can take a name of its own as well, and keeps every designation it already had. The status is one of surveyed, claimed, outpost, colony, contested or abandoned. One faction per star, for now.</p>
    <p>New star puts a star where the catalogues have none. Type its position in galactic X, Y and Z, in l, b and distance, or in RA, Dec and distance, or click the map: the star lands at the height you're looking at, and you can type another or use the slider. That works in Andromeda and the other galaxies too, out to 10 million light years. It can be a black hole, a neutron star, a pulsar or a magnetar as well as an ordinary star. It gets a DBK number, takes its colour from the class you give it, and is drawn with a ring so nobody mistakes it for a real star. If you place it on top of a real one, the map asks whether you meant that star.</p>
    <p>Notes can be laid out. A line starting ## is a section heading and ### a sub-heading for a world or a station; a line starting - is a bullet, a blank line starts a new paragraph and **text** is bold. The toolbar over the box adds these for you, with preset sections (Overview, Worlds, History, Population, Government, Military, Economy, Forerunner sites, Human sites, Covenant sites, Points of interest), and Preview shows how the panel will read.</p>
@@ -971,11 +997,14 @@ body.setdock #sydi,body.setdock #info{visibility:hidden}
 
    <h3>Your own slip lanes and regions</h3>
    <p>Press <span class="kbd">+ Draw lane</span> in the scenario panel, then click stars in the order a ship would visit them. Charted systems, catalogue stars and your own new stars all work. If the line needs to go round something, hold Shift and click empty space to add a bend, which you can drag afterwards. Backspace takes off the last point, Enter finishes and Esc cancels. To put a point in the middle later, press the + beside the one before it.</p>
-   <p>The length of each leg appears as you draw, coloured by what your chosen drive can manage. Green is inside its default range. Amber is a jump it can only make on an established lane or with a smart AI, and red is too far for it. Bends don't add to the length: each leg is measured straight from one star to the next, the same way the charted routes are.</p>
+   <p>You can also type a star's name or catalogue number under the list of points and pick it there. That's easier than hitting the right dot in a crowd.</p>
+   <p>The length of each leg appears as you draw, coloured by what your chosen drive can manage. Green is inside its default range. Amber is a jump it can only make on an established lane or with a smart AI, and red is too far for it. A leg is as long as the line you've drawn, bends included, and the figure changes as you drag one. The charted routes are different: they're measured straight from star to star.</p>
    <p>Your lanes are dashed so nobody mistakes them for the charted routes, which are solid. Proposed lanes are dotted, and lost ones are dashed but faint. They stay on the map whatever you filter out. To hide them, untick Your slip lanes in Settings.</p>
-   <p>If a lane counts as an established route, the route calculator gives its legs the drive's extended range and marks them as yours in the results. Established lanes count from the start. Proposed and lost ones only count if you tick the box. A new star on a counted lane can be a stop too, but the calculator only gets to it by following the lane. Catalogue stars work the same way when Uncharted stopovers is off.</p>
+   <p>If a lane counts as an established route, the route calculator gives its legs the drive's extended range and marks them as yours in the results. Established lanes count from the start. Proposed and lost ones only count if you tick the box. A new star on a counted lane can be a stop too, but the calculator only gets to it by following the lane. Catalogue stars work the same way when Uncharted stopovers is off. The calculator follows your bends too. If a lane bends too far for the drive, it leaves the lane and jumps straight across, as long as the drive can manage that.</p>
    <p>To keep a route you've plotted, press <span class="kbd">Save to scenario…</span> under it. It's saved as a proposed lane with the drive, navigation and travel time, and <span class="kbd">Open in calculator</span> in its panel plots it again.</p>
    <p>For a region, press <span class="kbd">+ Draw region</span> and click round the edge, corner by corner. Enter closes the outline, and so does clicking the first corner. The boundary is flat and sits at whatever height you set. If you only want a name on the map, click once and press Enter.</p>
+   <p>Shape swaps the corners for a circle or an oval. Click where the middle goes, then drag the edges or type the size. If you'd rather shape it by hand from there, switch back to corners and the outline stays.</p>
+   <p>A region can also list the systems in it. Add them by name, pick them on the map, or press <span class="kbd">Add those inside</span> to take every charted system and new star within the outline. A flat outline has no top or bottom, so you choose how many light years above and below it still count. Catalogue stars only go in by hand, because there are thousands of them. Select the region and each of its systems is ringed and named, with a line to the region's level: solid if the system is above it, dotted if it's below.</p>
    <p>Lanes export in two formats: a CSV with a row for each leg, and a file for Houdini with the points in order.</p>
 
    <h3>Designing systems</h3>
@@ -994,7 +1023,9 @@ body.setdock #sydi,body.setdock #info{visibility:hidden}
    <p>Accepting a warning. Some systems break the rules on purpose. Accept greys a warning out and saves that with the system; Restore brings it back.</p>
    <p>A planet and a large moon can share a centre, as Pluto and Charon do. Pick it under Placement on the moon, and both go round the point their masses set.</p>
    <p>Moons are tidally locked unless you say otherwise, so a day lasts one orbit and the same side always faces the planet. The tick box is there for planets too.</p>
-   <p>Stations. Synchronous orbit keeps one over the same spot on the world below. Finish switches a model between a hologram and a solid one. Destroyed leaves a wreck where the station was, on the same orbit, so salvagers can find it, and the list marks it as destroyed. A Line installation can also stand on a world: pick On the surface under Placement, then set its latitude and longitude. An orbital ring always goes round the equator, so only its height is set. A space elevator hangs its station at synchronous height on its own, and moves it if the day length changes.</p>
+   <p>Stations. Synchronous orbit keeps one over the same spot on the world below. Finish switches a model between a hologram and a solid one. Destroyed leaves a wreck where the station was, on the same orbit, so salvagers can find it, and the list marks it as destroyed. A Line installation can also stand on a world: pick On the surface under Placement, then set its latitude and longitude. An orbital ring always goes round the equator, so only its height is set. A space elevator stands on a planet or a moon, up to 5° either side of the equator. It hangs its station at synchronous height on its own, and moves it if the day length changes.</p>
+   <p>Kind is what a station is and how it behaves. Model only changes how it looks, so a shipyard can borrow the O'Neill cylinder's shape and still be a shipyard.</p>
+   <p>Axial tilt starts at a copied planet's real figure. Change it and the planet's moons and rings lean over with it, apart from Earth's Moon, which follows the ecliptic instead.</p>
    <p>A city marks a place on a world's surface by latitude and longitude and turns with it. A destroyed one leaves a ruin on the ground, with a fainter marker so you can still find it from orbit. Glassed is a planet type, and a look any rocky world can take; Glow runs from fresh from the bombardment to long cooled.</p>
    <p>While the designer is open, clicks only pick bodies in the system you are editing. Search still finds anything.</p>
    <p>Black holes, pulsars and magnetars are in Add with the stars, and the galaxy map marks a system built round one. Dyson swarms, shells and rings are under Megastructures, and the Forerunner group has Halos, Lesser Rings, shield worlds, portals and the rest, sized from the Daybreak wiki where it gives a size and marked as constructed where it doesn't. If your scenario needs an Ark or a Dyson sphere like the one under Onyx, they're there too.</p>
@@ -6859,6 +6890,9 @@ const JD_NOW = () => Date.now()/86400000 + 2440587.5, J2000 = 2451545.0;
 // toggle is that the plane sits flat in the CONTROL frame, so its pole is world +Y, which is the axis OrbitControls
 // treats as up. Then dragging left and right sweeps around the plane and dragging up and down tilts over it.
 const FLAT_BASIS = { X:new THREE.Vector3(1,0,0), Y:new THREE.Vector3(0,0,-1), Z:new THREE.Vector3(0,1,0) };
+// v1.6.1: a direction given in the ecliptic's own terms, carried onto another basis (the levelled one), so poles turn with the orbits
+const eclTurn = (v, B) => new THREE.Vector3().addScaledVector(B.X, v.dot(EX)).addScaledVector(B.Y, v.dot(EY)).addScaledVector(B.Z, v.dot(EZ)).normalize();
+const poleOn = (p, B) => eclTurn(eqUnitToWorld(p[0], p[1]), B);
 function planeBasis(t1, t2){
   const q = new THREE.Quaternion().setFromAxisAngle(EZ, t1).multiply(new THREE.Quaternion().setFromAxisAngle(EX, t2));
   return { X:EX.clone().applyQuaternion(q), Y:EY.clone().applyQuaternion(q), Z:EZ.clone().applyQuaternion(q) };
@@ -6968,10 +7002,10 @@ const SOL_DEF = {
     moons:[ { id:'mimas', name:'Mimas', a:185539, P:0.942, R:198.2, col:'#b5b3ae' }, { id:'enceladus', name:'Enceladus', a:237948, P:1.370, R:252.1, tex:'enceladus', col:'#e8ecef' }, { id:'tethys', name:'Tethys', a:294619, P:1.888, R:531.1, col:'#c9c9c6' }, { id:'dione', name:'Dione', a:377396, P:2.737, R:561.4, col:'#bdbdb9' }, { id:'rhea', name:'Rhea', a:527108, P:4.518, R:763.8, col:'#b6b4ae' }, { id:'titan', name:'Titan', a:1221870, P:15.945, R:2574.7, col:'#d3a24c' }, { id:'iapetus', name:'Iapetus', a:3560820, P:79.32, R:734.5, col:'#8d8378' } ] },
   { id:'uranus', name:'Uranus', el:[19.18916464,0.04725744,0.77263783,313.23810451,170.95427630,74.01692503], rt:[-0.00196176,-0.00004397,-0.00242939,428.48202785,0.40805281,0.04240589], R:25362, tex:'uranus', col:'#a9d5dd', pole:[257.31,-15.18], rot:-17.24, text:'An ice giant tipped on its side, 19.2 AU from the Sun; 84-year orbit.' },
   { id:'neptune', name:'Neptune', el:[30.06992276,0.00859048,1.77004347,-55.12002969,44.96476227,131.78422574], rt:[0.00026291,0.00005105,0.00035372,218.45945325,-0.32241464,-0.00508664], R:24622, tex:'neptune', col:'#4a6fd6', pole:[299.36,43.46], rot:16.11, text:'The outermost planet, 30 AU out; a 165-year orbit. Triton not drawn.' },
-  { id:'pluto', name:'Pluto', el:[39.48211675,0.24882730,17.14001206,238.92903833,224.06891629,110.30393684], rt:[-0.00031596,0.00005170,0.00004818,145.20780515,-0.04062942,-0.01183482], R:1188.3, tex:'pluto', col:'#cbb8a2', pole:[132.99,-6.16], rot:-153.3, dwarf:true, text:'Dwarf planet on a 248-year, 17°-inclined orbit that crosses inside Neptune\'s.' },
-  { id:'haumea', name:'Haumea', el:[43.1,0.195,28.2,204.0,361.4,122.2], rt:[0,0,0,100*360/283,0,0], R:780, tex:null, col:'#d8d8d8', pole:[0,90], rot:3.9, dwarf:true, approx:true, text:'Elongated dwarf planet of the Kuiper belt. Orbit phase approximate.' },
-  { id:'makemake', name:'Makemake', el:[45.4,0.161,29.0,165.5,14.2,79.4], rt:[0,0,0,100*360/306,0,0], R:715, tex:null, col:'#c8a888', pole:[0,90], rot:22.8, dwarf:true, approx:true, text:'Dwarf planet of the Kuiper belt, 45 AU out. Orbit phase approximate.' },
-  { id:'eris', name:'Eris', el:[67.8,0.436,44.0,206.0,187.3,35.9], rt:[0,0,0,100*360/559,0,0], R:1163, tex:null, col:'#d5d5d0', pole:[0,90], rot:25.9, dwarf:true, approx:true, text:'The most massive dwarf planet, on a 559-year orbit reaching 97 AU. Orbit phase approximate.' },
+  { id:'pluto', name:'Pluto', el:[39.48211675,0.24882730,17.14001206,238.92903833,224.06891629,110.30393684], rt:[-0.00031596,0.00005170,0.00004818,145.20780515,-0.04062942,-0.01183482], R:1188.3, tex:'pluto', col:'#cbb8a2', pole:[132.99,-6.16], rot:153.3, dwarf:true, text:'Dwarf planet on a 248-year, 17°-inclined orbit that crosses inside Neptune\'s.' },
+  { id:'haumea', name:'Haumea', el:[43.1,0.195,28.2,204.0,361.4,122.2], rt:[0,0,0,100*360/283,0,0], R:780, tex:null, col:'#d8d8d8', pole:[285.1,-10.6], rot:3.9, dwarf:true, approx:true, text:'Elongated dwarf planet of the Kuiper belt. Orbit phase approximate. It lies almost on its side. The axis is the pole of its ring, measured when Haumea passed in front of a star in 2017.' },
+  { id:'makemake', name:'Makemake', el:[45.4,0.161,29.0,165.5,14.2,79.4], rt:[0,0,0,100*360/306,0,0], R:715, tex:null, col:'#c8a888', pole:[279,-11], rot:22.8, dwarf:true, approx:true, text:'Dwarf planet of the Kuiper belt, 45 AU out. Orbit phase approximate. Nobody has measured its axis yet. The tilt of about 70° is an estimate from the orbit of its moon, which we see nearly edge-on, and it may turn the other way.' },
+  { id:'eris', name:'Eris', el:[67.8,0.436,44.0,206.0,187.3,35.9], rt:[0,0,0,100*360/559,0,0], R:1163, tex:null, col:'#d5d5d0', pole:[36.17,44.51], rot:378.86, dwarf:true, approx:true, text:'The most massive dwarf planet, on a 559-year orbit reaching 97 AU. Orbit phase approximate. Its axis is taken from the orbit of its moon Dysnomia, because the two turn together once every 15.8 days.' },
   ]
 };
 
@@ -7517,7 +7551,7 @@ function buildSystem(D){
   for (const p of D.bodies){
     const E = elemsFor(p, sys.Mstar); p.el = E.el; p.rt = E.rt;
     const rAU = p.R/AU_KM, mesh = bodyMesh(p, rAU, sys), grp = new THREE.Group(); grp.add(mesh); sys.group.add(grp);
-    const poleW = p.pole ? eqUnitToWorld(p.pole[0], p.pole[1]) : sys.up.clone();
+    const poleW = p.pole ? poleOn(p.pole, sys.B) : sys.up.clone();
     mesh.userData.tilt = new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0,1,0), poleW);
     const pts = []; for (let k=0;k<=360;k++){ const e = planetEcl(p, JD_NOW(), k/360*2*Math.PI); pts.push(sys.toWorld(e[0],e[1],e[2])); }
     const lineCol = D.holo ? new THREE.Color(p.col||'#7fe3ff').lerp(new THREE.Color(0x4fa8cc), 0.55) : new THREE.Color(p.col).lerp(new THREE.Color(0xffffff), 0.35);
@@ -7541,11 +7575,11 @@ function buildSystem(D){
     }
     if (p.debris){ const D2 = p.debris, n = D2.n, dp = new Float32Array(n*3), dc = new Float32Array(n*3), cc = new THREE.Color(D2.col||'#9fd8ea');
       for (let i=0;i<n;i++){ const r=(D2.r0+Math.random()*(D2.r1-D2.r0))/AU_KM, th=Math.random()*Math.PI*2, hh=(Math.random()-0.5)*(D2.h/AU_KM);
-        tmpV.set(r*Math.cos(th), hh, r*Math.sin(th)).applyQuaternion(mesh.userData.tilt);
+        tmpV.set(r*Math.cos(th), hh, r*Math.sin(th));
         dp[i*3]=tmpV.x; dp[i*3+1]=tmpV.y; dp[i*3+2]=tmpV.z; const k=0.45+Math.random()*0.6; dc[i*3]=cc.r*k; dc[i*3+1]=cc.g*k; dc[i*3+2]=cc.b*k; }
       const dg = new THREE.BufferGeometry(); dg.setAttribute('position', new THREE.BufferAttribute(dp,3)); dg.setAttribute('color', new THREE.BufferAttribute(dc,3));
       const dpt = new THREE.Points(dg, new THREE.PointsMaterial({ size:2.1, sizeAttenuation:false, vertexColors:true, map:TEX_STAR, transparent:true, depthWrite:false, blending:THREE.AdditiveBlending, opacity:0.9 }));
-      dpt.frustumCulled = false; grp.add(dpt); }
+      dpt.frustumCulled = false; dpt.quaternion.copy(mesh.userData.tilt); o.debrisPts = dpt; grp.add(dpt); }   // v1.6.1: turned with its world, not baked
 
   }
   // the body a visitor should be dropped at when they enter the system, and the body a ring is anchored to
@@ -7568,6 +7602,7 @@ function rebuildOrbits(sys){
     if (o.star || o.moon) continue;
     if (o.belt){ const rMid = (o.def.el[0]); o.posAU = sys.toWorld(rMid*Math.cos(0.7), rMid*Math.sin(0.7), 0); continue; }
     if (!o.line || !o.def) continue;
+    if (o.mesh){ o.mesh.userData.tilt.setFromUnitVectors(new THREE.Vector3(0,1,0), o.def.pole ? poleOn(o.def.pole, sys.B) : sys.B.Z); if (o.debrisPts) o.debrisPts.quaternion.copy(o.mesh.userData.tilt); }   // v1.6.1
     const pts = []; for (let k=0;k<=360;k++){ const e = planetEcl(o.def, JD_NOW(), k/360*2*Math.PI); pts.push(sys.toWorld(e[0],e[1],e[2])); }
     o.line.geometry.dispose(); o.line.geometry = new THREE.BufferGeometry().setFromPoints(pts);
   }
@@ -7633,7 +7668,7 @@ function stepSystem(sys, jd, dt){
     const spin = (days*24/(o.def.rot||24))*2*Math.PI;
     o.mesh.quaternion.copy(o.mesh.userData.tilt).multiply(new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0,1,0), spin));
     if (o.def.earth && o.mesh.material.uniforms && o.mesh.material.uniforms.uSun) o.mesh.material.uniforms.uSun.value.copy(o.posAU).negate().normalize();
-    const q = o.def.moons && o.def.moons[0] && o.def.moons[0].ecl ? new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0,1,0), EZ) : o.mesh.userData.tilt;
+    const q = o.def.moons && o.def.moons[0] && o.def.moons[0].ecl ? new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0,1,0), sys.B.Z) : o.mesh.userData.tilt;
     for (const m of o.moons){ const th = (days/m.def.P)*2*Math.PI + (m.def.id.length*1.7); const aAU = m.def.a/AU_KM;
       tmpV.set(aAU*Math.cos(th), 0, -aAU*Math.sin(th)).applyQuaternion(q); m.grp.position.copy(tmpV); m.posAU.copy(o.posAU).add(tmpV); m.pos.copy(sys.anchor).addScaledVector(m.posAU, 1/AU_PER_LY);
       m.line.quaternion.copy(q); m.mesh.quaternion.copy(q).multiply(new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0,1,0), th + Math.PI)); }
@@ -9971,6 +10006,7 @@ function frame(now){
     if (L.cls==='star') show = !sysActive && solD < 2500 && (!CLSF.on || clsShowNamed(o));
     if (L.cls==='scen') show = scenLabelShow(L, L.vis === 1);   // d35
     if (L.cls==='scenreg') show = regionLabelShow(L, L.vis === 1);   // v1.5.0
+    const rmem = LANES && LANES.mem.size && LANES.regOn && !sysActive && LANES.mem.has(o);   // v1.6.1: a system of the region on show
     // d18: a system at its tier threshold used to flip as the orbit carried the camera across it; once shown it now holds to 1.1 times the threshold
     if (L.cls==='halo') show = layers.namedOn !== false && haloShow(o, L.vis === 1);
     if (o.kind==='cov') show = covShow(o, L.vis === 1);
@@ -9988,6 +10024,7 @@ function frame(now){
     if (L.cls==='rstar') show = RPL.vis > 0.3 && RPL.stars && o.it.inR;
     if (L.cls==='ggrid') show = GPL.vis > 0.3 && (!o.inner || (GPL.inner && solD < 30000));
     if (L.cls==='dbody') show = sydLabelShow(o);   // v1.3.0
+    if (rmem && (L.cls==='scen' || L.cls==='halo' || o.kind==='cov' || L.cls==='star')) show = SCEN.on;
     if (L.cls==='body' || L.cls==='moon'){ const d = camD(o.pos); show = sysActive && o.sys===activeSys && (o.moon ? d < (o.parent.def.moons[o.parent.def.moons.length-1].a/AU_KM)*40/AU_PER_LY : (o.star ? d > 0.02/AU_PER_LY*10 : o.belt ? true : d*AU_PER_LY < Math.max(20, o.def.el[0]*45))) && !o.hideLabel && d > o.R/LY_KM*3; }
     // v20: every one of these writes used to happen on every label on every frame, whether or not the value
     // had changed. At 240 fps that is around 200,000 style mutations a second on 833 elements, and the
@@ -10134,10 +10171,10 @@ const SLIP_DRIVES = [
 
 const SLIP_NAV = [
   // v1.0: human nav interfaces cap nothing (range 0); they only decide default against extended range for an ext drive
-  { id:'h-basic',  fac:'hum', name:'Basic nav computer',            range:0,     tier:0.15, cls:'basic', note:'Pre-rational-jump charting. No use of eddies or optimal transit points.' },
-  { id:'h-std',    fac:'hum', name:'Standard nav computer and charts', range:0,   tier:0.45, cls:'basic', note:'Human charting devices reach nowhere near the range or resolution of a kelguid.' },
-  { id:'h-beacon', fac:'hum', name:'Navigation beacon corridor',    range:0,     tier:0.70, cls:'basic', charted:true, note:'Reverse-engineered from Covenant sources. Marks routes between colonies and outposts.' },
-  { id:'h-ai',     fac:'hum', name:'Smart AI navigator',            range:0,     tier:0.95, cls:'ai',    note:'Pattern recognition a nav computer cannot match, and jumps further from optimum transit points.' },
+  { id:'h-basic',  fac:'hum', name:'Civilian nav computer',         range:0,     tier:0.15, cls:'basic', use:'civ', note:'What transports and freighters carry. The wiki calls the navigation that comes with their economy drives rudimentary.' },
+  { id:'h-std',    fac:'hum', name:'Military nav computer',         range:0,     tier:0.45, cls:'basic', use:'mil', note:'What warships carry, and more sophisticated than the civilian sort. Still nowhere near the range or resolution of a kelguid.' },
+  { id:'h-beacon', fac:'hum', name:'Navigation beacon corridor',    range:0,     tier:0.70, cls:'basic', charted:true, use:'both', note:'Reverse-engineered from Covenant sources. Naval battle groups used them first. Now they mark routes between colonies and outposts too.' },
+  { id:'h-ai',     fac:'hum', name:'Smart AI navigator',            range:0,     tier:0.95, cls:'ai',    use:'both', note:'Pattern recognition a nav computer cannot match, and jumps further from optimum transit points.' },
 
   { id:'c-kel-poor',  fac:'cov', name:'Kelguid, poor conditions',   range:50,    tier:0.30, cls:'basic', note:'Bottom of the 50-200 ly kelguid band: dense interstellar medium, or gravitational interference.' },
   { id:'c-kel',       fac:'cov', name:'Kelguid, typical',           range:120,   tier:0.50, cls:'basic', note:'A kelguid without a skilled reader is not much help.' },
@@ -10253,17 +10290,26 @@ function slipCharted(){
   }
   // v1.5.0: the scenario's own lanes that count as established. LN is every star on one; systems among them are on the network,
   // and a leg the charts already have stays theirs
-  const own = laneNet(); for (const k of E) own.L.delete(k); for (const o of own.nodes.values()) if (!o.field && o.kind !== 'scen') N.add(o);
-  SLIP.charted = { E, N, L:own.L, LN:own.nodes };
+  const own = laneNet(); for (const k of E){ own.L.delete(k); own.P.delete(k); } for (const o of own.nodes.values()) if (!o.field && o.kind !== 'scen') N.add(o);
+  SLIP.charted = { E, N, L:own.L, LN:own.nodes, LP:own.P };
   return SLIP.charted;
 }
 
-function slipLegClass(a, b, ch){
-  if (ch.L.size && ch.L.has(slipKey(a, b))) return 'charted';   // v1.5.0: along one of your lanes
+function slipLegClass(a, b, ch, off){
+  if (!off && ch.L.size && ch.L.has(slipKey(a, b))) return 'charted';   // v1.5.0: along one of your lanes
   if (a.field || b.field) return 'unknown';
   if (ch.E.has(slipKey(a, b))) return 'charted';
   if (ch.N.has(a) || ch.N.has(b)) return 'known';
   return 'unknown';
+}
+
+// v1.6.1: one leg, as { ly, cls, lane, via }. Along a lane of yours it is as long as the line drawn. If that is more than the
+// drive can manage, the ship can still leave the lane and jump straight across, under the rules for open space.
+function slipLeg(a, b, ch, drive, nav, RR, any){
+  const lane = ch.L.size ? ch.L.get(slipKey(a, b)) : undefined, p = lane && ch.LP.get(slipKey(a, b));
+  if (p && !any && p.ly > slipLegCap(drive, nav, 'charted', RR)) return { ly:a.pos.distanceTo(b.pos), cls:slipLegClass(a, b, ch, true), lane:undefined, via:null };
+  if (p) return { ly:p.ly, cls:'charted', lane, via:p.from === a ? p.via : p.via.slice().reverse() };
+  return { ly:a.pos.distanceTo(b.pos), cls:slipLegClass(a, b, ch), lane, via:null };
 }
 
 function slipDriveById(id){ return SLIP_DRIVES.find(d => d.id === id); }
@@ -10404,8 +10450,9 @@ function slipSolve(opt){
     const dx = X[v]-X[u], dy = Y[v]-Y[u], dz = Z[v]-Z[u];
     const d2 = dx*dx + dy*dy + dz*dz;
     if (d2 > effRange*effRange) return;
-    const leg = Math.sqrt(d2);
-    const cls = slipLegClass(sys[u], sys[v], ch);
+    let leg = Math.sqrt(d2), cls;
+    if (ch.LP.size && ch.LP.has(slipKey(sys[u], sys[v]))){ const q = slipLeg(sys[u], sys[v], ch, drive, nav, RR); if (!q.lane && (u >= N0 || v >= N0)) return; leg = q.ly; cls = q.cls; }   // v1.6.1: a lane with bends
+    else cls = slipLegClass(sys[u], sys[v], ch);
     if (leg > slipLegCap(drive, nav, cls, RR)) return;
     considered++;
     const spd = slipSpeed(band, nav, cls, eddy, drive);
@@ -10455,7 +10502,7 @@ function slipSolve(opt){
       if (u === T) break;
       for (let v = 0; v < N; v++){
         if (d2done[v] || v === u || (own.length && shut(u, v))) continue;
-        const leg = Math.hypot(X[v]-X[u], Y[v]-Y[u], Z[v]-Z[u]);
+        const bent = ch.LP.size && (u >= N0 || v >= N0) ? ch.LP.get(slipKey(sys[u], sys[v])) : null, leg = bent ? bent.ly : Math.hypot(X[v]-X[u], Y[v]-Y[u], Z[v]-Z[u]);
         const w = Math.max(need[u], leg);
         if (w < need[v]){ need[v] = w; h2.push(w, v); }
       }
@@ -10469,12 +10516,11 @@ function slipSolve(opt){
   const legs = [];
   let ett = 0, totalLy = 0, best = 0, worst = 0;
   for (let i = 0; i < path.length-1; i++){
-    const a = path[i], b = path[i+1], leg = a.pos.distanceTo(b.pos);
-    const cls = slipLegClass(a, b, ch);
+    const a = path[i], b = path[i+1], q = slipLeg(a, b, ch, drive, nav, RR), leg = q.ly, cls = q.cls;
     const spd = slipSpeed(band, nav, cls, eddy, drive);
     const rc = slipRecal(drive, leg, effRange);
     const days = leg/spd + rc;
-    legs.push({ a, b, ly:leg, days, cls, spd, recal:rc, cap: slipLegCap(drive, nav, cls, RR), lane: ch.L.size ? ch.L.get(slipKey(a, b)) : undefined });
+    legs.push({ a, b, ly:leg, days, cls, spd, recal:rc, cap: slipLegCap(drive, nav, cls, RR), lane: q.lane, via: q.via });
     ett += days; totalLy += leg;
     best  += leg/(band[1]*(drive.ext ? 1 : SLIP_EDDY.fav[1])) + rc;
     worst += leg/(band[0]*(drive.ext ? 1 : SLIP_EDDY.adv[1])) + rc;
@@ -10494,12 +10540,12 @@ function slipSolve(opt){
 // that the drive can make the jump; the panel says so.
 function slipSolveDirect(opt, RR, band, layer, dil, eddy){
   const drive = opt.drive, nav = opt.nav, from = opt.from, to = opt.to, ch = slipCharted();
-  const leg = from.pos.distanceTo(to.pos), cls = slipLegClass(from, to, ch), spd = slipSpeed(band, nav, cls, eddy, drive);
+  const q = slipLeg(from, to, ch, drive, nav, RR, true), straight = from.pos.distanceTo(to.pos), leg = q.ly, cls = q.cls, spd = slipSpeed(band, nav, cls, eddy, drive);
   const rc = slipRecal(drive, leg, RR.rMax), days = leg/spd + rc, cap = slipLegCap(drive, nav, cls, RR);
-  const legs = [{ a:from, b:to, ly:leg, days, cls, spd, recal:rc, cap, over: cap > 0 ? leg/cap : Infinity, lane: ch.L.size ? ch.L.get(slipKey(from, to)) : undefined }];
+  const legs = [{ a:from, b:to, ly:leg, days, cls, spd, recal:rc, cap, over: cap > 0 ? leg/cap : Infinity, lane: q.lane, via: q.via }];
   return { ok:true, oneJump:true, drive, nav, eddy:opt.eddy, from, to, legs, path:[from, to], effRange:RR.rMax, rDef:RR.rDef, extNav:RR.extNav, band, layer, dil,
     ett:days, stt:days*dil, best: leg/(band[1]*(drive.ext ? 1 : SLIP_EDDY.fav[1])) + rc, worst: leg/(band[0]*(drive.ext ? 1 : SLIP_EDDY.adv[1])) + rc,
-    jumps:1, totalLy:leg, direct:leg, considered:0, field:false, fieldN:0, stopovers:0, detour:1 };
+    jumps:1, totalLy:leg, direct:straight, considered:0, field:false, fieldN:0, stopovers:0, detour: straight > 0 ? leg/straight : 1 };
 }
 // ---------- d16: routes through chosen stops ----------
 // A stop is a waypoint the navigator has to pass through. The solver already treats every system on the map
@@ -10590,10 +10636,10 @@ function slipDraw(res){
   const pts = [], marks = [];
   const total = res.legs.reduce((a, l) => a + l.ly, 0) || 1;
   for (let i = 0; i < res.path.length-1; i++){
-    const a = res.path[i].pos, b = res.path[i+1].pos;
-    const n = Math.max(10, Math.min(260, Math.round(520 * (a.distanceTo(b)/total))));
+    const a = res.path[i].pos, b = res.path[i+1].pos, line = [a, ...(res.legs[i].via || []), b];   // v1.6.1: round the bends of a lane
     if (i === 0){ pts.push(a.clone()); marks.push(a.clone()); }
-    for (let k = 1; k <= n; k++) pts.push(a.clone().lerp(b, k/n));
+    for (let j = 0; j < line.length-1; j++){ const p = line[j], q = line[j+1], n = Math.max(10, Math.min(260, Math.round(520 * (p.distanceTo(q)/total))));
+      for (let k = 1; k <= n; k++) pts.push(p.clone().lerp(q, k/n)); }
     marks.push(b.clone());
   }
   const arr = new Float32Array(pts.length*3);
@@ -10713,7 +10759,9 @@ function slipFillDrives(){
   const ds = SLIP_DRIVES.filter(d => d.fac === fac);
   $('#slipDrive').innerHTML = ds.map(d => `<option value="${d.id}">${slipEsc(d.name)}</option>`).join('');
   const ns = SLIP_NAV.filter(n => n.fac === fac);
-  $('#slipNav').innerHTML = ns.map(n => `<option value="${n.id}">${slipEsc(n.name)}</option>`).join('');
+  // v1.6.1: human navigation is grouped by who carries it, from the wiki's Slipspace page. The page puts no figure on the difference
+  const no = L => L.map(n => `<option value="${n.id}">${slipEsc(n.name)}</option>`).join('');
+  $('#slipNav').innerHTML = ns.some(n => n.use) ? [['civ', 'Civilian'], ['mil', 'Military'], ['both', 'Either']].map(([k, t]) => `<optgroup label="${t}">${no(ns.filter(n => n.use === k))}</optgroup>`).join('') : no(ns);
   $('#slipDrive').value = ds[Math.min(ds.length-1, fac === 'hum' ? 5 : 0)].id;
   $('#slipNav').value = ns[Math.min(ns.length-1, 1)].id;
   slipSpec();
@@ -10748,6 +10796,7 @@ function slipSpec(){
       `<div><span class="k">In service</span><span class="v dim">${slipEsc(d.era)}</span></div>`;
   }
   $('#slipNote').innerHTML = `<p>${slipEsc(d.note)}</p><p>${slipEsc(n.note)}</p>` +
+    (d.ext && n.use && n.cls === 'basic' ? `<p>On a CODEN drive, civilian, military and beacon navigation all give the same figures. The wiki says warships navigate better but not by how much. Only a smart AI changes the range.</p>` : '') +   // v1.6.1
     (navCut ? `<p class="warn">The navigation interface, not the drive, is the limit here: ${fmt(d.ext || d.range)} ly of range cut to ${fmt(eff)} ly.</p>` : '');
 }
 
@@ -11019,7 +11068,7 @@ if (sol) slipSet('From', sol);
 // remembered in localStorage 'daybreak.savedir'; a recovery copy in the app's local data folder); in a plain browser
 // files download and upload instead, and the recovery copy and the last scenario live in localStorage.
 var SCEN = null;
-const SCEN_SCHEMA = 5, SCEN_APP = '1.6.0', SCEN_FORMAT = 'daybreak-scenario';
+const SCEN_SCHEMA = 5, SCEN_APP = '1.6.1', SCEN_FORMAT = 'daybreak-scenario';
 const SCEN_STATUS = [
   ['surveyed', 'Surveyed', 'Visited and charted. Nobody holds it.'],
   ['claimed', 'Claimed', 'Claimed by the faction, with no one living there.'],
@@ -11151,7 +11200,7 @@ function scenCheck(doc){
   if ((doc.schema || 0) > SCEN_SCHEMA){ const e = new Error('newer'); e.newer = doc.mapVersion || 'unknown'; throw e; }
   for (const k of ['factions', 'designations', 'customStars', 'routes', 'regions', 'systems']) if (!Array.isArray(doc[k])) doc[k] = [];
   for (const D of doc.systems){ if (!D || !Array.isArray(D.bodies)) throw new Error('a designed system has no bodies'); if (!D.uuid) D.uuid = scenUUID(); if (!D.mode) D.mode = 'realistic';
-    for (const b of D.bodies){ if (!b.uuid) b.uuid = scenUUID(); b.place = b.place || { mode:'orbit' }; b.phys = b.phys || {}; b.look = b.look || {}; b.over = b.over || {}; b.units = b.units || {}; } }
+    for (const b of D.bodies){ if (!b.uuid) b.uuid = scenUUID(); b.place = b.place || { mode:'orbit' }; b.phys = b.phys || {}; b.look = b.look || {}; b.over = b.over || {}; b.units = b.units || {}; } sydMoonFix(D); sydTiltFix(D); }
   if (!doc.id) doc.id = scenUUID(); if (!doc.licence) doc.licence = 'CC BY-SA 4.0';
   for (const s of doc.customStars){ if (!Array.isArray(s.pos) || s.pos.length !== 3 || s.pos.some(v => !isFinite(v))) throw new Error('new star ' + (s.dbk || s.name || '?') + ' has no valid position'); if (!s.uuid) s.uuid = scenUUID(); }
   for (const d of doc.designations){ if (!d.key) throw new Error('a designation has no key'); if (!d.uuid) d.uuid = scenUUID(); }
@@ -11489,6 +11538,10 @@ const scenOpt = (v, t, cur) => `<option value="${esc(v)}"${String(v) === String(
 function scenFacOptions(cur){ return scenOpt('', 'No faction', cur || '') + SCEN_CHART_FAC.map(f => scenOpt(f.id, f.list, cur)).join('') + (SCEN.doc ? SCEN.doc.factions.map(f => scenOpt(f.id, f.name, cur)).join('') : ''); }
 function scenStatusOptions(cur){ return SCEN_STATUS.map(s => `<option value="${s[0]}" title="${esc(s[2])}"${s[0] === cur ? ' selected' : ''}>${s[1]}</option>`).join(''); }
 function scenCounts(fid){ const d = SCEN.doc; return d.designations.filter(x => x.faction === fid).length + d.customStars.filter(x => x.faction === fid).length; }
+// v1.6.1: each list in the panel folds away, and the map remembers which are shut. One with a form open in it stays open
+const SCEN_SHUT = new Set((() => { try { const a = JSON.parse(lsGet('daybreak.scenshut') || '[]'); return Array.isArray(a) ? a : []; } catch(e){ return []; } })());
+function scenSec(k, title, body, busy){ const open = busy || !SCEN_SHUT.has(k);
+  return `<button class="sgrp ssec${open ? ' open' : ''}" data-sc="sec" data-k="${k}" aria-expanded="${!!open}"${busy ? ' disabled title="Finish or cancel the form first"' : ''}><i></i>${title}</button>` + (open ? body() : ''); }
 function renderScenPanel(){
   const body = document.getElementById('scenBody'); if (!body || !SCEN.open) return;
   const d = SCEN.doc, desk = SFS.desktop;
@@ -11508,22 +11561,26 @@ function renderScenPanel(){
     <label class="sl">Description</label><textarea data-dd="description" rows="3">${esc(d.description || '')}</textarea>
     <label class="sl">Licence</label><p class="shint">CC BY-SA 4.0, the same as the Daybreak data</p></div></details>`;
   // factions
-  h += `<div class="sgrp">Factions (${d.factions.length})</div>`;
+  h += scenSec('fac', `Factions (${d.factions.length})`, () => { let h = '';
   for (const f of SCEN_CHART_FAC){ const n = scenCounts(f.id); h += `<div class="sfrow chart" title="From the Daybreak charts. Read-only: designate a system to give it a scenario faction as well."><i style="background:${f.colour}"></i><span>${esc(f.list)}</span><span class="t">${f.code}${n ? ' · ' + n : ''}</span></div>`; }
-  for (const f of d.factions) h += `<button class="sfrow" data-sc="facedit" data-id="${f.id}"><i style="background:${esc(f.colour)}"></i><span>${esc(f.name)}</span><span class="t">${esc(f.code || '')} · ${scenCounts(f.id)}</span></button>`;
-  if (SCEN.facForm) h += scenFacFormHtml(); else h += `<button class="ibtn sadd2" data-sc="facnew">+ Add faction</button>`;
+  for (const f of d.factions){ const ed = SCEN.facForm && SCEN.facForm.id === f.id;   // v1.6.1: the form opens under the faction it belongs to
+    h += `<button class="sfrow${ed ? ' on' : ''}" data-sc="facedit" data-id="${f.id}" aria-expanded="${!!ed}"><i style="background:${esc(f.colour)}"></i><span>${esc(f.name)}</span><span class="t">${esc(f.code || '')} · ${scenCounts(f.id)}</span></button>` + (ed ? scenFacFormHtml() : ''); }
+  if (SCEN.facForm && !SCEN.facForm.id) h += scenFacFormHtml(); else h += `<button class="ibtn sadd2" data-sc="facnew">+ Add faction</button>`;
+  return h; }, !!SCEN.facForm);
   // new stars
-  h += `<div class="sgrp">New stars (${d.customStars.length})</div>`;
+  h += scenSec('new', `New stars (${d.customStars.length})`, () => { let h = '';
   for (const s of d.customStars){ const o = SCEN.objs.find(x => x.scen === s);
     h += `<button class="srow2" data-sc="sel" data-id="${o ? o.id : ''}" title="Select on the map"><span><b>${esc(s.dbk)}</b> ${esc(s.name || '')}</span><span class="t">${esc(scenFacName(s.faction) || 'No faction')}${s.status ? ' · ' + SCEN_STATUS_NAME[s.status] : ''}</span></button>`; }
   if (SCEN.nf) h += scenNfHtml(); else h += `<button class="ibtn sadd2" data-sc="nfnew">+ New star</button>`;
+  return h; }, !!SCEN.nf);
   h += lanePanelHtml(d);   // v1.5.0
   h += sydScenSection();   // v1.3.0
   // designations
-  h += `<div class="sgrp">Designated stars (${d.designations.length})</div>`;
+  h += scenSec('des', `Designated stars (${d.designations.length})`, () => { let h = '';
   for (const x of d.designations){ const o = SCEN.resolved.get(x.key), bad = !o || SCEN.unresolved.includes(x);
     h += `<button class="srow2${bad ? ' bad' : ''}" data-sc="sel" data-id="${o ? o.id : ''}" title="${bad ? 'This designation could not find its star' : 'Select on the map'}"><span>${esc(scenDName(x))}${bad ? ' <em>(star not found)</em>' : ''}</span><span class="t">${esc(scenFacName(x.faction) || 'No faction')}${x.status ? ' · ' + SCEN_STATUS_NAME[x.status] : ''}</span></button>`; }
   if (!d.designations.length) h += `<p class="shint">Select a star or system and press Designate in its panel.</p>`;
+  return h; });
   body.innerHTML = h; scenStatus(); if (SCEN.nf) scenNfUpdate();
 }
 function scenFacFormHtml(){ const F = SCEN.facForm;
@@ -11662,7 +11719,10 @@ $('#scenBody').addEventListener('click', async e => {
   if (a === 'undo') return scenUndo(); if (a === 'redo') return scenRedo();
   if (a === 'dismiss'){ SCEN.importMsg = ''; return renderScenPanel(); }
   if (a === 'facnew'){ SCEN.facForm = { id:null, name:'', code:'', colour:SCEN_PALETTE[SCEN.doc.factions.length % SCEN_PALETTE.length], description:'', err:'' }; return renderScenPanel(); }
-  if (a === 'facedit'){ const f = scenFac(b.dataset.id); if (f){ SCEN.facForm = { id:f.id, name:f.name, code:f.code || '', colour:f.colour, description:f.description || '', err:'' }; renderScenPanel(); } return; }
+  if (a === 'sec'){ const k = b.dataset.k; if (SCEN_SHUT.has(k)) SCEN_SHUT.delete(k); else SCEN_SHUT.add(k); lsSet('daybreak.scenshut', SCEN_SHUT.size ? JSON.stringify([...SCEN_SHUT]) : null); renderScenPanel(); const n = document.querySelector(`#scenBody [data-sc=sec][data-k="${k}"]`); if (n) n.focus({ preventScroll:true }); return; }   // v1.6.1
+  if (a === 'facedit'){ const f = scenFac(b.dataset.id); if (f){
+    const F = SCEN.facForm; if (F && F.id === f.id){ if (F.name === f.name && F.code === (f.code || '') && F.colour === f.colour && F.description === (f.description || '')){ SCEN.facForm = null; renderScenPanel(); } return; }   // v1.6.1: the open one shuts again, unless something has been typed
+    SCEN.facForm = { id:f.id, name:f.name, code:f.code || '', colour:f.colour, description:f.description || '', err:'' }; renderScenPanel(); } return; }
   if (a === 'facsave') return scenFacSave(); if (a === 'faccancel'){ SCEN.facForm = null; return renderScenPanel(); } if (a === 'facdel') return scenFacDelete(SCEN.facForm.id);
   if (a === 'nfnew'){ if (laneBusy(true)) return; SCEN.nf = scenNfBlank(); SCEN.keepNear = false; SCEN.snapMsg = ''; return renderScenPanel(); }
   if (a === 'nfkind'){ SCEN.nf.point = b.dataset.k === 'point'; return renderScenPanel(); }
@@ -12369,22 +12429,37 @@ function sydAutoName(D, b, p){
 // a (cos t u + sin t v), with u and v the planet's equator axes (or the ecliptic's for Earth's Moon) and t its angle
 // from J2000; the copy's frame comes from the planet's pole, or its orbit normal when it has none, so the moon takes
 // the inclination and node that put its orbit on the same plane and the phase that starts it at the same place.
-function sydMoonMatch(bs, p, m, body){
-  const th0 = m.id.length*1.7, Y0 = new THREE.Vector3(0, 1, 0), live = bs && bs.bodies ? bs.bodies.find(x => x.def === p) : null;
+// v1.6.1: copies are always level, so the built-in moon is taken as it stands on the level plane. was: as v1.6.0 and earlier worked it out
+function sydMoonMatch(bs, p, m, body, was){
+  const th0 = m.id.length*1.7, Y0 = new THREE.Vector3(0, 1, 0), at = v => was ? eqUnitToWorld(v[0], v[1]) : poleOn(v, FLAT_BASIS), eclZ = was ? EZ : FLAT_BASIS.Z;
   const ecl = !!(p.moons && p.moons[0] && p.moons[0].ecl);
-  const q = ecl ? new THREE.Quaternion().setFromUnitVectors(Y0, EZ) : live && live.mesh ? live.mesh.userData.tilt : null;
-  if (!q) return { i:0, node:0, phase:((th0/D2R) % 360 + 360) % 360 };
-  const pole = ecl ? EZ : Array.isArray(body.phys.pole) ? eqUnitToWorld(body.phys.pole[0], body.phys.pole[1]) : sydOrbNormal(FLAT_BASIS, body.place);
+  const q = new THREE.Quaternion().setFromUnitVectors(Y0, ecl ? eclZ : Array.isArray(p.pole) ? at(p.pole) : was ? bs.Btilt.Z : FLAT_BASIS.Z);
+  const pole = ecl ? eclZ : Array.isArray(body.phys.pole) ? at(body.phys.pole) : sydOrbNormal(FLAT_BASIS, body.place);
   const F = sydFrame(pole, FLAT_BASIS.Z), n = Y0.clone().applyQuaternion(q), u = new THREE.Vector3(1, 0, 0).applyQuaternion(q);
   const nx = n.dot(F.X), ny = n.dot(F.Y), nz = n.dot(F.Z), inc = Math.acos(Math.max(-1, Math.min(1, nz))), O = inc > 1e-9 ? Math.atan2(nx, -ny) : 0;
   const N = sydW(F, Math.cos(O), Math.sin(O), 0), Q = new THREE.Vector3().crossVectors(n, N), al = Math.atan2(u.dot(Q), u.dot(N));
   const deg = x => +((((x/D2R) % 360) + 360) % 360).toFixed(6);
   return { i:+(inc/D2R).toFixed(6), node:deg(O), phase:deg(th0 + al) };
 }
+// v1.6.1: a copy saved by an earlier version has its moons on the old, tipped plane. Any still where the copy put them move to the
+// level one, keeping whatever place along the orbit they had been dragged to; one whose plane has been changed by hand is left alone. D.level marks a
+// design that is already right: every copy made from v1.6.1 on, and each older one once it has been through here (2: with the dwarf planets' axes as well)
+const SYD_OLDPOLE = [['Pluto', [132.99, -6.16], -153.3], ['Haumea', [0, 90], 3.9], ['Makemake', [0, 90], 22.8], ['Eris', [0, 90], 25.9]];   // the axes and days four dwarf planets had before v1.6.1
+function sydMoonFix(D){
+  if (!D.builtin || D.level >= 2) return; const lv = +D.level || 0; D.level = 2;
+  if (D.builtin === 'sol') for (const [n, p0, r0] of SYD_OLDPOLE){ const b = D.bodies.find(x => x.name === n && sydCat(x) === 'planet'), q = SOL_DEF.bodies.find(x => x.name === n); if (!b || !q) continue; const P = b.phys;
+    if (P.rot === r0) P.rot = q.rot; if (Array.isArray(P.pole) && P.pole[0] === p0[0] && P.pole[1] === p0[1]) P.pole = q.pole.slice(); }
+  if (lv >= 1) return;
+  const bs = D.builtin ? SYSTEMS.find(x => x.id === D.builtin) : null, near = (a, b) => Math.abs((((a - b) % 360) + 540) % 360 - 180) < 2e-5; if (!bs || !bs.Btilt || !bs.def || !Array.isArray(bs.def.bodies)) return;
+  for (const p of bs.def.bodies){ const body = D.bodies.find(b => b.name === p.name && sydCat(b) === 'planet'); if (!body || body.place.mode !== 'orbit') continue;
+    for (const m of (p.moons || [])){ const mb = D.bodies.find(b => b.parent === body.uuid && b.name === m.name && b.place.mode === 'orbit'); if (!mb) continue;
+      const pl = mb.place, a = sydMoonMatch(bs, p, m, body, true); if (!near(+pl.i || 0, a.i) || !near(+pl.node || 0, a.node)) continue;
+      const b = sydMoonMatch(bs, p, m, body); if (near(a.i, b.i) && near(a.node, b.node) && near(a.phase, b.phase)) continue;
+      pl.phase = near(+pl.phase || 0, a.phase) ? b.phase : +((((+pl.phase + b.phase - a.phase) % 360) + 360) % 360).toFixed(6); pl.i = b.i; pl.node = b.node; } } }
 function sydSpecOf(s){ const m = /(?:sd)?[OBAFGKM]\s*\d(?:\.\d)?\s*(?:Ia|Iab|Ib|III|II|IV|V|I)?/.exec(String(s || '')); return m ? m[0].replace(/\s+/g, '') : ''; }
 function sydFromBuiltin(bs){
   const D0 = bs.def, t = scenNow(), doc = SCEN.doc;
-  const D = { uuid:scenUUID(), name:D0.group || D0.name, builtin:bs.id, host:sydHostRec(bs.anchorObj, bs), mode:'realistic', author:doc ? doc.author || '' : '', scenario:doc ? doc.id : '', created:t, modified:t, bodies:[] };
+  const D = { uuid:scenUUID(), name:D0.group || D0.name, builtin:bs.id, level:2, host:sydHostRec(bs.anchorObj, bs), mode:'realistic', author:doc ? doc.author || '' : '', scenario:doc ? doc.id : '', created:t, modified:t, bodies:[] };
   const S = D0.star, spec = sydSpecOf(S.sp);
   const star = { uuid:scenUUID(), name:S.name, kind:/D[ABOQZ]/.test(S.sp || '') ? 'wd' : /III|II\b/.test(spec) ? 'giant' : /IV/.test(spec) ? 'subgiant' : 'ms', parent:null, hidden:false,
     notes:S.text || '', place:{ mode:'centre' }, phys:{ spec, R:S.R, M:(S.M || 1)*SYD_MSUN, rot:600 }, look:{ c1:S.col, c2:S.col, seed:1234, preset:null }, over:{ R:true, M:true }, units:{} };
@@ -12557,11 +12632,10 @@ function sydBuild(D){
     o.nkey = nrm(o.name); o.skey = nrm([o.name, K.n, D.name, 'designed system'].join(' | ')); o._hostG = sydHostG(D, b);
     if (pb) pb.kids.push(o);
     // the frame this body's orbit is measured in: the system plane, a parent's equator, or the ecliptic for Earth's Moon
-    o.frame = !pb || pb.cat === 'star' ? sysF : pb.def.phys && pb.def.phys.moonFrame === 'ecl' ? sydFrame(EZ, FLAT_BASIS.Z) : pb.pole ? sydFrame(pb.pole, FLAT_BASIS.Z) : sysF;
+    o.frame = !pb || pb.cat === 'star' ? sysF : pb.def.phys && pb.def.phys.moonFrame === 'ecl' ? sydFrame(FLAT_BASIS.Z, FLAT_BASIS.Z) : pb.pole ? sydFrame(pb.pole, FLAT_BASIS.Z) : sysF;
     // the body's own pole
-    if (b.phys && Array.isArray(b.phys.pole)) o.pole = eqUnitToWorld(b.phys.pole[0], b.phys.pole[1]);
-    else { const n = b.place.mode === 'orbit' || b.place.mode === 'bary' ? sydOrbNormal(o.frame, b.place) : o.frame.Z.clone(), t = (+(b.phys && b.phys.tilt) || 0)*D2R;
-      const F2 = sydFrame(n, FLAT_BASIS.Z); o.pole = n.clone().multiplyScalar(Math.cos(t)).addScaledVector(F2.X, Math.sin(t)).normalize(); }
+    if (b.phys && Array.isArray(b.phys.pole)) o.pole = poleOn(b.phys.pole, FLAT_BASIS);
+    else { const n = b.place.mode === 'orbit' || b.place.mode === 'bary' ? sydOrbNormal(o.frame, b.place) : o.frame.Z.clone(); o.pole = sydTiltPole(n, b.phys); }
     o.tiltQ = new THREE.Quaternion().setFromUnitVectors(_Y, o.pole);
     // drawn size in the schematic view
     if (sydSchem()){ if (c === 'star') o.Rs = Math.min(1.2, Math.max(0.15, 0.5*Math.pow(Rkm/SYD_RSUN, 0.25)));
@@ -12791,7 +12865,7 @@ function sydTail(s, o, starPos){
 }
 // simple procedural models for the artificial kinds; sizes in km, drawn in AU
 function sydArtModel(o){
-  const k = o.def.kind, S = Math.max(0.001, +o.def.phys.S || 1)/AU_KM, g = new THREE.Group(), col = new THREE.Color(sydArtCol(o.def)), holo = sydFin(o.def) === 'holo';   // v1.4.3: hologram or solid
+  const k = sydModelOf(o.def), S = Math.max(0.001, +o.def.phys.S || 1)/AU_KM, g = new THREE.Group(), col = new THREE.Color(sydArtCol(o.def)), holo = sydFin(o.def) === 'holo';   // v1.4.3: hologram or solid
   if (k === 'city') return sydCityModel(o, S, col); if (k === 'oring') return sydORing(o, S, col, holo, +o.def.look.seed || 1); if (k === 'elevator') return sydElevModel(o, S, col, holo);
   const mat = holo ? sydHoloMat(col) : new THREE.MeshLambertMaterial({ color:col, emissive:col.clone().multiplyScalar(0.12) }), mat2 = holo ? mat : new THREE.MeshLambertMaterial({ color:0x6f8aa8, emissive:0x101820 });
   const add = (geo, m, f) => { const x = new THREE.Mesh(geo, m || mat); x.frustumCulled = false; if (f) f(x); if (holo && (!m || m === mat)) x.add(sydEdges(geo, S, col)); g.add(x); return x; };
@@ -13099,7 +13173,7 @@ function sydRenderInsp(){
   let h = SYD.err ? `<p class="serr">${esc(SYD.err)}</p>` : '';
   h += `<div class="sbtns2 sfly"><button class="btn" data-y="fly" title="Fly there and follow it.">Fly to</button></div>`;   // v1.4.1
   h += `<div class="grp">Identity</div><div class="sform"><label class="sl">Name</label><input type="text" data-yf="name" data-dim="" value="${esc(b.name || '')}" id="sydName">`;
-  if (c !== 'halo') h += sydSel('kind', 'Kind', Object.entries(SYD_KINDS).filter(([k, x]) => x.g === K.g && (x.cat === K.cat || K.g === 'rings')).map(([k, x]) => [k, x.n, x.tip]), b.kind);
+  if (c !== 'halo') h += sydSel('kind', 'Kind', Object.entries(SYD_KINDS).filter(([k, x]) => x.g === K.g && (x.cat === K.cat || K.g === 'rings')).map(([k, x]) => [k, x.n, x.tip]), b.kind, 'What it is, and how it behaves.');
   h += `<label class="sl">Notes</label>` + notesEditor('data-yn', 'notes', b.notes || '', 6) + `</div>`;
   // placement
   h += `<div class="grp">Placement</div><div class="sform">`;
@@ -13109,7 +13183,10 @@ function sydRenderInsp(){
     // v1.4.1: round a pair is a choice of its own; no parent means the default pair
     const opts = [['', gl ? sydGLab(g.def) : 'The system centre']].concat(gl ? g.list.filter(G => G !== g.def).map(G => ['grp:' + G.id, sydGLab(G)]) : []).concat(sydOrder(D).filter(x => !bad.has(x.uuid) && !['belt', 'ring', 'halo'].includes(sydCat(x))).map(x => [x.uuid, x.name || sydK(x).n]));
     const cur = b.parent || (gl && pl.around && g.byId.get(pl.around) && g.byId.get(pl.around) !== g.def ? 'grp:' + pl.around : '');
-    h += sydSel('parent', pl.mode === 'attached' ? 'Body' : 'Orbits', opts, cur); }
+    if (b.kind === 'elevator'){ const ok = sydIsWorld(sydParentOf(D, b)), W = D.bodies.filter(sydIsWorld), at = new Set(W.map(x => x.uuid)), L = opts.filter(x => at.has(x[0]));   // v1.6.1: only worlds
+      h += sydSel('parent', pl.mode === 'attached' ? 'Body' : 'Orbits', ok ? L : [['', L.length ? 'Pick a world' : 'No planet or moon yet']].concat(L), ok ? cur : '');
+      if (!ok) h += `<p class="serr">An elevator has to stand on a planet or a moon.</p>`; }
+    else h += sydSel('parent', pl.mode === 'attached' ? 'Body' : 'Orbits', opts, cur); }
   h += sydPlaceB(D, b);
   h += sydPlace143(D, b);
   if (pl.mode === 'orbit' || pl.mode === 'bary'){
@@ -13122,7 +13199,7 @@ function sydRenderInsp(){
       + sydNum(b, 'place.P', 'Period', 'Worked out from the masses. Type a value to fix it.', { comp:'From the masses' }); }
   if (pl.mode === 'free') h += sydNum(b, 'place.x', 'X') + sydNum(b, 'place.y', 'Y') + sydNum(b, 'place.z', 'Z') + `<p class="shint">Fixed in place. No orbit, no physics.</p>`;
   if (pl.mode === 'attached') h += (b.kind === 'oring' ? '' : sydNum(b, 'place.lat', 'Latitude', null, { dim:null, suffix:'°' }) + sydNum(b, 'place.lon', 'Longitude', null, { dim:null, suffix:'°' })) + sydNum(b, 'place.h', b.kind === 'elevator' ? 'Counterweight height' : 'Height', null, { dim:null, suffix:'km', comp:b.kind === 'elevator' ? 'From the day length' : null })
-    + (b.kind === 'elevator' ? `<p class="shint">The station hangs at synchronous height on its own, and moves if the day length changes.</p>` : b.kind === 'oring' ? `<p class="shint">Goes right round the equator and turns with the world, so only its height is set.</p>` : `<p class="shint">${sydGround(b) ? 'Stands on the ground and turns with the world.' : 'Turns with the world, over the same spot.'}</p>`);
+    + (b.kind === 'elevator' ? `<p class="shint">The station hangs at synchronous height on its own, and moves if the day length changes. Keep it within ${SYD_ELEV_LAT}° of the equator.</p>` : b.kind === 'oring' ? `<p class="shint">Goes right round the equator and turns with the world, so only its height is set.</p>` : `<p class="shint">${sydGround(b) ? 'Stands on the ground and turns with the world.' : 'Turns with the world, over the same spot.'}</p>`);
   h += `</div>`;
   // physical
   h += `<div class="grp">Physical</div><div class="sform">`;
@@ -13135,7 +13212,8 @@ function sydRenderInsp(){
   if (c === 'planet' || c === 'moon' || c === 'comet'){
     h += sydNum(b, 'phys.R', 'Radius') + sydNum(b, 'phys.M', 'Mass', null, { comp:sydPlanetMassR(b.kind, +P.R) != null ? 'From the radius' : SYD_GASK.has(b.kind) ? 'Typical value' : null }) + (real && SYD_GASK.has(b.kind) && !(b.over || {}).M && sydPlanetMassR(b.kind, +P.R) == null ? `<p class="shint">Above about 1.04 Jupiter radii a gas giant's size hardly changes with its mass, so the size can't give a mass and a typical one is used. Type one if it isn't right.</p>` : '') + sydNum(b, 'phys.rot', 'Day length', 'One turn on its axis. Negative turns backwards.', { comp:P.locked || (c === 'moon' && (b.over || {}).rot) ? 'From the orbit' : null })
       + (pl.mode === 'orbit' ? sydChk('data-yc="phys.locked"', 'Tidally locked', !!P.locked, 'The same side always faces what it orbits, so a day lasts one orbit.') : '')
-      + sydNum(b, 'phys.tilt', 'Axial tilt', null, { dim:null, suffix:'°' }) + sydNum(b, 'phys.A', 'Albedo', null, { dim:null })
+      + sydNum(b, 'phys.tilt', 'Axial tilt', 'How far its axis leans from upright on its orbit. Its moons and rings lean with it.', { dim:null, suffix:'°' })
+      + (+P.rot < 0 && +P.tilt > 0 && +P.tilt < 90 ? `<p class="shint">It turns backwards, so reference books usually give ${sydFmt(+(180 - P.tilt).toFixed(2))}°.</p>` : '') + sydNum(b, 'phys.A', 'Albedo', null, { dim:null })
       + sydSel('phys.atm', 'Atmosphere', SYD_ATM, P.atm || 'none')
       + sydNum(b, 'phys.cloud', 'Cloud cover', null, { dim:null, suffix:'0 to 1' }) + sydNum(b, 'phys.ocean', 'Ocean cover', null, { dim:null, suffix:'0 to 1' })
       + `<label class="schk2"><input type="checkbox" data-yc="phys.lights"${P.lights ? ' checked' : ''}> Night lights</label>`;
@@ -13149,12 +13227,13 @@ function sydRenderInsp(){
     + sydNum(b, 'phys.pts', 'Points drawn', null, { dim:null }) + `<p class="shint">Only what's drawn. Lower it on a weaker graphics card.</p>`
     + (sydK(b).cloud || (+P.is || 0) > 60 ? `<p class="shint">The view switches to the galaxy map ${SYS_LEAVE} ly from the star. Beyond that the cloud is shown as a faint shell on the map.</p>` : '');
   if (c === 'ring') h += sydNum(b, 'phys.rin', 'Inner radius') + sydNum(b, 'phys.rout', 'Outer radius') + sydNum(b, 'phys.op', 'Opacity', null, { dim:null });
-  if (c === 'art') h += sydNum(b, 'phys.S', 'Size', null, { dim:null, suffix:'km' }) + (K.g === 'rings' ? '' : sydSel('kind', 'Model', Object.entries(SYD_KINDS).filter(([k, x]) => x.g === K.g && x.cat === 'art').map(([k, x]) => [k, x.n]), b.kind));
+  if (c === 'art') h += sydNum(b, 'phys.S', 'Size', null, { dim:null, suffix:'km' });
   h += `</div>`;
   // look
   if ((c === 'planet' || c === 'moon' || c === 'comet' || c === 'star' || c === 'belt' || c === 'ring' || c === 'art' || c === 'dyson' || c === 'disc' || c === 'jet') && !K.bh){
     h += `<div class="grp">Look</div><div class="sform">`;
     if (c === 'planet' || c === 'moon' || c === 'comet'){ const L = SYD_LOOKS.concat(b.look && b.look.tex ? [['tex', 'Texture (built-in)']] : []); h += sydSel('look.preset', 'Preset', L, (b.look && b.look.preset) || K.look); }
+    if (SYD_MODELS.includes(b.kind)) h += sydSel('look.model', 'Model', SYD_MODELS.map(k => [k, SYD_KINDS[k].n]), sydModelOf(b), 'How it looks. What it is and how it behaves come from Kind.');   // v1.6.1
     if (c === 'art' && !SYD_OWNMODEL.has(b.kind)) h += sydSel('look.fin', 'Finish', [['holo', 'Hologram'], ['solid', 'Solid']], sydFin(b));
     if (c !== 'star' && b.kind !== 'ark') h += `<div class="s2col"><div><label class="sl">Main colour</label><input type="color" data-yk="look.c1" value="${esc(sydColHex(c === 'art' ? sydArtCol(b) : b.look.c1))}"></div>`
       + (c === 'belt' || c === 'ring' || c === 'art' || c === 'dyson' || c === 'disc' || c === 'jet' ? '' : `<div><label class="sl">Second colour</label><input type="color" data-yk="look.c2" value="${esc(sydColHex(b.look.c2))}"></div>`) + `</div>`;
@@ -13180,6 +13259,7 @@ function sydReadouts(D, b){
   Object.assign(r, sydReadoutsB(D, b));
   return r;
 }
+const SYD_ELEV_LAT = 5;   // v1.6.1: degrees either side of the equator before an elevator is warned about (it was half a degree)
 function sydChecks(D){
   const out = new Map(), add = (b, t) => { if (!out.has(b.uuid)) out.set(b.uuid, []); if (!out.get(b.uuid).includes(t)) out.get(b.uuid).push(t); };
   if (D.mode === 'free') return out;
@@ -13251,6 +13331,7 @@ document.addEventListener('click', async e => {
   if (a === 'add' || a === 'addmoon' || a === 'addring' || a === 'addstation'){
     const kind = a === 'add' ? t.dataset.k : a === 'addmoon' ? 'moon' : a === 'addring' ? 'ring' : 'station';
     const par = a === 'add' ? sydParentFor(D, kind) : u; let nu = null; SYD.palette = false; SYD.menu = null;
+    if (kind === 'elevator' && !par){ if (sydSelBody()) SYD.err = SYD_NOWORLD; else SYD.msg = SYD_NOWORLD; sydRender(); return; }   // v1.6.1
     sydEdit(X => { const b = sydNewBody(X, kind, par); X.bodies.push(b); nu = b.uuid; }); sydSelectU(nu); return; }
   if (a === 'dup'){ let nu = null; SYD.menu = null; sydEdit(X => { const map = new Map(), src = [u, ...sydDesc(X, u)].map(id => sydBodyOf(X, id));
       for (const s of src) map.set(s.uuid, scenUUID());
@@ -13309,9 +13390,11 @@ document.addEventListener('change', e => {
         if (v === 'attached' && x.kind === 'linestation'){ const ok = q => q && ['planet', 'moon'].includes(sydCat(q)) && !sydK(q).giant, p = sydBodyOf(X, x.parent), w = ok(p) ? p : X.bodies.find(q => ok(q) && p && q.parent === p.uuid) || X.bodies.find(ok);
           if (!w){ x.place.mode = 'orbit'; SYD.err = 'Add a rocky planet or a moon for it to stand on first.'; return; } x.parent = w.uuid; if (x.place.lat == null) x.place.lat = 15; if (x.place.lon == null) x.place.lon = 0; if (x.place.h == null) x.place.h = 0; return; }
         if (v === 'attached' && sydK(x).attachUp && x.place.h == null) x.place.h = 0;
+        if (v === 'attached' && x.kind === 'elevator' && !sydIsWorld(sydBodyOf(X, x.parent))){ const w = sydWorldFor(X, sydBodyOf(X, x.parent)); if (w) x.parent = w.uuid; }   // v1.6.1
         if (v === 'attached'){ x.place.lat = x.place.lat || 0; x.place.lon = x.place.lon || 0; x.place.h = x.place.h == null ? 1000 : x.place.h; if (!x.parent){ const c = X.bodies.find(q => sydIsCentre(q)); x.parent = c ? c.uuid : null; } } return; }
       if (sydSelB(X, x, path, v)) return;
       const ks = path.split('.'); x[ks[0]][ks[1]] = /^(phys\.sud)$/.test(path) ? +v : v;
+      if (path === 'look.model' && v === x.kind) delete x.look.model;   // v1.6.1
       if (path === 'phys.sud'){ delete x.over.c1; delete x.over.c2; } });
     return; }
   if (t.dataset.yc){ const path = t.dataset.yc, v = t.checked; sydEdit(X => { const x = sydBodyOf(X, b.uuid), ks = path.split('.'); x[ks[0]][ks[1]] = v; sydSwitch143(X, x, path, v); }); return; }
@@ -13358,9 +13441,9 @@ canvas.addEventListener('pointerup', sydDragEnd, true); canvas.addEventListener(
 
 // ---------- the scenario panel, Browse and the export ----------
 function sydScenSection(){ const d = SCEN.doc; if (!d) return ''; const L = d.systems || [];
-  let h = `<div class="sgrp">Designed systems (${L.length})</div>`;
+  return scenSec('sys', `Designed systems (${L.length})`, () => { let h = '';
   for (const D of L) h += `<button class="srow2" data-sydhost="${esc(D.uuid)}" title="Select on the map"><span>${esc(D.name)}</span><span class="t">${D.bodies.length} bodies${D.builtin ? ' · copy of the built-in model' : ''}</span></button>`;
-  return h; }
+  return h; }); }
 document.addEventListener('click', e => { const t = e.target.closest('[data-sydhost]'); if (!t) return; const s = SYD.list.find(x => x.uuid === t.dataset.sydhost); if (!s) return;
   const o = s.hostObj || (s.design.builtin && SYSTEMS.find(x => x.id === s.design.builtin) || {}).anchorObj || s.star; if (o) showObject(o); });
 function sydNavBody(){ return SYD.list.map(s => { const o = s.hostObj || s.anchorObj || s.star; const n = s.design.bodies.length;
@@ -13572,8 +13655,9 @@ function sydChecksB(D, add, nm){
   }
   sydChecksG(D, add, nm);
   // v1.4.1: space elevators: on the equator, and with the counterweight beyond synchronous orbit
-  for (const b of D.bodies){ if (b.kind !== 'elevator' || b.place.mode !== 'attached') continue; const p = sydParentOf(D, b); if (!p) continue;
-    if (Math.abs(+b.place.lat || 0) > 0.5) add(b, `${nm(b)} is off the equator. A space elevator only hangs straight from the equator.`);
+  for (const b of D.bodies){ if (b.kind !== 'elevator' || b.place.mode !== 'attached') continue; const p = sydParentOf(D, b);
+    if (!sydIsWorld(p)){ add(b, `${nm(b)} isn't on a planet or a moon. Pick a world for it to stand on.`); continue; }
+    if (Math.abs(+b.place.lat || 0) > SYD_ELEV_LAT) add(b, `${nm(b)} is off the equator. A space elevator only hangs straight from the equator.`);
     const sy = sydSyncAlt(p); if (sy != null && sy > 0 && (+b.place.h || 0) < sy) add(b, `${nm(b)}'s counterweight is below synchronous orbit, so the cable would fall.`); }
   // v1.4.3: a synchronous orbit has to sit inside the part of the world's Hill sphere where things last
   for (const b of D.bodies){ if (!(b.place.sync || b.kind === 'elevator')) continue; const p = sydParentOf(D, b); if (!p || p.place.mode !== 'orbit') continue; const sy = sydSyncAlt(p), gp = sydParentOf(D, p), M = gp ? +gp.phys.M : sydCentralMass(D, p);
@@ -13682,6 +13766,7 @@ function sydLagPos(s, o){ const pl = o.def.place, B = s.bodies.find(q => q.def.u
   o._lagC = (o._lagC || new THREE.Vector3()).copy(P0); o.posAU.copy(P0).add(r); }
 // where a new body of the part B kinds goes when added from the palette (undefined: the usual rules)
 function sydParentForB(D, kind, K, sel, centre){
+  if (kind === 'elevator') return (sydWorldFor(D, sel) || {}).uuid || null;   // v1.6.1
   const isGiant = x => x && sydCat(x) === 'planet' && (sydK(x).giant || +x.phys.R > 15000), starUp = b => { let p = b; for (let i = 0; i < 20 && p; i++){ if (sydCat(p) === 'star') return p; p = sydParentOf(D, p); } return null; };
   if (kind === 'halo' || kind === 'lesserring' || kind === 'orrery'){ const g = isGiant(sel) ? sel : D.bodies.find(isGiant) || (sel && sydCat(sel) === 'planet' ? sel : null) || D.bodies.find(x => sydCat(x) === 'planet'); return (g || centre || {}).uuid || null; }
   if (K.cat === 'dyson'){ const s = sel ? starUp(sel) : null; return (s || centre || {}).uuid || null; }
@@ -14184,7 +14269,7 @@ async function sydImportSystem(o){
   const D = sydCloneDesign(F.system), bs = sydBuiltinOf(o), t = scenNow();
   D.host = bs ? sydHostRec(bs.anchorObj, bs) : sydHostRec(o); if (bs) D.builtin = bs.id; else delete D.builtin;
   D.name = bs ? (bs.def.group || bs.name) : scenTitle(o); D.author = F.system.author || F.author || ''; D.scenario = SCEN.doc.id; D.created = D.created || t; D.modified = t; if (!D.mode) D.mode = 'realistic';
-  sydDerive(D);
+  sydMoonFix(D); sydDerive(D);
   scenEdit(doc => { if (old) doc.systems = doc.systems.filter(x => x.uuid !== old.uuid); doc.systems.push(D); });
   showObject(o, true);
   await scenModal({ title:'Scenario', html:`<p>Imported ${D.bodies.length} bodies from ${esc(nm)}.</p>` }); }
@@ -14195,6 +14280,9 @@ async function sydImportSystem(o){
 // the camera lock.
 { const o = SYD_KINDS.oring; delete SYD_KINDS.oring; SYD_KINDS.oring = o; }   // listed natural, artificial, orbital
 const SYD_HOLO = '#7fe3ff', SYD_SOLID = '#c9ced4';
+// v1.6.1: the free-standing kinds can borrow one another's model. Nothing but the drawing changes
+const SYD_MODELS = ['station', 'satellite', 'shipyard', 'defence', 'beacon', 'oneill', 'ringhab'];
+const sydModelOf = b => SYD_MODELS.includes(b.kind) && b.look && SYD_MODELS.includes(b.look.model) ? b.look.model : b.kind;
 const SYD_OWNMODEL = new Set(['ark', 'city']);   // these keep their own look, so no finish to choose
 const sydFin = b => (b.look && b.look.fin) || 'holo';
 // the colour an artificial body is drawn in: the one picked, or the finish's own until one is
@@ -14253,6 +14341,11 @@ function sydORing(o, S, col, holo, seed){
     g.add(sydTube(th, T*0.12, 0.8, col, holo, null)); }   // tethers down to the surface
   return g; }
 // where a space elevator's station hangs: synchronous height, or the counterweight's when the world has no such height below it
+// v1.6.1: an elevator stands on a planet or a moon. From any body, the world it is on or going round; from a star, its first planet
+const sydIsWorld = b => !!b && ['planet', 'moon'].includes(sydCat(b));
+function sydWorldFor(D, x){ let p = x; for (let i = 0; i < 20 && p; i++){ if (sydIsWorld(p)) return p; if (sydCat(p) === 'star') break; p = sydParentOf(D, p); }
+  return (p && D.bodies.find(q => sydIsWorld(q) && q.parent === p.uuid)) || D.bodies.find(sydIsWorld) || null; }
+const SYD_NOWORLD = 'Add a planet or a moon for the elevator to stand on first.';
 const sydElevAt = (pd, h) => { const sy = pd ? sydSyncAlt(pd) : null; return sy != null && sy > 0 && sy < h ? sy : h; };
 function sydElevModel(o, S, col, holo){
   const g = new THREE.Group(), pd = o.parent && o.parent.def, hk = Math.max(1, +o.def.place.h || 1), st = sydElevAt(pd, hk), sch = sydSchem(), kS = sch && o.parent ? (o.parent.Rs || 0)/Math.max(1e-12, o.parent.R/AU_KM) : 1, R = (o.parent ? o.parent.R : 6371)*kS/AU_KM;
@@ -14320,12 +14413,26 @@ const sydElevAuto = p => { const sy = p ? sydSyncAlt(p) : null; return sy != nul
 const sydSharedKid = (D, b) => D.bodies.find(x => x.parent === b.uuid && x.place.shared && x.place.mode === 'orbit') || null;
 const sydCanShare = (D, b) => { const p = sydParentOf(D, b); return !!p && ['planet', 'moon'].includes(sydCat(b)) && ['planet', 'moon'].includes(sydCat(p)); };
 const sydCanSync = (D, b) => { const p = sydParentOf(D, b); if (sydCat(b) !== 'art' || b.place.mode !== 'orbit' || !p || !['planet', 'moon'].includes(sydCat(p))) return null; const sy = sydSyncAlt(p); return sy != null && sy > 0 ? sy : null; };
+// v1.6.1: a copied world holds the direction its pole really points (phys.pole), and that hid the tilt box: it read 0 and did
+// nothing. Now the box shows the angle between that pole and the orbit, and typing a new one swings the pole over the way it
+// already leans (phys.tiltAz, degrees round the orbit's normal) and lets go of the fixed direction. A tilt typed into a copy by
+// an earlier version is taken up when the file is opened. phys.tp marks a world that has been through this once.
+function sydFrameIn(D, b){ const p = sydParentOf(D, b); return !p || sydCat(p) === 'star' ? FLAT_BASIS : p.phys && p.phys.moonFrame === 'ecl' ? sydFrame(FLAT_BASIS.Z, FLAT_BASIS.Z) : sydFrame(sydPoleIn(D, p), FLAT_BASIS.Z); }
+const sydNormIn = (D, b, F) => ['orbit', 'bary'].includes(b.place.mode) ? sydOrbNormal(F, b.place) : F.Z.clone();
+function sydTiltPole(n, P){ const t = (+(P && P.tilt) || 0)*D2R, az = (+(P && P.tiltAz) || 0)*D2R, F = sydFrame(n, FLAT_BASIS.Z);
+  const v = n.clone().multiplyScalar(Math.cos(t)).addScaledVector(F.X, Math.sin(t)*Math.cos(az)); if (az) v.addScaledVector(F.Y, Math.sin(t)*Math.sin(az)); return v.normalize(); }
+function sydPoleIn(D, b){ const P = b.phys || {}; return Array.isArray(P.pole) ? poleOn(P.pole, FLAT_BASIS) : sydTiltPole(sydNormIn(D, b, sydFrameIn(D, b)), P); }
+function sydTiltFree(D, b){ const P = b.phys; if (!Array.isArray(P.pole)) return; const v = sydPoleIn(D, b), n = sydNormIn(D, b, sydFrameIn(D, b)), F = sydFrame(n, FLAT_BASIS.Z), x = v.dot(F.X), y = v.dot(F.Y);
+  P.tiltAz = Math.hypot(x, y) > 1e-9 ? Math.atan2(y, x)/D2R : 0; delete P.pole; delete P.tp; }
+function sydTiltFix(D){ for (const b of sydOrder(D)){ const P = b.phys; if (!P || !Array.isArray(P.pole) || !sydIsWorld(b)) continue;
+    const t = sydPoleIn(D, b).angleTo(sydNormIn(D, b, sydFrameIn(D, b)))/D2R; if (!P.tp && +P.tilt && Math.abs(+P.tilt - t) > 0.02){ sydTiltFree(D, b); continue; }
+    P.tp = 1; P.tilt = +t.toFixed(2); } }
 // designs from before 1.4.3: which figures were typed by hand and which were only the starting values
 function sydFix143(D){ for (const b of D.bodies){ const o = b.over = b.over || {}, p = sydParentOf(D, b), P = b.phys = b.phys || {};
     if (sydCat(b) === 'disc' && p && !P.dv){ P.dv = 1; const [ri, ro] = sydDiscAuto(p), near = (x, y) => Math.abs(x/y - 1) < 0.03; if (+P.rout > (+p.phys.R || 0)*1.2 && !(near(+P.rin, ri) && near(+P.rout, ro))) o.rin = o.rout = true; }
     if (b.kind === 'elevator' && p && !P.dv){ P.dv = 1; const h = sydElevAuto(p); if (h == null || Math.abs((+b.place.h || 0)/h - 1) > 0.01) o.h = true; }
     if (sydCat(b) === 'moon' && P.locked === undefined && !(Math.abs(+P.rot) > 0) && b.place && b.place.mode === 'orbit') P.locked = true; } }
-function sydDerive143(D){ sydFix143(D);
+function sydDerive143(D){ sydTiltFix(D); sydFix143(D);
   for (const b of D.bodies){ if (b.place.shared && !(b.place.mode === 'orbit' && sydCanShare(D, b))) delete b.place.shared; }
   for (const b of sydOrder(D)){ const o = b.over, P = b.phys, p = sydParentOf(D, b), pl = b.place;
     if (P.locked && !o.rot){ const k = sydSharedKid(D, b), T = k && +k.place.P > 0 ? +k.place.P : pl.mode === 'orbit' && +pl.P > 0 ? +pl.P : 0; if (T > 0) P.rot = +(T*24).toPrecision(8); }
@@ -14337,6 +14444,7 @@ function sydSwitch143(X, x, path, v){ x.over = x.over || {};
   if (path === 'phys.locked'){ if (v) delete x.over.rot; }
   if (path === 'place.sync'){ if (v) delete x.over.P; else delete x.place.sync; } }
 function sydNum143(X, x, path, v){ x.over = x.over || {}; const f = path.split('.').pop(), put = () => { if (v == null) delete x.over[f]; else x.over[f] = true; };
+  if (path === 'phys.tilt') sydTiltFree(X, x);   // v1.6.1
   if (path === 'phys.rot'){ put(); if (v != null) x.phys.locked = false; else if (sydCat(x) === 'moon') x.phys.locked = true; }
   if (sydCat(x) === 'disc' && (f === 'rin' || f === 'rout')) put(); if (x.kind === 'elevator' && f === 'h') put();
   if (path.startsWith('place.') && ['a', 'e', 'i', 'P'].includes(f)) delete x.place.sync; if (f === 'bands') x.phys.bands = Math.max(1, Math.min(24, Math.round(+v) || 1)); if (f === 'glow') x.phys.glow = Math.max(0, Math.min(1, +v || 0)); }
@@ -14345,6 +14453,7 @@ const sydBlankOK = (b, f) => f === 'rot' && sydCat(b) !== 'star' || (sydCat(b) =
 function sydKind143(X, x, v){ const K = SYD_KINDS[v], K0 = SYD_KINDS[x.kind]; if (!K || !K0) return false;
   if (K.g === 'rings' && K0.g === 'rings'){ if (K.cat === K0.cat){ x.kind = v; x.look.fore = v === 'fring'; if (!(x.over && x.over.c1)) x.look.c1 = K.c1; if (v === 'fring'){ x.phys.bands = x.phys.bands || 1; x.phys.op = 0.85; } return true; }
     const n = sydNewBody(X, v, x.parent); x.kind = v; x.place = n.place; x.phys = n.phys; x.look = n.look; x.over = {}; x.units = {}; return true; }
+  if (v === 'elevator' && x.kind !== 'elevator'){ const w = sydWorldFor(X, sydBodyOf(X, x.parent)); if (!w){ SYD.err = SYD_NOWORLD; return true; } x.parent = w.uuid; }   // v1.6.1
   if (K.cat === 'art' && K0.cat === 'art' && !!K.attach !== !!K0.attach){ const n = sydNewBody(X, v, x.parent); x.place = n.place; if (!(x.over && x.over.S)) x.phys.S = n.phys.S; }
   if (K.city && !(x.over && x.over.c1)) x.look.c1 = K.c1; return false; }
 function sydPreset143(x, v){ const L = x.look; if (v === 'glassed' && L.preset !== 'glassed'){ L.pre = [L.c1, L.c2]; L.c1 = SYD_KINDS.glassed.c1; L.c2 = SYD_KINDS.glassed.c2; if (x.phys.glow == null) x.phys.glow = 1; } else if (v !== 'glassed' && L.preset === 'glassed' && L.pre){ L.c1 = L.pre[0]; L.c2 = L.pre[1]; delete L.pre; } }
@@ -14448,12 +14557,13 @@ async function sfsPick(def, want, label){ for (;;){ let p = null; try { p = awai
 
 // ---------- v1.5.0: slip lanes and regions ----------
 // Both live in the scenario file and never touch the charts. A slip lane is a list of points in travel order: stars and
-// systems (held by the same keys designations use, new stars by their own id) and bends in empty space. A leg runs straight
-// from one star to the next, whatever bends are drawn between them, exactly as the calculator reads the charted routes. A
+// systems (held by the same keys designations use, new stars by their own id) and bends in empty space. A leg runs from one
+// star to the next along the line as drawn, bends included (v1.6.1; it was straight across before), and the calculator uses
+// the same length. The charted routes are still measured star to star, because their bends are only the chart's drawing. A
 // region is a name with, usually, a boundary: corners on one level at one height. Each region says what shape it is ('flat'
 // for now), so sloped or solid ones can be added later without touching files already saved.
 // Lanes are drawn dashed, with dashes that keep their size on screen, so they never pass for the solid charted routes.
-var LANES = { on:true, regOn:true, objs:[], regs:[], labels:[], grp:null, rgrp:null, mesh:null, rmesh:null, hi:null, pv:null, hd:null, fills:[], legEls:[], legPos:[], drag:null, sig:'' };
+var LANES = { on:true, regOn:true, objs:[], regs:[], labels:[], grp:null, rgrp:null, mesh:null, rmesh:null, hi:null, pv:null, hd:null, fills:[], legEls:[], legPos:[], drag:null, sig:'', mem:new Set(), mk:null, stem:null };
 const LANE_TYPES = [['major', 'Major', ''], ['minor', 'Minor', ''], ['crossing', 'Crossing', 'Runs between human and Covenant space.']];
 const LANE_STATUS = [['established', 'Established'], ['proposed', 'Proposed'], ['lost', 'Lost']];
 const LANE_TN = Object.fromEntries(LANE_TYPES.map(x => [x[0], x[1]])), LANE_SN = Object.fromEntries(LANE_STATUS.map(x => [x[0], x[1]]));
@@ -14489,10 +14599,10 @@ function laneObj(n){
 }
 const lanePos = n => { const o = laneObj(n); return o ? o.pos : scenWorldOf(n.pos[0], n.pos[1], n.pos[2]); };
 const laneName = n => { const o = laneObj(n); return o ? scenTitle(o) : n.name || 'Star'; };
-// the legs: star to star, bends between them counted but not measured. A leg with a star that can't be found is drawn and not counted
+// the legs: star to star, measured through any bends between them. A leg with a star that can't be found is drawn and not counted
 function laneLegs(nodes){
   const out = []; let p = -1;
-  nodes.forEach((n, i) => { if (n.bend) return; if (p >= 0){ const a = laneObj(nodes[p]), b = laneObj(n); out.push({ i:p, j:i, ly:lanePos(nodes[p]).distanceTo(lanePos(n)), ok:!!(a && b), a, b }); } p = i; });
+  nodes.forEach((n, i) => { if (n.bend) return; if (p >= 0){ const a = laneObj(nodes[p]), b = laneObj(n); let ly = 0; for (let k = p; k < i; k++) ly += lanePos(nodes[k]).distanceTo(lanePos(nodes[k + 1])); out.push({ i:p, j:i, ly, ok:!!(a && b), a, b }); } p = i; });
   return out;
 }
 const laneSum = legs => ({ n:legs.length, ly:legs.reduce((s, l) => s + l.ly, 0), max:legs.reduce((m, l) => Math.max(m, l.ly), 0) });
@@ -14517,13 +14627,15 @@ function laneSlip(o){
 }
 // the counted lanes, as pairs of stars; asked for by slipCharted, which keeps the answer until the scenario changes
 function laneNet(){
-  const L = new Map(), nodes = new Map();
+  const L = new Map(), nodes = new Map(), P = new Map(), len = new Map();   // P: the pairs whose line bends, with its length and the bends in order from its first star
   for (const o of LANES ? LANES.objs : []){ if (!o.lane.count) continue;
     for (const l of laneLegs(o.lane.nodes)){ if (!l.ok) continue; const a = laneSlip(l.a), b = laneSlip(l.b); if (!a || !b || a === b) continue;
-      const k = slipKey(a, b); if (!L.has(k)) L.set(k, o); nodes.set(a.id, a); nodes.set(b.id, b); } }
-  return { L, nodes };
+      const k = slipKey(a, b); nodes.set(a.id, a); nodes.set(b.id, b);
+      if (L.has(k) && l.ly >= len.get(k) - 1e-6) continue; L.set(k, o); len.set(k, l.ly);   // two lanes between the same stars: the shorter one
+      if (l.j > l.i + 1) P.set(k, { ly:l.ly, from:a, via:o.lane.nodes.slice(l.i + 1, l.j).map(lanePos) }); else P.delete(k); } }
+  return { L, nodes, P };
 }
-const laneSig = () => { const n = slipCharted(); return [...n.L.keys()].sort().join(';') + '#' + [...n.LN.values()].map(o => o.id + ':' + o.pos.toArray().map(v => v.toFixed(2)).join(',')).sort().join(';'); };
+const laneSig = () => { const n = slipCharted(); return [...n.L.keys()].sort().join(';') + '#' + [...n.LP].map(([k, p]) => k + '=' + p.ly.toFixed(2)).sort().join(';') + '#' + [...n.LN.values()].map(o => o.id + ':' + o.pos.toArray().map(v => v.toFixed(2)).join(',')).sort().join(';'); };
 function laneStale(){
   const out = $('#slipOut'), old = document.getElementById('slipStale'); const stale = out.classList.contains('on') && SLIP.sig != null && SLIP.sig !== laneSig();
   if (!stale){ if (old) old.remove(); return; }
@@ -14574,6 +14686,8 @@ function laneSetup(){
   const c = document.createElement('canvas'); c.width = c.height = 64; const g = c.getContext('2d'); g.beginPath(); g.arc(32, 32, 20, 0, Math.PI*2); g.fillStyle = '#fff'; g.fill(); g.lineWidth = 8; g.strokeStyle = '#0a0c10'; g.stroke();
   LANES.hd = new THREE.Points(new THREE.BufferGeometry(), new THREE.PointsMaterial({ size:13, sizeAttenuation:false, map:new THREE.CanvasTexture(c), vertexColors:true, transparent:true, depthTest:false, depthWrite:false, toneMapped:false }));
   LANES.hd.frustumCulled = false; LANES.hd.renderOrder = 10; LANES.hd.visible = false; hudScene.add(LANES.hd);
+  LANES.stem = laneMesh(6); LANES.mk = new THREE.Points(new THREE.BufferGeometry(), new THREE.PointsMaterial({ size:22, sizeAttenuation:false, map:scenTex('ring'), vertexColors:true, transparent:true, depthTest:false, depthWrite:false, toneMapped:false }));   // v1.6.1
+  LANES.mk.frustumCulled = false; LANES.mk.renderOrder = 7; LANES.mk.visible = false; LANES.rgrp.add(LANES.stem, LANES.mk);
 }
 // every saved lane and region. The one being edited is left out: its preview stands in for it
 function laneGeom(){
@@ -14592,7 +14706,7 @@ function regionFill(P, c){
 }
 // the selected one gets a soft wide line under it
 function laneHi(o){
-  if (!LANES || !LANES.grp) return; let s = [];
+  if (!LANES || !LANES.grp) return; let s = []; regionMarks(o);   // v1.6.1
   if (o && o.kind === 'lane') s = laneSegs(o.lane).map(x => Object.assign(x, { w:x.w + 6, st:0, op:0.1 }));
   else if (o && o.kind === 'region' && o.region.pts.length > 2) s = regionSegs(regionRing(o.region.pts, o.region.z), laneColour(o.region), 7, 0.1);
   const ed = (SCEN.lf || SCEN.rf || {}).uuid; if (ed && s.length && (o.lane || o.region).uuid === ed) s = []; laneFill(LANES.hi, s);
@@ -14625,6 +14739,7 @@ function laneRebuild(doc){
   LANES.objs = []; LANES.regs = []; LANES.labels = []; SLIP.charted = null; laneSetup();
   if (doc){
     const need = new Map(), want = n => { if (n && !n.bend && n.key && !n.chart && !/^(scen|sys):/.test(n.key) && !scenResolve(n) && !scenMissed().has(scenMissKey(n))) need.set(n.key, n); };
+    for (const R of regionList(doc)) regionSys(R).forEach(want);   // v1.6.1
     for (const L of laneList(doc)){ L.nodes.forEach(want); if (L.calc) [L.calc.from, ...(L.calc.stops || []), L.calc.to].forEach(want); }
     if (need.size) scenResolveByPos([...need.values()]);
     const where = esc(doc.name);
@@ -14641,28 +14756,100 @@ function laneRebuild(doc){
 }
 function regionLabelShow(L, hyst){ const o = L.o; if (!SCEN.on || !LANES.regOn || sysActive || (SCEN.rf && SCEN.rf.uuid === o.region.uuid)) return false; const d = camD(o.pos), h = hyst ? 1.1 : 1; return d < (o.R ? Math.max(1200, o.R*25) : 6000)*h && d > o.R*0.1/h; }
 
+// ---- v1.6.1: finding a system by name ----
+// The same keys and the same order as the map's own search, but only things a lane can stop at: charted systems, new stars,
+// named stars, then the catalogue. Two entries for one star (a ring and the system it hangs in) count once.
+function laneFind(raw, max){
+  const s = nrm(String(raw || '').trim()); if (!s) return []; const sc = s.replace(/\s+/g, ''), hits = [], out = [], put = o => { const q = laneable(o); if (q && out.length < max && !out.includes(q)) out.push(q); };
+  for (const o of SCEN.extraSearch.length ? objects.concat(SCEN.extraSearch) : objects){ if (!o.skey || !(o.kind === 'sol' || o.kind === 'cov' || o.kind === 'scen' || o.kind === 'field' || o.kind === 'star' || o.kind === 'ring' || o.slipAnchor)) continue;
+    let r = -1; if (o.nkey === s) r = 0; else if (o.nkey.startsWith(s)) r = 1; else if (o.nkey.includes(s)) r = 2; else if (o.skey.includes(s)) r = 3; else if (sc.length > 2 && o.skey.replace(/\s+/g, '').includes(sc)) r = 4;
+    if (r >= 0) hits.push([r, isCharted(o) || o.kind === 'scen' || o.scenD ? 0 : 1, o]); }
+  hits.sort((a, b) => a[0] - b[0] || a[1] - b[1] || (a[2].dSol || 0) - (b[2].dSol || 0));
+  if (realStarsLoaded && GAIA_ID){ const m = /^(?:gaia\s*(?:dr3)?\s*)?(\d{10,20})$/.exec(s); if (m){ const k = gaiaFind(m[1]); if (k >= 0) put(fieldObjOrNamed(k)); } }
+  for (const h of hits){ if (out.length >= max) break; put(h[2]); }
+  if (out.length < max && realStarsLoaded) for (const i of fieldSearch(s, max)) put(fieldObjOrNamed(i));
+  return out;
+}
+const laneTag = o => o.kind === 'scen' ? 'New star' : o.kind === 'field' || (o.kind === 'star' && !o.halo && !o.cov) ? (o.scenD ? 'Designated' : 'Catalogue') : slipTag(o);
+function laneFindWhy(o, s){ if (nrm(scenTitle(o)).includes(s)) return ''; const w = [...((o.db && o.db.worlds) || []), ...((o.cov && o.cov.worlds) || [])].map(w => [w.n, w.hum]).flat().concat((o.db && o.db.alts) || [], (o.cov && o.cov.alts) || [], o.alt || [], o.covName || []).find(n => n && nrm(n).includes(s)); return w ? String(w) : ''; }
+const laneFindHtml = (lab, ph) => `<div class="spick lfind"><label class="sl" for="laneQ">${lab}</label><input type="text" id="laneQ" placeholder="${ph}" autocomplete="off" spellcheck="false"><div class="plist" id="laneQL"></div></div>`;
+function laneFindShow(){ const q = document.getElementById('laneQ'), l = document.getElementById('laneQL'); if (!q || !l) return; const s = nrm(q.value.trim()); if (!s){ l.style.display = 'none'; l.innerHTML = ''; LANES.found = []; return; }
+  LANES.found = laneFind(q.value, 12); LANES.foundAt = 0;
+  l.innerHTML = LANES.found.map((o, i) => { const w = laneFindWhy(o, s); return `<button data-lq="${i}"${i ? '' : ' class="on"'}><span>${esc(scenTitle(o))}${w ? ` <span class="t">· ${esc(w)}</span>` : ''}</span><span class="t">${laneTag(o)} · ${scenLy(o.pos.distanceTo(SUN))}</span></button>`; }).join('') || `<button disabled><span style="color:var(--mute)">Nothing matches</span></button>`; l.style.display = 'block'; }
+function laneFindPick(i){ const o = LANES.found && LANES.found[i], F = laneForm(); if (!o || !F) return; const n = laneNode(o);
+  if (SCEN.lf){ if (lanePut(n) === false){ F.msg = `${laneName(n)} is already the point next to that one.`; renderScenPanel(); } }
+  else regionPut([n], true);
+  const q = document.getElementById('laneQ'); if (q){ q.value = ''; q.focus({ preventScroll:true }); laneFindShow(); } }
+$('#scenBody').addEventListener('input', e => { if (e.target.id === 'laneQ') laneFindShow(); });
+$('#scenBody').addEventListener('mousedown', e => { if (e.target.closest('[data-lq]')) e.preventDefault(); });
+$('#scenBody').addEventListener('click', e => { const b = e.target.closest('[data-lq]'); if (b) laneFindPick(+b.dataset.lq); });
+$('#scenBody').addEventListener('keydown', e => { if (e.target.id !== 'laneQ') return; const k = e.key, n = (LANES.found || []).length;
+  if (k === 'Enter'){ e.preventDefault(); if (n) laneFindPick(LANES.foundAt || 0); }
+  else if (k === 'Escape'){ e.stopPropagation(); e.target.value = ''; laneFindShow(); }
+  else if ((k === 'ArrowDown' || k === 'ArrowUp') && n){ e.preventDefault(); LANES.foundAt = ((LANES.foundAt || 0) + (k === 'ArrowDown' ? 1 : n - 1)) % n; document.querySelectorAll('#laneQL [data-lq]').forEach((b, i) => { b.classList.toggle('on', i === LANES.foundAt); if (i === LANES.foundAt) b.scrollIntoView({ block:'nearest' }); }); } });
+
+// ---- v1.6.1: circles, ovals and the systems of a region ----
+// A circle or an oval keeps its own figures in ell { x, y, a, b, rot, c } (half-axes in light years, degrees from the direction of the
+// galactic core, c for a circle) and its outline in pts like any other region, so everything that draws a region, and v1.5.0 and
+// v1.6.0 as well, reads it without knowing the difference.
+const REGION_N = 72;
+function regionEllPts(E, n){ const c = Math.cos(E.rot*D2R), s = Math.sin(E.rot*D2R), b = E.c ? E.a : E.b, out = []; for (let i = 0; i < (n || REGION_N); i++){ const t = i/(n || REGION_N)*2*Math.PI, u = E.a*Math.cos(t), v = b*Math.sin(t); out.push([laneR3(E.x + u*c - v*s), laneR3(E.y + u*s + v*c)]); } return out; }
+const regionEllOK = E => !!E && ['x', 'y', 'a', 'b', 'rot'].every(k => typeof E[k] === 'number' && isFinite(E[k])) && E.a > 0 && E.b > 0;
+// the three things to drag: the middle, the end of the long axis (length and direction) and the side (width)
+function regionHandles(E){ const c = Math.cos(E.rot*D2R), s = Math.sin(E.rot*D2R), P = [[E.x, E.y], [E.x + E.a*c, E.y + E.a*s]]; if (!E.c) P.push([E.x - E.b*s, E.y + E.b*c]); return P; }
+function regionEllSet(F){ F.pts = regionEllPts(F.ell); }
+function regionShape(F, k){   // 'flat', 'circle' or 'oval'
+  if (k === 'flat'){ if (F.ell){ F.pts = regionEllPts(F.ell, 24); F.ell = null; F.draw = false; } return; }
+  if (!F.ell && F.pts.length > 2){ const s = regionSpot(F.pts), X = F.pts.map(p => p[0]), Y = F.pts.map(p => p[1]), w = (Math.max(...X) - Math.min(...X))/2, h = (Math.max(...Y) - Math.min(...Y))/2, r = v => Math.max(0.1, +v.toFixed(1));
+    F.ell = { x:laneR3((Math.max(...X) + Math.min(...X))/2), y:laneR3((Math.max(...Y) + Math.min(...Y))/2), a:k === 'circle' ? r(s.R) : r(Math.max(w, h)), b:k === 'circle' ? r(s.R) : r(Math.min(w, h)), rot:k === 'circle' || w >= h ? 0 : 90 }; }
+  if (F.ell){ const was = F.ell.c; F.ell.c = k === 'circle'; if (F.ell.c) F.ell.b = F.ell.a; else if (was) F.ell.b = +(F.ell.a*0.6).toFixed(1); regionEllSet(F); F.draw = false; } else { F.pts = []; F.draw = true; F.pick = false; }
+  F.want = k; }
+const regionKind = F => F.ell ? (F.ell.c ? 'circle' : 'oval') : F.want && F.want !== 'flat' ? F.want : 'flat';
+const regionInside = (p, x, y) => { let ins = false; for (let i = 0, j = p.length - 1; i < p.length; j = i++){ const [ax, ay] = p[i], [bx, by] = p[j]; if ((ay > y) !== (by > y) && x < (bx - ax)*(y - ay)/(by - ay) + ax) ins = !ins; } return ins; };
+// every charted system and new star over or under the outline, within `reach` light years of its level
+function regionFindIn(pts, z, reach){ const out = [], X = pts.map(p => p[0]), Y = pts.map(p => p[1]), x0 = Math.min(...X), x1 = Math.max(...X), y0 = Math.min(...Y), y1 = Math.max(...Y);
+  for (const o of slipPickables()){ const g = scenGalOf(o.pos); if (Math.abs(g[2] - z) > reach || g[0] < x0 || g[0] > x1 || g[1] < y0 || g[1] > y1) continue; if (regionInside(pts, g[0], g[1])) out.push(o); } return out; }
+const regionSys = R => (R && R.systems) || [];
+const regionHt = (n, z) => { const d = scenGalOf(lanePos(n))[2] - z; return Math.abs(d) < 0.05 ? 'level' : scenLy(Math.abs(d)) + (d > 0 ? ' above' : ' below'); };
+function regionPut(L, one){ const F = SCEN.rf, have = new Set(F.systems.map(n => n.key)), add = L.filter(n => !have.has(n.key)); if (!add.length){ if (one) F.smsg = `${laneName(L[0])} is already in the region.`; renderScenPanel(); laneLive(false); return 0; }
+  laneHist(F); F.systems = F.systems.concat(add).sort((a, b) => laneName(a).localeCompare(laneName(b))); if (one) F.smsg = `Added ${laneName(add[0])}.`; renderScenPanel(); laneLive(false); return add.length; }
+function regionSysHtml(){ const F = SCEN.rf, z = regionZ(F), n = F.systems.length, shut = F.pts.length > 2;
+  return `<label class="sl">Systems (${n})</label>` + (n ? `<div class="llist" id="regSys">${F.systems.map((x, i) => `<div class="lrow"><span class="nm">${esc(laneName(x))}${laneObj(x) ? '' : ' <em>(star not found)</em>'}</span><span class="hz">${regionHt(x, z)}</span><button class="lb" data-ln="sysrm" data-i="${i}" title="Take this system out" aria-label="Take ${esc(laneName(x))} out">&times;</button></div>`).join('')}</div>` : '')
+    + laneFindHtml('Add a system', 'Name or catalogue number')
+    + `<div class="lbt"><button class="ibtn${F.pick ? ' on' : ''}" data-ln="syspick" aria-pressed="${!!F.pick}">${F.pick ? 'Done picking' : 'Pick on the map'}</button><button class="ibtn" data-ln="sysin"${shut ? '' : ' disabled title="Draw a boundary first"'}>Add those inside</button>${n > 1 ? '<button class="ibtn" data-ln="sysclear">Clear list</button>' : ''}</div>`
+    + (F.pick ? `<p class="shint lhint">Click a system to add it, or click it again to take it out. Esc stops.</p>` : '') + (F.smsg ? `<p class="shint lmsg">${esc(F.smsg)}</p>` : '')
+    + `<div class="lwith"><span>Inside means within</span><input type="text" data-lf="reach" value="${esc(F.reach)}" aria-label="Light years above and below the region"><span>ly above or below</span></div>`; }
+// the systems of the region on show: a ring round each, its name kept on, and an upright to the region's level. Solid from a system above, dotted from one below
+function regionMarks(o){
+  const F = SCEN.rf, R = F ? F : o && o.kind === 'region' ? o.region : null, z = F ? regionZ(F) : R ? R.z : 0, L = R ? regionSys(R) : []; LANES.mem.clear(); if (!LANES.mk) return;
+  const P = [], C = [], seg = []; if (L.length) _laneC.set(laneColour(R));
+  for (const n of L){ const q = laneObj(n), p = lanePos(n), g = scenGalOf(p), f = scenWorldOf(g[0], g[1], z); if (q) LANES.mem.add(q); P.push(p.x, p.y, p.z); C.push(_laneC.r, _laneC.g, _laneC.b); if (Math.abs(g[2] - z) > 0.05) seg.push({ a:p.clone(), b:f, c:laneColour(R), op:0.6, w:1.3, st:g[2] >= z ? 0 : 2 }); }
+  laneFill(LANES.stem, seg); LANES.mk.geometry.dispose(); const G = LANES.mk.geometry = new THREE.BufferGeometry(); G.setAttribute('position', new THREE.BufferAttribute(new Float32Array(P), 3)); G.setAttribute('color', new THREE.BufferAttribute(new Float32Array(C), 3)); LANES.mk.visible = P.length > 0;
+}
+
 // ---- the two forms ----
 const laneForm = () => SCEN.lf || SCEN.rf;
 function laneBusy(star){ const F = SCEN.lf || SCEN.rf || (star ? null : SCEN.nf); if (!F) return false; F.err = LANE_BUSY; if (SCEN.open) renderScenPanel(); else setScen(true); return true; }
 function laneOpenForm(k, F){
   if (!SCEN.doc){ scenStartNew(true); scenRebuild(); } SCEN.on = true; SCEN.facForm = null;
   SCEN[k] = Object.assign({ uuid:null, name:'', faction:'', colour:LANE_COL, colourSet:false, notes:'', ins:null, draw:true, err:'', msg:'', hist:[], fut:[], touched:false }, F);
-  if (SCEN.open) renderScenPanel(); else setScen(true); laneGeom(); laneLive(); { const f = document.querySelector('#scenBody .lform'); if (f) f.scrollIntoView({ block:'start' }); } if (selected && !info.classList.contains('hidden')) showObject(selected);
+  if (SCEN.open) renderScenPanel(); else setScen(true); laneGeom(); laneLive(); { const f = document.querySelector('#scenBody .lform'); if (f){ const r = f.previousElementSibling; (r && r.classList.contains('on') ? r : f).scrollIntoView({ block:'start' }); } } if (selected && !info.classList.contains('hidden')) showObject(selected);
 }
 function laneNew(pre){ if (laneBusy()) return; const cur = slipDriveById($('#slipDrive').value); laneOpenForm('lf', Object.assign({ type:'major', status:'established', count:true, countSet:false, drive:cur && !cur.inSystem ? cur.id : 'coden5', nodes:[], calc:null }, pre)); }
 function laneEdit(L){ if (laneBusy()) return; laneOpenForm('lf', Object.assign(JSON.parse(JSON.stringify(L)), { faction:L.faction || '', colour:laneColour(L), colourSet:!!laneHex(L.colour), countSet:true, draw:false, calc:L.calc || null, notes:L.notes || '' })); }
-function regionNew(){ if (laneBusy()) return; laneOpenForm('rf', { z:0, zSet:false, pts:[] }); }
-function regionEdit(R){ if (laneBusy()) return; laneOpenForm('rf', Object.assign(JSON.parse(JSON.stringify(R)), { faction:R.faction || '', colour:laneColour(R), colourSet:!!laneHex(R.colour), zSet:true, draw:false, notes:R.notes || '' })); }
+function regionNew(){ if (laneBusy()) return; laneOpenForm('rf', { z:0, zSet:false, pts:[], ell:null, systems:[], reach:50, pick:false }); }
+function regionEdit(R){ if (laneBusy()) return; laneOpenForm('rf', Object.assign(JSON.parse(JSON.stringify(R)), { faction:R.faction || '', colour:laneColour(R), colourSet:!!laneHex(R.colour), zSet:true, draw:false, notes:R.notes || '', ell:R.ell ? Object.assign({}, R.ell) : null, systems:regionSys(R).map(n => Object.assign({}, n)), reach:R.reach == null ? 50 : R.reach, pick:false })); }
 function laneClose(){ SCEN.lf = SCEN.rf = null; LANES.drag = null; laneGeom(); laneLive(); if (SCEN.open) renderScenPanel(); }
 const lanePts = F => F.nodes || F.pts;
-function laneHist(F, snap){ F.hist.push(snap || JSON.stringify(lanePts(F))); if (F.hist.length > 200) F.hist.shift(); F.fut.length = 0; F.touched = true; F.err = ''; F.msg = ''; }
-function laneStep(F, from, to){ if (!from.length) return; to.push(JSON.stringify(lanePts(F))); const v = JSON.parse(from.pop()); if (F.nodes) F.nodes = v; else F.pts = v; F.ins = null; F.err = F.msg = ''; F.touched = true; renderScenPanel(); }
+const laneSnap = F => JSON.stringify(F.nodes ? { nodes:F.nodes } : { pts:F.pts, ell:F.ell || null, systems:F.systems, want:F.want || null });   // v1.6.1: a region's shape and systems too
+function laneHist(F, snap){ F.hist.push(snap || laneSnap(F)); if (F.hist.length > 200) F.hist.shift(); F.fut.length = 0; F.touched = true; F.err = ''; F.msg = ''; F.smsg = ''; }
+function laneStep(F, from, to){ if (!from.length) return; to.push(laneSnap(F)); Object.assign(F, JSON.parse(from.pop())); F.ins = null; F.err = F.msg = ''; F.touched = true; renderScenPanel(); }
 function laneHead(F, w){ return `<div class="sfh">${F.uuid ? (w === 'lane' ? 'Slip lane' : 'Region') : (w === 'lane' ? 'New slip lane' : 'New region')}</div>`; }
 function laneTail(F, w){
   return (F.err ? `<p class="serr">${esc(F.err)}</p>` : '') + `<div class="sbtns2"><button class="btn pr" data-ln="${w}save">Save ${w}</button><button class="btn" data-ln="cancel">Cancel</button>${F.uuid ? `<button class="btn ghost" data-ln="${w}del">Delete</button>` : ''}</div></div>`; }
 const laneColRow = F => `<label class="sl">Colour</label><div class="lcol"><input type="color" data-lf="colour" value="${esc(F.colour)}">${F.colourSet ? `<button class="ibtn" data-ln="facol">Use the faction's colour</button>` : ''}</div>`;
 function laneFormHtml(){ const F = SCEN.lf;
-  return `<div class="sform sbox lform">` + laneHead(F, 'lane') + `<div id="lanePts">${lanePtsHtml()}</div>
+  return `<div class="sform sbox lform">` + laneHead(F, 'lane') + `<div id="lanePts">${lanePtsHtml()}</div>` + laneFindHtml('Add a star or system by name', 'Name or catalogue number') + `
     <label class="sl">Check legs against</label><select data-lf="drive">${laneDriveOptions(F.drive)}</select>
     <label class="sl">Name</label><input type="text" data-lf="name" id="laneName" value="${esc(F.name)}">
     <div class="s2col"><div><label class="sl">Type</label><select data-lf="type">${LANE_TYPES.map(t => `<option value="${t[0]}"${t[2] ? ` title="${t[2]}"` : ''}${t[0] === F.type ? ' selected' : ''}>${t[1]}</option>`).join('')}</select></div>
@@ -14681,21 +14868,27 @@ function lanePtsHtml(){ const F = SCEN.lf, legs = laneLegs(F.nodes), at = new Ma
   return laneDrawRow(F, 'Click systems or stars in order. Shift-click adds a bend in empty space. Backspace removes the last point, Enter finishes, Esc cancels.') + (h ? `<div class="llist">${h}</div>` : '') + (sum ? `<p class="sread">${esc(sum)}</p>` : '')
     + (legs.length ? `<div class="lkey">${['g', 'a', 'r'].filter(k => ks.has(k)).map(k => `<span class="${k}"><i></i>${laneFitText(k, F.drive)}</span>`).join('')}</div>` : ''); }
 function regionFormHtml(){ const F = SCEN.rf, z = regionSpan(F);
-  return `<div class="sform sbox lform">` + laneHead(F, 'region') + `<div id="lanePts">${regionPtsHtml()}</div>
-    <label class="sl" for="regZ">Height above the plane (ly)</label><input type="text" data-lf="z" id="regZ" value="${esc(F.z)}" title="Measured from the Milky Way's plane. Negative is below."><input type="range" data-lf="zs" id="regZs" min="${z.min}" max="${z.max}" step="${z.step}" value="${z.z}" aria-label="Height above the plane">
+  return `<div class="sform sbox lform">` + laneHead(F, 'region') + `<label class="sl">Shape</label><select data-lf="rshape">${[['flat', 'Corners you draw'], ['circle', 'Circle'], ['oval', 'Oval']].map(x => scenOpt(x[0], x[1], regionKind(F))).join('')}</select><div id="lanePts">${regionPtsHtml()}</div>
+    ` + regionEllHtml(F) + `<label class="sl" for="regZ">Height above the plane (ly)</label><input type="text" data-lf="z" id="regZ" value="${esc(F.z)}" title="Measured from the Milky Way's plane. Negative is below."><input type="range" data-lf="zs" id="regZs" min="${z.min}" max="${z.max}" step="${z.step}" value="${z.z}" aria-label="Height above the plane">` + regionSysHtml() + `
     <label class="sl">Name</label><input type="text" data-lf="name" id="laneName" value="${esc(F.name)}">
     <label class="sl">Faction</label><select data-lf="faction">${scenFacOptions(F.faction)}</select>` + laneColRow(F)
     + `<label class="sl">Notes</label>` + notesEditor('data-lf', 'notes', F.notes, 4) + laneTail(F, 'region'); }
+// v1.6.1: the figures of a circle or an oval. Full lengths on screen, half-axes in the file
+function regionEllHtml(F){ const E = F.ell; if (!E) return ''; const f = (k, lab, v, tip) => `<div><label class="sl" for="regE${k}">${lab}</label><input type="text" id="regE${k}" data-le="${k}" value="${scenFix(v, 1)}"${tip ? ` title="${tip}"` : ''}></div>`;
+  return E.c ? `<div class="s2col">${f('d', 'Across (ly)', E.a*2)}</div>` : `<div class="s3col">${f('l', 'Length (ly)', E.a*2)}${f('w', 'Width (ly)', E.b*2)}${f('r', 'Turn (°)', E.rot, 'Which way the length runs, anticlockwise from the direction of the galactic core, seen from galactic north')}</div>`; }
 const regionSpan = F => scenZSpan({ mapZ:F.z, x:F.pts.length ? F.pts[0][0] : '', y:F.pts.length ? F.pts[0][1] : '' });
-function regionPtsHtml(){ const F = SCEN.rf, n = F.pts.length, x = n > 2 && regionCross(F.pts); return laneDrawRow(F, 'Click each corner, then press Enter to close the outline. One click and Enter places a name with no boundary.')
+function regionPtsHtml(){ const F = SCEN.rf, n = F.pts.length, k = regionKind(F);
+  if (k !== 'flat') return F.ell ? (F.msg ? `<p class="shint lmsg">${esc(F.msg)}</p>` : '') + `<p class="sread">${F.ell.c ? 'Circle · ' + scenLy(F.ell.a*2) + ' across' : 'Oval · ' + scenLy(F.ell.a*2) + ' by ' + scenLy(F.ell.b*2)}</p><p class="shint">${F.ell.c ? 'Drag the middle to move it and the edge to size it' : 'Drag the middle to move it, the end to stretch or turn it and the side to widen it'}, or type the figures.</p>` : `<p class="shint lhint">Click the map where the middle goes.</p>` + (F.msg ? `<p class="shint lmsg">${esc(F.msg)}</p>` : '');
+  const x = n > 2 && regionCross(F.pts); return laneDrawRow(F, 'Click each corner, then press Enter to close the outline. One click and Enter places a name with no boundary.')
   + (n ? `<p class="sread">${n === 1 ? 'Name only' : n + ' corners · ' + scenLy(regionSpot(n > 2 ? F.pts : [...F.pts, F.pts[0]]).R*2) + ' across'}</p>` : '') + (x ? `<p class="serr">The boundary crosses itself. Move or remove a corner.</p>` : '') + (n > 1 ? `<p class="shint">Drag a corner to move it, or double-click one to remove it.</p>` : ''); }
 function lanePanelHtml(d){
-  let h = `<div class="sgrp">Slip lanes (${laneList(d).length})</div>`;
-  for (const L of laneList(d)){ if (SCEN.lf && SCEN.lf.uuid === L.uuid) continue; const s = laneSum(laneLegs(L.nodes)); h += `<button class="srow2" data-sc="sel" data-id="lane-${laneUid(L.uuid)}" title="Select on the map"><span><i class="fsw" style="background:${laneColour(L)}"></i> ${esc(L.name)}</span><span class="t">${LANE_SN[L.status] || ''} · ${scenLy(s.ly)}</span></button>`; }
-  h += SCEN.lf ? laneFormHtml() : `<button class="ibtn sadd2" data-ln="lanenew">+ Draw lane</button>`;
-  h += `<div class="sgrp">Regions (${regionList(d).length})</div>`;
-  for (const R of regionList(d)){ if (SCEN.rf && SCEN.rf.uuid === R.uuid) continue; h += `<button class="srow2" data-sc="sel" data-id="region-${laneUid(R.uuid)}" title="Select on the map"><span><i class="fsw" style="background:${laneColour(R)}"></i> ${esc(R.name)}</span><span class="t">${esc(scenFacName(R.faction) || (R.pts.length < 3 ? 'Name only' : 'No faction'))}</span></button>`; }
-  return h + (SCEN.rf ? regionFormHtml() : `<button class="ibtn sadd2" data-ln="regionnew">+ Draw region</button>`);
+  let h = scenSec('lan', `Slip lanes (${laneList(d).length})`, () => { let h = '';
+  for (const L of laneList(d)){ const s = laneSum(laneLegs(L.nodes)), ed = !!SCEN.lf && SCEN.lf.uuid === L.uuid; h += `<button class="srow2${ed ? ' on' : ''}" data-sc="sel" data-id="lane-${laneUid(L.uuid)}" title="Select on the map"><span><i class="fsw" style="background:${laneColour(L)}"></i> ${esc(L.name)}</span><span class="t">${LANE_SN[L.status] || ''} · ${scenLy(s.ly)}</span></button>` + (ed ? laneFormHtml() : ''); }
+  h += SCEN.lf ? (SCEN.lf.uuid ? '' : laneFormHtml()) : `<button class="ibtn sadd2" data-ln="lanenew">+ Draw lane</button>`;
+  return h; }, !!SCEN.lf);
+  return h + scenSec('reg', `Regions (${regionList(d).length})`, () => { let h = '';
+  for (const R of regionList(d)){ const ed = !!SCEN.rf && SCEN.rf.uuid === R.uuid; h += `<button class="srow2${ed ? ' on' : ''}" data-sc="sel" data-id="region-${laneUid(R.uuid)}" title="Select on the map"><span><i class="fsw" style="background:${laneColour(R)}"></i> ${esc(R.name)}</span><span class="t">${esc(scenFacName(R.faction) || (R.pts.length < 3 ? 'Name only' : 'No faction'))}</span></button>` + (ed ? regionFormHtml() : ''); }
+  return h + (SCEN.rf ? (SCEN.rf.uuid ? '' : regionFormHtml()) : `<button class="ibtn sadd2" data-ln="regionnew">+ Draw region</button>`); }, !!SCEN.rf);
 }
 // the preview on the map, the points list and the leg lengths, after any change to the form
 function laneLive(list){
@@ -14706,7 +14899,9 @@ function laneLive(list){
       const m = l.i + ((l.j - l.i - 1) >> 1); LANES.legPos.push([P[m].clone().lerp(P[m + 1], 0.5), scenLy(l.ly), k, P[l.i], P[l.j]]); }
     let last = -1; F.nodes.forEach((n, i) => { if (!n.bend) last = i; }); for (let i = Math.max(0, last); i < P.length - 1; i++) segs.push({ a:P[i], b:P[i + 1], c:laneColour(F), op:0.6, w:2, st:0 });   // bends after the last star
     P.forEach((p, i) => dot(p, F.nodes[i].bend ? '#ffa030' : '#ffffff')); }
-  else if (SCEN.rf){ const z = regionZ(F), P = regionRing(F.pts, z), bad = P.length > 2 && regionCross(F.pts), c = bad ? LANE_FIT.r[1] : laneColour(F); segs.push(...regionSegs(P, c, 2.2, 0.95, F.draw)); if (F.draw && P.length > 2) segs.push({ a:P[P.length - 1], b:P[0], c, op:0.6, w:1.8, st:2 }); P.forEach(p => dot(p, '#ffa030')); }
+  else if (SCEN.rf){ const z = regionZ(F), P = regionRing(F.pts, z), bad = !F.ell && P.length > 2 && regionCross(F.pts), c = bad ? LANE_FIT.r[1] : laneColour(F); segs.push(...regionSegs(P, c, 2.2, 0.95, F.draw)); if (F.draw && P.length > 2) segs.push({ a:P[P.length - 1], b:P[0], c, op:0.6, w:1.8, st:2 }); (F.ell ? regionRing(regionHandles(F.ell), z) : P).forEach(p => dot(p, '#ffa030')); regionMarks(null);
+    if (F.ell) for (const [k, v] of [['d', F.ell.a*2], ['l', F.ell.a*2], ['w', F.ell.b*2], ['r', F.ell.rot]]){ const e = document.getElementById('regE' + k); if (e && e !== document.activeElement) e.value = scenFix(v, 1); }
+    if (list !== false){ const q = document.querySelectorAll('#regSys .hz'); q.forEach((e, i) => { if (F.systems[i]) e.textContent = regionHt(F.systems[i], z); }); } }
   laneFill(LANES.pv, segs); LANES.hd.geometry.dispose(); const g = LANES.hd.geometry = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(new Float32Array(hp), 3)); g.setAttribute('color', new THREE.BufferAttribute(new Float32Array(hc), 3)); LANES.hdN = hp.length;
   while (LANES.legEls.length < LANES.legPos.length){ const e = document.createElement('div'); e.className = 'lleglab'; labelRoot.appendChild(e); LANES.legEls.push(e); }
   LANES.legEls.forEach((e, i) => { const q = LANES.legPos[i]; if (!q){ e.style.display = 'none'; return; } e.textContent = q[1]; e.style.color = LANE_FIT[q[2]][1]; });
@@ -14718,7 +14913,7 @@ function stepLanes(){
   if (LANES.grp.visible !== (on && LANES.on && ROUTES.on)) LANES.grp.visible = on && LANES.on && ROUTES.on; if (LANES.rgrp.visible !== (on && LANES.regOn)) LANES.rgrp.visible = on && LANES.regOn;
   const v = pv && LANES.pv.geometry.index && LANES.pv.geometry.index.count > 0; if (LANES.pv.visible !== !!v) LANES.pv.visible = !!v; const hv = pv && LANES.hdN > 0; if (LANES.hd.visible !== hv) LANES.hd.visible = hv;
   for (let i = 0; i < LANES.legPos.length; i++){ const e = LANES.legEls[i]; let d = 'none'; if (pv && SCEN.lf){ const G = LANES.legPos[i], a = laneScr(G[3]), b = laneScr(G[4]), q = laneScr(G[0]); if (q[2] < 1 && (a[2] > 1 || b[2] > 1 || Math.hypot(a[0] - b[0], a[1] - b[1]) > 45)){ d = ''; e.style.transform = `translate(-50%,-50%) translate(${q[0].toFixed(1)}px,${(q[1] - 12).toFixed(1)}px)`; } } if (e.style.display !== d) e.style.display = d; }
-  const cur = pv && F.draw && !LANES.drag ? 'crosshair' : ''; if (LANES.cur !== cur){ LANES.cur = cur; canvas.style.cursor = cur; }
+  const cur = pv && (F.draw || F.pick) && !LANES.drag ? 'crosshair' : ''; if (LANES.cur !== cur){ LANES.cur = cur; canvas.style.cursor = cur; }
 }
 const _lnv = new THREE.Vector3(), laneScr = p => { _lnv.copy(p).sub(SHIFT).project(camera); return [(_lnv.x + 1)/2*innerWidth, (1 - _lnv.y)/2*innerHeight, _lnv.z]; };
 
@@ -14739,10 +14934,13 @@ function lanePick(x, y){
   best = bl && (!bo || dO*2 >= dl) ? bl : bo; if (best) return best;
   if (FIELDPICK.on && realStarsLoaded && layers.starsOn !== false){ const i = pickField(x, y, 10); if (i >= 0) return laneable(fieldObjOrNamed(i)); } return null;
 }
-function lanePut(n){ const F = SCEN.lf, L = F.nodes, at = F.ins == null || F.ins > L.length ? L.length : F.ins, near = [L[at - 1], L[at]]; if (!n.bend && near.some(q => q && !q.bend && q.key === n.key)) return; laneHist(F); L.splice(at, 0, n); F.ins = at + 1 >= L.length ? null : at + 1; renderScenPanel(); laneLive(false); const li = document.querySelector('#lanePts .llist'), row = li && li.querySelectorAll('.lrow')[at]; if (row) li.scrollTop = row.offsetTop - li.clientHeight + 40; }
+function lanePut(n){ const F = SCEN.lf, L = F.nodes, at = F.ins == null || F.ins > L.length ? L.length : F.ins, near = [L[at - 1], L[at]]; if (!n.bend && near.some(q => q && !q.bend && q.key === n.key)) return false; laneHist(F); L.splice(at, 0, n); F.ins = at + 1 >= L.length ? null : at + 1; renderScenPanel(); laneLive(false); const li = document.querySelector('#lanePts .llist'), row = li && li.querySelectorAll('.lrow')[at]; if (row) li.scrollTop = row.offsetTop - li.clientHeight + 40; }
 function laneClick(e){
-  const F = laneForm(); if (!F || !SCEN.open || sysActive || !F.draw || !SCEN.on) return false;
+  const F = laneForm(); if (!F || !SCEN.open || sysActive || !(F.draw || F.pick) || !SCEN.on) return false;
+  if (SCEN.rf && F.pick){ const o = lanePick(e.clientX, e.clientY); if (!o){ F.smsg = 'No system or star there.'; renderScenPanel(); return true; }   // v1.6.1: in or out of the region
+    const n = laneNode(o), k = F.systems.findIndex(q => q.key === n.key); if (k >= 0){ laneHist(F); F.systems.splice(k, 1); F.smsg = `Took out ${laneName(n)}.`; renderScenPanel(); laneLive(false); } else regionPut([n], true); return true; }
   if (SCEN.rf){ if (!F.zSet){ F.z = +scenFix(controls.target.y + SHIFT.y, 1); } const p = laneRay(e, regionZ(F)), g = p && scenGalOf(p); if (!g || Math.hypot(g[0], g[1]) > SCEN_MAXD){ F.msg = 'That click misses the level the region is on. Look at it from further above or below and click again.'; laneLive(); return true; }
+    if (F.want && F.want !== 'flat'){ laneHist(F); F.zSet = true; const r = Math.max(1, +(+(camera.position.distanceTo(controls.target)*0.18).toPrecision(2)).toFixed(1)); F.ell = { x:laneR3(g[0]), y:laneR3(g[1]), a:r, b:F.want === 'circle' ? r : +(r*0.6).toFixed(1), rot:0, c:F.want === 'circle' }; regionEllSet(F); F.draw = false; renderScenPanel(); laneLive(false); return true; }   // v1.6.1
     laneHist(F); F.zSet = true; F.pts.push([laneR3(g[0]), laneR3(g[1])]); renderScenPanel(); laneLive(false); return true; }
   if (e.shiftKey){ const L = F.nodes, at = F.ins == null ? L.length : F.ins, q = L[at - 1] || L[at], y = q ? lanePos(q).y : controls.target.y + SHIFT.y, p = laneRay(e, y) || laneRay(e, controls.target.y + SHIFT.y);
     if (!p){ F.msg = 'That click misses the level the bend goes on. Look at the spot from further above or below and click again.'; laneLive(); return true; } lanePut({ bend:true, pos:scenGalOf(p).map(laneR3) }); return true; }
@@ -14750,27 +14948,29 @@ function laneClick(e){
   F.msg = 'No system or star there. Shift-click adds a bend.'; laneLive(); return true;
 }
 // the bend or corner within reach of the pointer
-function laneGrab(e){ const F = laneForm(); if (!F || !SCEN.open || sysActive || !SCEN.on) return -1; let b = -1, bd = 12; const P = SCEN.lf ? F.nodes.map(n => n.bend ? lanePos(n) : null) : regionRing(F.pts, regionZ(F)); P.forEach((p, i) => { if (!p) return; const v = laneScr(p), d = Math.hypot(v[0] - e.clientX, v[1] - e.clientY); if (v[2] < 1 && d < bd){ bd = d; b = i; } }); return b; }
+function laneGrab(e){ const F = laneForm(); if (!F || F.pick || !SCEN.open || sysActive || !SCEN.on) return -1; let b = -1, bd = 12; const P = SCEN.lf ? F.nodes.map(n => n.bend ? lanePos(n) : null) : regionRing(F.ell ? regionHandles(F.ell) : F.pts, regionZ(F)); P.forEach((p, i) => { if (!p) return; const v = laneScr(p), d = Math.hypot(v[0] - e.clientX, v[1] - e.clientY); if (v[2] < 1 && d < bd){ bd = d; b = i; } }); return b; }
 canvas.addEventListener('pointerdown', e => {
   if (e.button !== 0 || e.shiftKey) return; const i = laneGrab(e); if (i < 0) return; const F = laneForm();
   e.stopImmediatePropagation(); e.preventDefault(); controls.enabled = false; canvas._pd = null; if (document.activeElement && document.activeElement !== document.body) document.activeElement.blur();
-  LANES.drag = { i, x:e.clientX, y:e.clientY, snap:JSON.stringify(lanePts(F)), y0:SCEN.lf ? lanePos(F.nodes[i]).y : regionZ(F), moved:false }; try { canvas.setPointerCapture(e.pointerId); } catch(err){}
+  LANES.drag = { i, x:e.clientX, y:e.clientY, snap:laneSnap(F), y0:SCEN.lf ? lanePos(F.nodes[i]).y : regionZ(F), moved:false }; try { canvas.setPointerCapture(e.pointerId); } catch(err){}
 }, true);
 canvas.addEventListener('pointermove', e => { const G = LANES.drag, F = laneForm(); if (!G || !F) return; if (!G.moved && Math.hypot(e.clientX - G.x, e.clientY - G.y) < 4) return; const p = laneRay(e, G.y0); if (!p) return; G.moved = true;
-  const g = scenGalOf(p); if (SCEN.lf) F.nodes[G.i].pos = [laneR3(g[0]), laneR3(g[1]), F.nodes[G.i].pos[2]]; else F.pts[G.i] = [laneR3(g[0]), laneR3(g[1])]; laneLive(); });
+  const g = scenGalOf(p); if (SCEN.lf) F.nodes[G.i].pos = [laneR3(g[0]), laneR3(g[1]), F.nodes[G.i].pos[2]]; else if (F.ell){ const E = F.ell, dx = g[0] - E.x, dy = g[1] - E.y, r = Math.max(0.1, +Math.hypot(dx, dy).toFixed(1));   // v1.6.1
+    if (G.i === 0){ E.x = laneR3(g[0]); E.y = laneR3(g[1]); } else if (G.i === 1){ E.a = r; if (E.c) E.b = r; else E.rot = +((Math.atan2(dy, dx)/D2R + 360) % 360).toFixed(1); } else E.b = Math.max(0.1, +Math.abs(-dx*Math.sin(E.rot*D2R) + dy*Math.cos(E.rot*D2R)).toFixed(1)); regionEllSet(F); } else F.pts[G.i] = [laneR3(g[0]), laneR3(g[1])]; laneLive(); });
 const laneDragEnd = e => { const G = LANES.drag, F = laneForm(); if (!G) return; LANES.drag = null; controls.enabled = true; if (!F) return;
   if (G.moved){ laneHist(F, G.snap); renderScenPanel(); laneLive(false); return; }
-  if (!SCEN.rf || e.type !== 'pointerup') return; const now = performance.now(), dbl = LANES.tap && LANES.tap[0] === G.i && now - LANES.tap[1] < 450; LANES.tap = [G.i, now];
+  if (!SCEN.rf || F.ell || e.type !== 'pointerup') return; const now = performance.now(), dbl = LANES.tap && LANES.tap[0] === G.i && now - LANES.tap[1] < 450; LANES.tap = [G.i, now];
   if (dbl && F.pts.length > 1){ LANES.tap = null; laneHist(F); F.pts.splice(G.i, 1); renderScenPanel(); laneLive(false); }
   else if (G.i === 0 && F.draw && F.pts.length > 2) laneFinish(); };
 canvas.addEventListener('pointerup', laneDragEnd, true); canvas.addEventListener('pointercancel', laneDragEnd, true);
 // Enter, or a click on the first corner: stop drawing and go to the name if there isn't one yet
 function laneFinish(){ const F = laneForm(); F.draw = false; F.ins = null; F.msg = ''; renderScenPanel(); laneLive(false); const n = document.getElementById('laneName'); if (n && !F.name.trim()){ n.focus({ preventScroll:true }); n.scrollIntoView({ block:'nearest' }); } }
-async function laneEscape(){ const F = laneForm(); if (F.touched && lanePts(F).length){ const w = SCEN.lf ? 'lane' : 'region', r = await scenModal({ title:`Discard this ${w}?`, html:`<p>${F.uuid ? 'Your changes to it' : 'The points you have placed'} will be lost.</p>`, buttons:[['keep', 'Keep drawing', true], ['go', 'Discard']], escape:'keep' }); if (r !== 'go') return; } laneClose(); }
+async function laneEscape(){ const F = laneForm(); if (F.touched && (lanePts(F).length || (F.systems && F.systems.length))){ const w = SCEN.lf ? 'lane' : 'region', r = await scenModal({ title:`Discard this ${w}?`, html:`<p>${F.uuid ? 'Your changes to it' : 'The points you have placed'} will be lost.</p>`, buttons:[['keep', 'Keep drawing', true], ['go', 'Discard']], escape:'keep' }); if (r !== 'go') return; } laneClose(); }
 addEventListener('keydown', e => {
   const F = laneForm(); if (!F || !SCEN.open || scenModalOpen || helpOpen || aboutOpen || sysActive) return; const t = e.target, k = e.key, typing = t && (/INPUT|TEXTAREA|SELECT/.test(t.tagName) || t.isContentEditable), eat = () => { e.preventDefault(); e.stopImmediatePropagation(); };
   if (typing){ if (k === 'Enter' && t.id === 'laneName'){ eat(); if (SCEN.lf) laneSave(); else regionSave(); } return; }
   if (e.ctrlKey || e.metaKey){ const z = k.toLowerCase(); if (z === 'z' && !e.shiftKey){ eat(); laneStep(F, F.hist, F.fut); laneLive(false); } else if (z === 'y' || z === 'z'){ eat(); laneStep(F, F.fut, F.hist); laneLive(false); } return; }
+  if (F.pick && (k === 'Escape' || k === 'Enter')){ eat(); F.pick = false; F.smsg = ''; renderScenPanel(); laneLive(false); return; }   // v1.6.1
   if (k === 'Escape'){ eat(); laneEscape(); return; }
   if (!F.draw || (t && t.tagName === 'BUTTON' && k === 'Enter')) return;
   if (k === 'Enter'){ eat(); laneFinish(); }
@@ -14789,11 +14989,12 @@ function laneSave(){
   SCEN.lf = null; scenEdit(d => { let x = old && laneList(d).find(q => q.uuid === uuid); if (!x){ x = { uuid, author:d.author || '', scenario:d.id, created:scenNow() }; d.routes.push(x); } Object.assign(x, rec); if (same) x.calc = F.calc; else delete x.calc; });
   const o = LANES.objs.find(q => q.lane.uuid === uuid); if (o) showObject(o);
 }
+const regionReach = F => { const v = scenNum(F.reach); return isFinite(v) && v >= 0 ? v : 50; };
 function regionSave(){
   const F = SCEN.rf, z = scenNum(F.z), n = F.pts.length; if (!F.name.trim()) return laneFail('A region needs a name.'); if (!n) return laneFail('Click the map to place the region first.');
-  if (n === 2) return laneFail('A boundary needs at least three corners.'); if (!isFinite(z) || Math.abs(z) > SCEN_MAXD) return laneFail('Enter a height.'); if (n > 2 && regionCross(F.pts)) return laneFail('The boundary crosses itself. Move or remove a corner.');
-  const rec = { name:F.name.trim(), faction:F.faction || null, colour:F.colourSet ? F.colour : null, shape:'flat', z, pts:F.pts, notes:F.notes.trim() }, uuid = F.uuid || scenUUID(), old = !!F.uuid;
-  SCEN.rf = null; scenEdit(d => { if (!d.regions) d.regions = []; let x = old && d.regions.find(q => q.uuid === uuid); if (!x){ x = { uuid, author:d.author || '', scenario:d.id, created:scenNow() }; d.regions.push(x); } Object.assign(x, rec); });
+  if (n === 2) return laneFail('A boundary needs at least three corners.'); if (!isFinite(z) || Math.abs(z) > SCEN_MAXD) return laneFail('Enter a height.'); if (n > 2 && !F.ell && regionCross(F.pts)) return laneFail('The boundary crosses itself. Move or remove a corner.');
+  const rec = { name:F.name.trim(), faction:F.faction || null, colour:F.colourSet ? F.colour : null, shape:F.ell ? 'ellipse' : 'flat', z, pts:F.pts, notes:F.notes.trim(), reach:regionReach(F), systems:F.systems.map(n => Object.assign({}, n, { name:laneName(n), pos:scenGalOf(lanePos(n)).map(laneR3) })) }, uuid = F.uuid || scenUUID(), old = !!F.uuid;
+  SCEN.rf = null; scenEdit(d => { if (!d.regions) d.regions = []; let x = old && d.regions.find(q => q.uuid === uuid); if (!x){ x = { uuid, author:d.author || '', scenario:d.id, created:scenNow() }; d.regions.push(x); } Object.assign(x, rec); if (F.ell) x.ell = { x:F.ell.x, y:F.ell.y, a:F.ell.a, b:F.ell.c ? F.ell.a : F.ell.b, rot:F.ell.rot, c:!!F.ell.c }; else delete x.ell; });
   const o = LANES.regs.find(q => q.region.uuid === uuid); if (o) showObject(o);
 }
 async function laneDelete(kind, uuid){
@@ -14808,7 +15009,7 @@ function laneChain(o){
   return '<p>' + L.nodes.map((n, i) => { if (n.bend) return null; const q = laneObj(n), l = at.get(i), t = esc(laneName(n)); return (q ? `<a href="#/obj/${q.id}">${t}</a>` : `${t} <span class="dim">(star not found)</span>`) + (l ? ` <span class="dim" style="font-size:10.5px">(${scenLy(l.ly)})</span>` : ''); }).filter(Boolean).join(' → ') + '</p>'; }
 function laneBlock(o){
   const kv = (k, v) => `<div><span class="k">${k}</span><span class="v" style="white-space:normal">${v}</span></div>`;
-  if (o.kind === 'region'){ const R = o.region; return `<div class="grp">Scenario</div><div class="kv">` + kv('Faction', esc(scenFacName(R.faction) || 'No faction')) + kv('Boundary', R.pts.length < 3 ? 'Name only' : R.pts.length + ' corners') + (o.R ? kv('Across', scenLy(o.R*2)) : '') + (R.author ? kv('Added by', esc(R.author)) : '') + `</div>` + notesBlock(R.notes)
+  if (o.kind === 'region'){ const R = o.region, S = regionSys(R), Z = S.map(n => scenGalOf(lanePos(n))[2] - R.z), sg = v => (v > 0 ? '+' : v < 0 ? '−' : '') + scenLy(Math.abs(v)); return `<div class="grp">Scenario</div><div class="kv">` + kv('Faction', esc(scenFacName(R.faction) || 'No faction')) + kv('Boundary', R.pts.length < 3 ? 'Name only' : R.ell ? (R.ell.c ? 'Circle' : 'Oval, ' + scenLy(R.ell.a*2) + ' by ' + scenLy(R.ell.b*2)) : R.pts.length + ' corners') + (o.R ? kv('Across', scenLy(o.R*2)) : '') + (S.length ? kv('Systems', S.length) + kv('Height range', S.length > 1 ? sg(Math.min(...Z)) + ' to ' + sg(Math.max(...Z)) : sg(Z[0])) : '') + (R.author ? kv('Added by', esc(R.author)) : '') + `</div>` + (S.length ? `<div class="grp">Systems</div><div class="rsys">${S.map(n => { const q = laneObj(n), t = esc(laneName(n)); return `<div><span>${q ? `<a href="#/obj/${q.id}">${t}</a>` : `${t} <span class="dim">(star not found)</span>`}</span><span class="hz">${regionHt(n, R.z)}</span></div>`; }).join('')}</div>` : '') + notesBlock(R.notes)
       + `<div class="acts"><button class="btn" data-ln="edit">Edit</button><button class="btn ghost" data-ln="del">Delete</button></div>`; }
   const L = o.lane, legs = laneLegs(L.nodes), s = laneSum(legs), need = laneNeeds(s.max, L.count);
   const C = L.calc, dr = C && slipDriveById(C.drive), nv = C && slipNavById(C.nav), bends = L.nodes.filter(n => n.bend).length;
@@ -14820,8 +15021,8 @@ function laneBlock(o){
 
 // ---- to and from the calculator ----
 function laneFromSlip(){
-  const r = SLIP.res; if (!r || !r.ok || laneBusy()) return; const nd = o => laneNode(o.kind === 'field' && o.fidx != null ? fieldObjOrNamed(o.fidx) : o), nodes = r.path.map(nd), a = nodes[0], b = nodes[nodes.length - 1];
-  const calc = { drive:r.drive.id, nav:r.nav.id, eddy:r.eddy, field:!!SLIP.field, direct:!!r.oneJump, from:nd(r.from), to:nd(r.to), stops:(r.stops || []).map(nd), ett:r.ett, stt:r.stt, jumps:r.jumps, ly:r.totalLy, path:nodes.map(n => n.key), map:SCEN_APP };
+  const r = SLIP.res; if (!r || !r.ok || laneBusy()) return; const nd = o => laneNode(o.kind === 'field' && o.fidx != null ? fieldObjOrNamed(o.fidx) : o), nodes = r.path.flatMap((o, i) => [nd(o), ...((i < r.legs.length && r.legs[i].via) || []).map(p => ({ bend:true, pos:scenGalOf(p).map(laneR3) }))]), a = nodes[0], b = nodes[nodes.length - 1];   // v1.6.1: with the bends it went round
+  const calc = { drive:r.drive.id, nav:r.nav.id, eddy:r.eddy, field:!!SLIP.field, direct:!!r.oneJump, from:nd(r.from), to:nd(r.to), stops:(r.stops || []).map(nd), ett:r.ett, stt:r.stt, jumps:r.jumps, ly:r.totalLy, path:nodes.map(n => n.key || 'bend'), map:SCEN_APP };
   laneNew({ name:`${a.name} to ${b.name}`, type:'minor', status:'proposed', count:false, drive:r.drive.id, nodes, calc, draw:false, touched:true });
 }
 function laneToSlip(L){
@@ -14839,14 +15040,18 @@ document.addEventListener('click', e => {
   if (a === 'lanesave') return laneSave(); if (a === 'regionsave') return regionSave(); if (a === 'lanedel') return laneDelete('lane', F.uuid); if (a === 'regiondel') return laneDelete('region', F.uuid);
   if (a === 'edit' && selected) return selected.lane ? laneEdit(selected.lane) : selected.region && regionEdit(selected.region); if (a === 'del' && selected) return laneDelete(selected.kind, (selected.lane || selected.region).uuid); if (a === 'recalc' && selected && selected.lane) return laneToSlip(selected.lane);
   if (!F) return;
-  if (a === 'draw'){ F.draw = true; F.err = F.msg = ''; } if (a === 'ins'){ F.ins = F.ins === i ? null : i; F.draw = true; F.msg = F.ins == null ? '' : i === 0 ? `The next points go before ${F.nodes[0].bend ? 'the first bend' : laneName(F.nodes[0])}.` : `The next points go after ${F.nodes[i - 1].bend ? 'that bend' : laneName(F.nodes[i - 1])}.`; }
+  if (a === 'sysrm'){ laneHist(F); F.systems.splice(i, 1); } if (a === 'sysclear'){ laneHist(F); F.systems = []; } if (a === 'syspick'){ F.pick = !F.pick; F.err = F.smsg = ''; if (F.pick) F.draw = false; }   // v1.6.1
+  if (a === 'sysin'){ const r = regionReach(F), L = regionFindIn(F.pts, regionZ(F), r), k = L.length ? regionPut(L.map(laneNode)) : 0; F.smsg = !L.length ? `No charted systems or new stars inside, within ${scenLy(r)} of its level.` : k ? `Added ${k} system${k === 1 ? '' : 's'}.` : 'Everything inside is already on the list.'; }
+  if (a === 'draw'){ F.draw = true; F.pick = false; F.err = F.msg = ''; } if (a === 'ins'){ F.ins = F.ins === i ? null : i; F.draw = true; F.msg = F.ins == null ? '' : i === 0 ? `The next points go before ${F.nodes[0].bend ? 'the first bend' : laneName(F.nodes[0])}.` : `The next points go after ${F.nodes[i - 1].bend ? 'that bend' : laneName(F.nodes[i - 1])}.`; }
   if (a === 'rm'){ laneHist(F); F.nodes.splice(i, 1); F.ins = null; } if (a === 'facol'){ F.colourSet = false; F.colour = laneColour({ faction:F.faction }); }
   renderScenPanel(); laneLive(false);
 });
-$('#scenBody').addEventListener('input', e => { const t = e.target, F = laneForm(), k = t.dataset.lf; if (!F || !k) return; const v = t.type === 'checkbox' ? t.checked : t.value; F.touched = true; F.err = '';
+$('#scenBody').addEventListener('input', e => { const t = e.target, F = laneForm(), k = t.dataset.lf; if (!F || !k) return; const v = t.type === 'checkbox' ? t.checked : t.value; F.touched = true; F.err = ''; if (k === 'rshape') return;
   if (k === 'zs'){ F.z = +v; F.zSet = true; const z = document.getElementById('regZ'); if (z) z.value = v; laneLive(); return; } F[k] = v;
   if (k === 'z'){ F.zSet = true; const s = document.getElementById('regZs'), q = regionSpan(F); if (s){ s.min = q.min; s.max = q.max; s.step = q.step; s.value = q.z; } laneLive(); } if (k === 'colour'){ F.colourSet = true; laneLive(); } if (k === 'count') F.countSet = true; });
 $('#scenBody').addEventListener('change', e => { const t = e.target, F = laneForm(), k = t.dataset.lf; if (!F) return;
+  if (k === 'rshape'){ laneHist(F); regionShape(F, t.value); if (t.value === 'flat') F.want = null; renderScenPanel(); laneLive(false); return; }   // v1.6.1
+  if (t.dataset.le){ const E = F.ell, q = t.dataset.le, v = scenNum(t.value); if (!E) return; if (isFinite(v) && (q === 'r' || (v > 0 && v <= SCEN_MAXD))){ laneHist(F); if (q === 'r') E.rot = ((v % 360) + 360) % 360; else if (q === 'w') E.b = v/2; else { E.a = v/2; if (E.c) E.b = E.a; } regionEllSet(F); } renderScenPanel(); laneLive(false); return; }
   if (t.dataset.lbz){ const n = F.nodes && F.nodes[+t.dataset.lbz], z = scenNum(t.value); if (!n || !n.bend) return; if (isFinite(z) && Math.abs(z) <= SCEN_MAXD){ laneHist(F); n.pos = [n.pos[0], n.pos[1], laneR3(z)]; } renderScenPanel(); laneLive(false); return; }
   if (k === 'status' && !F.countSet) F.count = t.value === 'established'; if (k === 'faction' && !F.colourSet) F.colour = laneColour({ faction:F.faction }); if (['status', 'faction', 'colour', 'count', 'drive'].includes(k)){ renderScenPanel(); laneLive(false); } });
 
@@ -14858,7 +15063,10 @@ function laneCheck(doc){
     L.name = String(L.name || 'Unnamed lane'); if (!L.uuid) L.uuid = scenUUID(); if (!LANE_TN[L.type]) L.type = 'minor'; if (!LANE_SN[L.status]) L.status = 'proposed'; L.count = !!L.count; L.colour = laneHex(L.colour); L.notes = String(L.notes || '');
     if (L.calc && ![L.calc.from, L.calc.to, ...(Array.isArray(L.calc.stops) ? L.calc.stops : [])].every(n => n && P(n.pos) && typeof n.key === 'string')) delete L.calc; }
   for (const R of doc.regions){ const nm = (R && R.name) || '?'; if (!R || !Array.isArray(R.pts) || !R.pts.length || R.pts.length === 2 || R.pts.some(p => !Array.isArray(p) || p.length < 2 || !isFinite(p[0]) || !isFinite(p[1])) || !isFinite(R.z)) throw new Error('region ' + nm + ' has no valid boundary');
-    R.name = String(R.name || 'Unnamed region'); if (!R.uuid) R.uuid = scenUUID(); R.z = +R.z; R.pts = R.pts.map(p => [+p[0], +p[1]]); R.colour = laneHex(R.colour); R.shape = R.shape || 'flat'; R.notes = String(R.notes || ''); }
+    R.name = String(R.name || 'Unnamed region'); if (!R.uuid) R.uuid = scenUUID(); R.z = +R.z; R.pts = R.pts.map(p => [+p[0], +p[1]]); R.colour = laneHex(R.colour); R.shape = R.shape || 'flat'; R.notes = String(R.notes || '');
+    // v1.6.1: an outline edited in an older version is corners now, whatever figures it still carries
+    if (R.shape === 'ellipse' && regionEllOK(R.ell) && R.pts.length === REGION_N) R.ell.c = !!R.ell.c; else { delete R.ell; R.shape = R.shape === 'ellipse' ? 'flat' : R.shape; }
+    R.systems = (Array.isArray(R.systems) ? R.systems : []).filter(n => n && P(n.pos) && typeof n.key === 'string'); if (!(typeof R.reach === 'number' && R.reach >= 0)) R.reach = 50; }
 }
 
 // ---- export ----
@@ -15022,7 +15230,7 @@ Object.assign(window.DAYBREAK_MAP, { sydBhR, sydBhPh, sydBhIsco, sydHwS, sydHwP,
 Object.defineProperty(window.DAYBREAK_MAP, 'follow', { get:() => follow });
 Object.defineProperty(window.DAYBREAK_MAP, 'lock', { get:() => LOCK });
 Object.assign(window.DAYBREAK_MAP, { SBAR, camLock, sysContents, sydArtCol, sydFin, sydElevAuto, sydDiscAuto, sfsClash, sydDayTxt, sydMassOf, lposOf, scenMissed, sydGround, scenGalaxyAt, scenNum });   // v1.4.3, v1.4.5
-Object.assign(window.DAYBREAK_MAP, { LANES, laneNode, laneObj, lanePos, laneLegs, laneNeeds, laneFit, laneNew, laneEdit, laneSave, laneClose, regionNew, regionEdit, regionSave, regionCross, regionSpot, laneExportRows, LANE_COLS, LANE_HOU, laneCheck, lanePick, laneScr, laneSig, slipLegClass, slipKey, scenExportDialog, esc });   // v1.5.0
+Object.assign(window.DAYBREAK_MAP, { LANES, laneNode, laneObj, lanePos, laneLegs, laneNeeds, laneFit, laneNew, laneEdit, laneSave, laneClose, regionNew, regionEdit, regionSave, regionCross, regionSpot, laneExportRows, LANE_COLS, LANE_HOU, laneCheck, lanePick, laneScr, laneSig, laneFind, laneMid, regionFindIn, regionEllPts, regionInside, scenSec, sydTiltFix, sydMoonFix, sydPoleIn, sydWorldFor, sydModelOf, slipLeg, scenCheck, slipLegClass, slipKey, scenExportDialog, esc });   // v1.5.0
 Object.assign(window.DAYBREAK_MAP, { SRING, sringData, sringColour, LOOK, LKU, lookApply, bloom, renderer, get realPts(){ return realPts; }, CLS, SID, pickField });   // v1.6.0   // v1.4.1: for the tests (Object.assign would copy the value once)
 function route(){ const m = location.hash.match(/#\/obj\/([a-z0-9-]+)/); if (m){ const o=objById(m[1]); if (o){ showObject(o); return true; } } return false; }
 showCatalogue();

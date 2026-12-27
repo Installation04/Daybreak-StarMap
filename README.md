@@ -1,12 +1,14 @@
 # Daybreak Star Map
 
-Version 1.6.0.
+Version 1.6.1.
 
 A GPU-accelerated 3D star map of the Project Daybreak universe, laid over the real Milky Way: the Human Sphere and the Covenant Sphere, their slipspace routes and a route calculator with the revised CODEN drive figures, the Halo Array and the Ark, and a field of 5,589,167 catalogue stars, each with a spectral and evolution class, with the nebulae, clusters and Local Group galaxies around them. Built by Faber and Tacitus.
 
 Scenarios. The map can hold a scenario: a separate file of factions, designated stars and new fictional stars laid over the canonical charts, which stay unchanged. Scenarios save to Documents\Daybreak Star Map by default and export to CSV. Contributions to Daybreak can be sent as scenario files.
 
 System designer. Any star can be given a system of its own: stars, planets, moons, belts, comets, Oort clouds, stations and megastructures, placed by realistic orbits or anywhere you like. Designs save in the scenario file, and the built-in systems can be copied and reverted.
+
+Version 1.6.1 is mostly fixes. Planets lean the right way again: with the system plane levelled, their orbits had been turned flat but their axes and moons hadn't. That puts Sol's planets back at their real angles and tidies up the moons in the other built-in systems, along with Installations 02 and 04. You can now change the axial tilt on a copy of Sol as well. Pluto turns the right way, and Haumea and Eris use measured axes, with an estimate for Makemake. Slip lanes are measured along their bends, so a leg's length changes as you drag one, and the calculator uses the same figure. Space elevators only stand on planets and moons, up to 5 degrees either side of the equator, and a station's Model is now just how it looks. You can add a star to a lane by typing its name. Regions can be circles or ovals, and can list the systems in them: select a region and they're all marked on the map. In the scenario panel, factions, lanes and regions open for editing where they sit, and each list folds away. The calculator's human navigation is now civilian or military.
 
 Version 1.6.0 gives the stars a new look. How bright a star appears now depends on how much of its light would really reach you, so bright ones glow, faint ones are points, and you can see their colours. If you preferred the old look, or the new one runs slowly, pick Classic under Star look in Settings. When you click a star, a ring now circles it with its distance, brightness, type and worlds written round the outside. The licence notes have been corrected too: the Gaia star files are for non-commercial use only. Each star file now holds the stars of one catalogue, so it's easier to see which licence applies.
 
